@@ -8,33 +8,40 @@ export function WaterCaustics({ className = "" }: { className?: string }) {
       aria-hidden="true"
       className={`pointer-events-none fixed inset-0 overflow-hidden z-0 ${className}`}
     >
-      {/* Organic Water-Caustic Light Ribbons & Oxblood/Champagne Reflections Refracting Behind Glass */}
+      {/* Organic Water-Caustic Light Ribbons & Oxblood/Champagne Reflections Refracting Behind Glass (Balanced Both Sides) */}
       <div
-        className="animate-caustic-slow absolute -top-24 left-[6%] h-[34rem] w-[38rem] rounded-full blur-3xl"
+        className="animate-caustic-slow absolute -top-24 left-[4%] h-[34rem] w-[38rem] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(255, 253, 250, 0.96) 0%, rgba(228, 212, 199, 0.56) 46%, transparent 74%)",
+            "radial-gradient(circle, rgba(255, 253, 250, 0.96) 0%, rgba(228, 212, 199, 0.62) 48%, transparent 75%)",
         }}
       />
       <div
-        className="animate-caustic-counter absolute top-[10%] -right-14 h-[30rem] w-[32rem] rounded-full blur-3xl"
+        className="animate-caustic-counter absolute -top-16 right-[4%] h-[32rem] w-[34rem] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(73, 16, 18, 0.18) 0%, rgba(184, 165, 148, 0.36) 50%, transparent 76%)",
+            "radial-gradient(circle, rgba(73, 16, 18, 0.20) 0%, rgba(184, 165, 148, 0.42) 50%, transparent 76%)",
         }}
       />
       <div
         className="animate-caustic-slow absolute top-[44%] -left-24 h-[30rem] w-[34rem] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(73, 16, 18, 0.15) 0%, rgba(228, 212, 199, 0.38) 50%, transparent 75%)",
+            "radial-gradient(circle, rgba(73, 16, 18, 0.18) 0%, rgba(228, 212, 199, 0.44) 50%, transparent 75%)",
         }}
       />
       <div
-        className="animate-caustic-counter absolute bottom-[4%] right-[10%] h-[28rem] w-[36rem] rounded-full blur-3xl"
+        className="animate-caustic-counter absolute top-[46%] -right-24 h-[30rem] w-[34rem] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(255, 253, 250, 0.85) 0%, rgba(184, 165, 148, 0.36) 52%, transparent 76%)",
+            "radial-gradient(circle, rgba(255, 252, 248, 0.88) 0%, rgba(73, 16, 18, 0.14) 52%, transparent 76%)",
+        }}
+      />
+      <div
+        className="animate-caustic-counter absolute bottom-[4%] right-[8%] h-[28rem] w-[36rem] rounded-full blur-3xl"
+        style={{
+          background:
+            "radial-gradient(ellipse, rgba(255, 253, 250, 0.88) 0%, rgba(184, 165, 148, 0.42) 52%, transparent 76%)",
         }}
       />
 

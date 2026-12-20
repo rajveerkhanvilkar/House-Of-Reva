@@ -30,7 +30,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#491012",
+  viewportFit: "cover",
+  colorScheme: "light",
+  themeColor: "#EFE2D5",
 };
 
 const INTRO_PREHYDRATION_SCRIPT = `
@@ -54,8 +56,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="light" suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="light only" />
+        <meta name="supported-color-schemes" content="light" />
         <link rel="preload" href="/brand/logo.png" as="image" />
         <link rel="preload" href="/brand/Logo.jpeg" as="image" />
         <script dangerouslySetInnerHTML={{ __html: INTRO_PREHYDRATION_SCRIPT }} />

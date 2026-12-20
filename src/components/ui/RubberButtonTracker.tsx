@@ -210,8 +210,12 @@ export function RubberButtonTracker() {
     const updateSpecularLight = (el: HTMLElement, rect: DOMRect, clientX: number, clientY: number) => {
       const mx = clamp(((clientX - rect.left) / Math.max(1, rect.width)) * 100, 0, 100);
       const my = clamp(((clientY - rect.top) / Math.max(1, rect.height)) * 100, 0, 100);
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const angleDeg = (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI + 90;
       el.style.setProperty("--mx", `${mx.toFixed(1)}%`);
       el.style.setProperty("--my", `${my.toFixed(1)}%`);
+      el.style.setProperty("--glass-angle", `${angleDeg.toFixed(1)}deg`);
       el.style.setProperty("--glass-glow", "1");
     };
 

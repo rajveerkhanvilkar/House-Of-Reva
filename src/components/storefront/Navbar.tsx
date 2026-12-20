@@ -126,18 +126,27 @@ export function Navbar({
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
             className="liquid-glass-menu pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 lg:hidden origin-top overflow-hidden"
           >
-            <ul className="relative z-10 flex flex-col gap-2">
+            <ul className="relative z-10 flex flex-col gap-2.5">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="liquid-jelly block rounded-2xl bg-[#FAF5F0]/40 px-4 py-3 text-sm font-bold uppercase tracking-[0.18em] text-[#3A0706] [text-shadow:0_1px_10px_rgba(255,252,248,0.95)] hover:bg-[#FAF5F0]/65"
+                    className="liquid-glass-subtle liquid-jelly block rounded-2xl !bg-[#FAF5F0]/65 px-4 py-3 text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,252,248,0.95)]"
                   >
-                    {item.label}
+                    <span className="relative z-10">{item.label}</span>
                   </Link>
                 </li>
               ))}
+              <li className="pt-1 sm:hidden">
+                <Link
+                  href="/#catalogue"
+                  onClick={() => setMobileOpen(false)}
+                  className="liquid-glass-dark liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF5F0]"
+                >
+                  <span className="relative z-10">{exploreLabel} Collection</span>
+                </Link>
+              </li>
             </ul>
           </motion.div>
         )}

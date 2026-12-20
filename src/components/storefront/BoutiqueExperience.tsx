@@ -418,7 +418,7 @@ export function BoutiqueExperience({
                   <p className="font-serif text-sm sm:text-base font-semibold tracking-wide text-[#3A0706]">
                     {copy.hero_crest_title}
                   </p>
-                  <p className="text-xs text-[#7A3B3A] leading-snug">
+                  <p className="text-xs text-[#682A29] leading-snug">
                     {copy.hero_crest_subtitle}
                   </p>
                 </div>
@@ -474,7 +474,7 @@ export function BoutiqueExperience({
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#7A3B3A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#682A29]">
                 {copy.arrivals_eyebrow}
               </p>
               <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold text-[#3A0706]">
@@ -507,7 +507,7 @@ export function BoutiqueExperience({
 
                   <div className="relative z-10 mt-4 flex-1 flex flex-col justify-between px-1">
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#7A3B3A]">
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#682A29]">
                         {product.category}
                       </p>
                       <h3 className="mt-1 font-serif text-xl font-semibold text-[#3A0706] line-clamp-1">
@@ -555,7 +555,7 @@ export function BoutiqueExperience({
           className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20"
         >
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#7A3B3A]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#682A29]">
               {copy.collections_eyebrow}
             </p>
             <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-semibold text-[#3A0706]">
@@ -605,14 +605,14 @@ export function BoutiqueExperience({
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#7A3B3A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#682A29]">
                 {copy.catalogue_eyebrow}
               </p>
               <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-semibold text-[#3A0706]">
                 {copy.catalogue_title}
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#7A3B3A]">
+            <p className="text-xs sm:text-sm text-[#682A29]">
               Showing{" "}
               <span className="font-semibold text-[#3A0706]">{filteredProducts.length}</span>{" "}
               published {filteredProducts.length === 1 ? "creation" : "creations"}
@@ -623,7 +623,7 @@ export function BoutiqueExperience({
           <div className="liquid-glass rounded-[2rem] p-4 sm:p-5 mb-8 space-y-4 overflow-visible z-20">
             <div className="relative z-30 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_15.5rem] gap-3 items-center">
               <div className="relative w-full h-11">
-                <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#7A3B3A] z-10" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#682A29] z-10" />
                 <input
                   ref={searchInputRef}
                   type="search"
@@ -631,14 +631,14 @@ export function BoutiqueExperience({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={copy.catalogue_search_placeholder}
                   aria-label="Search published dresses"
-                  className="liquid-glass-subtle w-full h-11 min-h-[44px] rounded-full pl-11 pr-10 text-sm text-[#3A0706] placeholder:text-[#7A3B3A]/75 focus:outline-none focus:ring-2 focus:ring-[#491012]/30"
+                  className="liquid-glass-subtle w-full h-11 min-h-[44px] rounded-full pl-11 pr-10 text-sm text-[#3A0706] placeholder:text-[#682A29]/75 focus:outline-none focus:ring-2 focus:ring-[#491012]/30"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7A3B3A] hover:text-[#491012] cursor-pointer z-10"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#682A29] hover:text-[#491012] cursor-pointer z-10"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -732,7 +732,7 @@ export function BoutiqueExperience({
                   ? copy.catalogue_empty_title
                   : "No Dresses Match This Filter"}
               </p>
-              <p className="relative z-10 mx-auto mt-2 max-w-md text-sm text-[#7A3B3A]">
+              <p className="relative z-10 mx-auto mt-2 max-w-md text-sm text-[#682A29]">
                 {liveProducts.length === 0
                   ? copy.catalogue_empty_subtitle
                   : "Try clearing your search query or switching to All Categories."}
@@ -785,7 +785,7 @@ export function BoutiqueExperience({
                     src={media.brand_logo}
                     className="h-10 w-10"
                   />
-                  <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#7A3B3A]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#682A29]">
                     {copy.maison_eyebrow}
                   </p>
                 </div>
@@ -804,7 +804,7 @@ export function BoutiqueExperience({
                     <p className="relative z-10 font-serif text-2xl font-semibold text-[#3A0706]">
                       {copy.maison_pillar_1_title}
                     </p>
-                    <p className="relative z-10 mt-1 text-xs text-[#7A3B3A]">
+                    <p className="relative z-10 mt-1 text-xs text-[#682A29]">
                       {copy.maison_pillar_1_subtitle}
                     </p>
                   </div>
@@ -812,7 +812,7 @@ export function BoutiqueExperience({
                     <p className="relative z-10 font-serif text-2xl font-semibold text-[#3A0706]">
                       {copy.maison_pillar_2_title}
                     </p>
-                    <p className="relative z-10 mt-1 text-xs text-[#7A3B3A]">
+                    <p className="relative z-10 mt-1 text-xs text-[#682A29]">
                       {copy.maison_pillar_2_subtitle}
                     </p>
                   </div>
@@ -840,33 +840,33 @@ export function BoutiqueExperience({
                   {copy.contact_description}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-[#E4D4C7]">
-                  <div className="flex items-center gap-2.5 rounded-2xl border border-[#FAF5F0]/22 bg-[#FAF5F0]/8 px-4 py-2.5 backdrop-blur-md">
-                    <UserCheck className="h-4 w-4 shrink-0 text-[#FAF5F0]" />
-                    <span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-[#FAF5F0]/90">
+                  <div className="liquid-glass-subtle flex items-center gap-2.5 rounded-2xl px-4 py-2.5">
+                    <UserCheck className="relative z-10 h-4 w-4 shrink-0 text-[#FAF5F0]" />
+                    <span className="relative z-10">
                       Contact:{" "}
                       <strong className="text-[#FAF5F0] font-semibold">
                         {activeContactName}
                       </strong>
                     </span>
                   </div>
-                  <div className="flex items-center gap-2.5 rounded-2xl border border-[#FAF5F0]/22 bg-[#FAF5F0]/8 px-4 py-2.5 backdrop-blur-md">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#FAF5F0]" />
-                    <span>{activeCity}</span>
+                  <div className="liquid-glass-subtle flex items-center gap-2.5 rounded-2xl px-4 py-2.5">
+                    <MapPin className="relative z-10 h-4 w-4 shrink-0 text-[#FAF5F0]" />
+                    <span className="relative z-10">{activeCity}</span>
                   </div>
                   <a
                     href={`tel:+${whatsappDigits}`}
-                    className="liquid-jelly flex items-center gap-2.5 rounded-2xl border border-[#FAF5F0]/22 bg-[#FAF5F0]/8 px-4 py-2.5 backdrop-blur-md hover:bg-[#FAF5F0]/16 transition-colors"
+                    className="liquid-glass-subtle liquid-jelly flex items-center gap-2.5 rounded-2xl px-4 py-2.5 hover:brightness-110 transition-[filter]"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-[#FAF5F0]" />
-                    <span className="text-[#FAF5F0] font-medium">{activePhoneDisplay}</span>
+                    <Phone className="relative z-10 h-4 w-4 shrink-0 text-[#FAF5F0]" />
+                    <span className="relative z-10 text-[#FAF5F0] font-medium">{activePhoneDisplay}</span>
                   </a>
                   <a
                     href={`mailto:${activeEmail}`}
-                    className="liquid-jelly flex items-center gap-2.5 rounded-2xl border border-[#FAF5F0]/22 bg-[#FAF5F0]/8 px-4 py-2.5 backdrop-blur-md hover:bg-[#FAF5F0]/16 transition-colors truncate"
+                    className="liquid-glass-subtle liquid-jelly flex items-center gap-2.5 rounded-2xl px-4 py-2.5 hover:brightness-110 transition-[filter] truncate"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#FAF5F0]" />
-                    <span className="truncate">{activeEmail}</span>
+                    <Mail className="relative z-10 h-4 w-4 shrink-0 text-[#FAF5F0]" />
+                    <span className="relative z-10 truncate text-[#FAF5F0]">{activeEmail}</span>
                   </a>
                 </div>
               </div>
@@ -881,7 +881,7 @@ export function BoutiqueExperience({
                   <LiquidGlassButton
                     variant="glass"
                     size="lg"
-                    className="w-full !bg-[#FAF5F0]/92 !text-[#3A0706] hover:!bg-[#FAF5F0]"
+                    className="liquid-glass-pearl w-full"
                   >
                     <MessageCircle className="h-4 w-4" />
                     WhatsApp {activeContactName.split(" ")[0]}
@@ -896,15 +896,15 @@ export function BoutiqueExperience({
                   whatsappDigits={whatsappDigits}
                   variant="glass"
                   size="lg"
-                  className="w-full sm:w-auto lg:w-72 !bg-[#FAF5F0]/92 !text-[#3A0706] hover:!bg-[#FAF5F0]"
+                  className="liquid-glass-pearl w-full sm:w-auto lg:w-72"
                 />
                 <a href={`tel:+${whatsappDigits}`} className="w-full sm:w-auto lg:w-72">
                   <button
                     type="button"
-                    className="liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#E4D4C7]/45 bg-[#FAF5F0]/10 px-8 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-[#FAF5F0] backdrop-blur-md hover:bg-[#FAF5F0]/20 cursor-pointer"
+                    className="liquid-glass-subtle liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-[#FAF5F0] hover:brightness-115 cursor-pointer"
                   >
-                    <Phone className="h-4 w-4" />
-                    Call {activePhoneDisplay}
+                    <Phone className="relative z-10 h-4 w-4" />
+                    <span className="relative z-10">Call {activePhoneDisplay}</span>
                   </button>
                 </a>
               </div>
@@ -923,7 +923,7 @@ export function BoutiqueExperience({
                 <p className="font-serif text-lg font-semibold tracking-[0.2em] text-[#3A0706]">
                   {copy.footer_copyright_brand}
                 </p>
-                <p className="text-xs text-[#7A3B3A]">
+                <p className="text-xs text-[#682A29]">
                   {activeContactName} &middot; {activePhoneDisplay} &middot; {activeCity}
                 </p>
               </div>
@@ -954,7 +954,7 @@ export function BoutiqueExperience({
             </div>
           </div>
 
-          <div className="mt-8 border-t border-[#491012]/12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7A3B3A]">
+          <div className="mt-8 border-t border-[#491012]/12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#682A29]">
             <p>&copy; {new Date().getFullYear()} {copy.footer_copyright_brand}. All rights reserved.</p>
             <p>{activeCity}</p>
           </div>
