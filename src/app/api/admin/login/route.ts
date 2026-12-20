@@ -117,19 +117,29 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Firebase Admin SDK unavailable." }, { status: 503 });
     }
 
-    const decoded = await adminAuth.verifyIdToken(authResult.idToken, true);
-    const adminRecord = await verifyAdminRecord(decoded.uid, decoded.email);
+    const expiresInMs = 7 * 24 * 60 * 60 * 1000;
+    const [decoded, sessionCookie] = await Promise.all([
+      adminAuth.verifyIdToken(authResult.idToken, false),
+      adminAuth.createSessionCookie(authResult.idToken, {
+        expiresIn: expiresInMs,
+      }),
+    ]);
+
+    const adminRecord =
+      decoded.admin === true
+        ? {
+            email: String(decoded.email || resolvedEmail).toLowerCase(),
+            username: decoded.email ? String(decoded.email).split("@")[0] : null,
+            role: "super_admin",
+          }
+        : await verifyAdminRecord(decoded.uid, decoded.email);
+
     if (!adminRecord) {
       return NextResponse.json(
         { error: "This account is not authorized as a House of Reva administrator." },
         { status: 403 },
       );
     }
-
-    const expiresInMs = 7 * 24 * 60 * 60 * 1000;
-    const sessionCookie = await adminAuth.createSessionCookie(authResult.idToken, {
-      expiresIn: expiresInMs,
-    });
 
     resetRateLimit(`login:acct:${ip}:${rawIdentifier}`);
 

@@ -1,19 +1,25 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { FIREBASE_SESSION_COOKIE } from "@/lib/firebase/config";
-import { getAuthorizedAdmin, getFirebaseAdminAuth } from "@/lib/firebase/server";
+import { getFirebaseAdminAuth } from "@/lib/firebase/server";
 import { LOCAL_ADMIN_COOKIE } from "@/lib/local-auth";
 
 export async function POST() {
-  const admin = await getAuthorizedAdmin();
-  if (admin?.authMode === "firebase") {
-    const auth = getFirebaseAdminAuth();
-    if (auth) {
+  const cookieStore = await cookies();
+  const sessionCookie = cookieStore.get(FIREBASE_SESSION_COOKIE)?.value;
+
+  if (sessionCookie) {
+    // Clear client cookies immediately (~2ms) and revoke Firebase refresh tokens in background
+    after(async () => {
       try {
-        await auth.revokeRefreshTokens(admin.userId);
+        const auth = getFirebaseAdminAuth();
+        if (!auth) return;
+        const decoded = await auth.verifySessionCookie(sessionCookie, false);
+        await auth.revokeRefreshTokens(decoded.uid);
       } catch {
         // Ignore revocation failures during signout
       }
-    }
+    });
   }
 
   const response = NextResponse.json({ ok: true });

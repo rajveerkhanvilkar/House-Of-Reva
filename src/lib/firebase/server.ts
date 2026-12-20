@@ -163,6 +163,8 @@ export function isEmailAllowlistedAsAdmin(email: string | undefined | null): boo
   return list.includes(normalized);
 }
 
+const usernameEmailCache = new Map<string, { email: string; expiresAt: number }>();
+
 /**
  * Resolves an admin username (e.g. `rajveer`) or email against Firestore `admin_users`
  * or server env configuration before calling Firebase Auth sign-in.
@@ -171,6 +173,11 @@ export async function resolveAdminLoginEmail(identifier: string): Promise<string
   const clean = identifier.trim().toLowerCase();
   if (!clean) return null;
   if (clean.includes("@")) return clean;
+
+  const cached = usernameEmailCache.get(clean);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.email;
+  }
 
   const db = getFirebaseAdminDb();
   if (db) {
@@ -183,7 +190,9 @@ export async function resolveAdminLoginEmail(identifier: string): Promise<string
       if (!snap.empty) {
         const data = snap.docs[0].data();
         if (typeof data.email === "string" && data.email.includes("@")) {
-          return data.email.trim().toLowerCase();
+          const email = data.email.trim().toLowerCase();
+          usernameEmailCache.set(clean, { email, expiresAt: Date.now() + 5 * 60 * 1000 });
+          return email;
         }
       }
     } catch {
@@ -299,7 +308,19 @@ export async function getAuthorizedAdmin(): Promise<AuthorizedAdmin | null> {
       const auth = getFirebaseAdminAuth();
       if (!sessionCookie || !auth) return null;
 
-      const decoded = await auth.verifySessionCookie(sessionCookie, true);
+      // Local RSA signature & expiry verification (~1ms) without extra network round-trip per request
+      const decoded = await auth.verifySessionCookie(sessionCookie, false);
+      if (decoded.admin === true) {
+        const email = String(decoded.email || "").toLowerCase();
+        return {
+          userId: decoded.uid,
+          email,
+          username: email ? email.split("@")[0] : null,
+          role: "super_admin",
+          authMode: "firebase",
+        };
+      }
+
       const adminRecord = await verifyAdminRecord(decoded.uid, decoded.email);
       if (!adminRecord) return null;
 

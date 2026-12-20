@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
@@ -48,6 +48,10 @@ export function AdminDashboardClient({
 }: AdminDashboardClientProps) {
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>(initialProducts);
+
+  useEffect(() => {
+    router.prefetch("/admin/login");
+  }, [router]);
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -85,11 +89,10 @@ export function AdminDashboardClient({
     setLoggingOut(true);
     try {
       await fetch("/api/admin/logout", { method: "POST" });
-      router.replace("/admin/login");
-      router.refresh();
-    } finally {
-      setLoggingOut(false);
+    } catch {
+      // Proceed cleanly even if transient abort occurred
     }
+    router.replace("/admin/login");
   };
 
   const navItems: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [

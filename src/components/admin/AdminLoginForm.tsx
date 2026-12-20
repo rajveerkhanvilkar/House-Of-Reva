@@ -39,14 +39,13 @@ export function AdminLoginForm({ firebaseConfigured, authReady }: AdminLoginForm
       const payload = (await res.json()) as { error?: string; ok?: boolean };
       if (!res.ok) {
         setError(payload.error || "Unable to authenticate. Please verify your credentials.");
+        setLoading(false);
         return;
       }
 
       router.replace("/admin");
-      router.refresh();
     } catch {
       setError("Network error while contacting the authentication server.");
-    } finally {
       setLoading(false);
     }
   };
