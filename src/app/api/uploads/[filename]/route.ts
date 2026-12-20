@@ -14,20 +14,24 @@ export async function GET(
     return new NextResponse("Not found", { status: 404 });
   }
 
-  const file = readLocalUploadFile(safeName);
-  if (file) {
-    return new NextResponse(new Uint8Array(file.buffer), {
-      status: 200,
-      headers: {
-        "Content-Type": file.contentType,
-        "Cache-Control": "public, max-age=31536000, immutable",
-      },
-    });
+  try {
+    const file = readLocalUploadFile(safeName);
+    if (file) {
+      return new NextResponse(new Uint8Array(file.buffer), {
+        status: 200,
+        headers: {
+          "Content-Type": file.contentType,
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      });
+    }
+  } catch {
+    // Fallback to Firestore
   }
 
-  const db = getFirebaseAdminDb();
-  if (db) {
-    try {
+  try {
+    const db = getFirebaseAdminDb();
+    if (db) {
       const snap = await db.collection(MEDIA_ASSETS_COLLECTION).doc(safeName).get();
       if (snap.exists) {
         const data = snap.data() as { dataBase64?: string; contentType?: string } | undefined;
@@ -42,9 +46,9 @@ export async function GET(
           });
         }
       }
-    } catch {
-      // Fall through to 404
     }
+  } catch {
+    // Fall through to 404
   }
 
   return new NextResponse("Not found", { status: 404 });

@@ -90,24 +90,24 @@ function readLocalCustomSlots(): CustomSlotsMap {
 }
 
 export async function getSiteMediaState(): Promise<SiteMediaState> {
-  const db = getFirebaseAdminDb();
-  if (db) {
-    try {
+  try {
+    const db = getFirebaseAdminDb();
+    if (db) {
       const snap = await db.collection(SITE_CONFIG_COLLECTION).doc(LANDING_MEDIA_DOC).get();
       const data = snap.exists ? (snap.data()?.customSlots as CustomSlotsMap | undefined) : {};
       return buildStateFromCustomSlots(data ?? {});
-    } catch {
-      return buildStateFromCustomSlots(readLocalCustomSlots());
     }
+  } catch {
+    return buildStateFromCustomSlots(readLocalCustomSlots());
   }
 
   return buildStateFromCustomSlots(readLocalCustomSlots());
 }
 
 export async function listStaticPhotos(): Promise<StaticPhotoItem[]> {
-  const db = getFirebaseAdminDb();
-  if (db) {
-    try {
+  try {
+    const db = getFirebaseAdminDb();
+    if (db) {
       const snap = await db.collection(STATIC_PHOTOS_COLLECTION).get();
       return snap.docs
         .map((docSnap) => {
@@ -123,9 +123,9 @@ export async function listStaticPhotos(): Promise<StaticPhotoItem[]> {
         .sort(
           (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
         );
-    } catch {
-      // Fallback below
     }
+  } catch {
+    // Fallback below
   }
 
   try {

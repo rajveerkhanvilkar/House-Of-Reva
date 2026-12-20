@@ -15,7 +15,11 @@ import {
 import { getDefaultSiteMedia, SITE_MEDIA_SLOTS } from "@/lib/site-media";
 import { getDefaultSiteCopy, SITE_COPY_FIELDS, SITE_COPY_SECTIONS } from "@/lib/site-copy";
 import { buildGPayLinks } from "@/lib/payments";
-import { getFirebasePublicConfig, getFirebaseServerConfig } from "@/lib/firebase/config";
+import {
+  getFirebasePublicConfig,
+  getFirebaseServerConfig,
+  normalizeFirebasePrivateKey,
+} from "@/lib/firebase/config";
 
 describe("formatInr", () => {
   it("formats whole numbers using Indian currency grouping", () => {
@@ -157,6 +161,18 @@ describe("firebase config validation", () => {
     else process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = prevProj;
     if (prevPriv === undefined) delete process.env.FIREBASE_PRIVATE_KEY;
     else process.env.FIREBASE_PRIVATE_KEY = prevPriv;
+  });
+
+  it("normalizes quoted, escaped, and space-separated FIREBASE_PRIVATE_KEY values", () => {
+    const quotedEscaped = '"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBgkqhkiG9w0BAQEF\\n-----END PRIVATE KEY-----\\n"';
+    const normalized = normalizeFirebasePrivateKey(quotedEscaped);
+    expect(normalized.startsWith("-----BEGIN PRIVATE KEY-----\n")).toBe(true);
+    expect(normalized.endsWith("\n-----END PRIVATE KEY-----\n")).toBe(true);
+    expect(normalized).not.toContain('"');
+
+    const singleLine = "-----BEGIN PRIVATE KEY----- MIIEvQIBADAN BgkqhkiG9w0BAQEF -----END PRIVATE KEY-----";
+    const normalizedSingle = normalizeFirebasePrivateKey(singleLine);
+    expect(normalizedSingle).toContain("-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEF\n-----END PRIVATE KEY-----\n");
   });
 });
 

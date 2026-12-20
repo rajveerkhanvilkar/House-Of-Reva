@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, MessageCircle, Phone } from "lucide-react";
 import { fetchPublishedProductById } from "@/lib/products";
-import { getSiteMediaState } from "@/lib/site-media";
-import { getSiteCopyState } from "@/lib/site-copy";
+import { getDefaultSiteMedia, getSiteMediaState } from "@/lib/site-media";
+import { getDefaultSiteCopy, getSiteCopyState } from "@/lib/site-copy";
 import { formatEditorialDate, formatInr } from "@/lib/format";
 import { Navbar } from "@/components/storefront/Navbar";
 import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
@@ -20,9 +20,9 @@ export default async function ProductDetailPage({
 }) {
   const { id } = await params;
   const [product, siteMediaState, siteCopyState] = await Promise.all([
-    fetchPublishedProductById(id),
-    getSiteMediaState(),
-    getSiteCopyState(),
+    fetchPublishedProductById(id).catch(() => null),
+    getSiteMediaState().catch(() => ({ slots: getDefaultSiteMedia(), customSlots: {} })),
+    getSiteCopyState().catch(() => ({ values: getDefaultSiteCopy(), overrides: {} })),
   ]);
 
   if (!product) {

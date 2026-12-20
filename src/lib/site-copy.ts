@@ -75,17 +75,17 @@ function mergeCopyState(rawOverrides: Partial<Record<string, unknown>>): SiteCop
 }
 
 export async function getSiteCopyState(): Promise<SiteCopyState> {
-  const db = getFirebaseAdminDb();
-  if (db) {
-    try {
+  try {
+    const db = getFirebaseAdminDb();
+    if (db) {
       const snap = await db.collection(SITE_CONFIG_COLLECTION).doc(SITE_COPY_DOC).get();
       const raw = snap.exists
         ? ((snap.data()?.values as Record<string, unknown> | undefined) ?? {})
         : {};
       return mergeCopyState(raw);
-    } catch {
-      return mergeCopyState(readLocalOverrides());
     }
+  } catch {
+    return mergeCopyState(readLocalOverrides());
   }
 
   return mergeCopyState(readLocalOverrides());
