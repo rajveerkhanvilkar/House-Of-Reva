@@ -184,22 +184,22 @@ export function ProductManager({
             return (
               <article
                 key={product.id}
-                className="liquid-glass-subtle rounded-[1.75rem] p-4 flex flex-col justify-between"
+                className="liquid-glass-subtle rounded-[1.75rem] overflow-clip p-0 flex flex-col justify-between"
               >
                 <div>
-                  <ProductImageFrame src={product.image_url} alt={product.name}>
+                  <ProductImageFrame src={product.image_url} alt={product.name} edgeToEdge>
                     <span
-                      className={`absolute top-3 left-3 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${
+                      className={`absolute top-3 left-3 z-10 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${
                         product.is_published
                           ? "bg-[#491012] text-[#FAF5F0]"
-                          : "border border-[#491012]/30 bg-[#FAF5F0]/90 text-[#491012]"
+                          : "bg-[#FAF5F0]/90 text-[#491012]"
                       }`}
                     >
                       {product.is_published ? "Published" : "Draft"}
                     </span>
                   </ProductImageFrame>
 
-                  <div className="mt-4 space-y-1.5">
+                  <div className="px-4 pt-4 space-y-1.5">
                     <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.18em] text-[#7A3B3A]">
                       <span>{product.category}</span>
                       <span>{formatEditorialDate(product.updated_at)}</span>
@@ -216,7 +216,7 @@ export function ProductManager({
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#491012]/10 flex flex-wrap gap-2">
+                <div className="m-4 pt-3 border-t border-[#491012]/10 flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => onEdit(product)}

@@ -93,8 +93,8 @@ export function ProductDetailModal({
         </button>
 
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-start clear-both md:clear-none pt-0.5">
-          <div className="md:col-span-6 w-full max-w-[168px] sm:max-w-[215px] md:max-w-none mx-auto">
-            <ProductImageFrame src={product.image_url} alt={product.name} priority />
+          <div className="md:col-span-6 w-full max-w-[196px] sm:max-w-[240px] md:max-w-none mx-auto">
+            <ProductImageFrame src={product.image_url} alt={product.name} priority adaptiveAspect />
           </div>
 
           <div className="md:col-span-6 flex flex-col justify-between space-y-3 sm:space-y-4 lg:space-y-5 pt-0.5 min-w-0">

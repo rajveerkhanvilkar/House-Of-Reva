@@ -67,7 +67,7 @@ export default async function ProductDetailPage({
         <div className="liquid-glass rounded-3xl sm:rounded-[2.25rem] p-4 sm:p-8 lg:p-10">
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
             <div className="md:col-span-6 w-full max-w-[235px] sm:max-w-[300px] md:max-w-none mx-auto">
-              <ProductImageFrame src={product.image_url} alt={product.name} priority />
+              <ProductImageFrame src={product.image_url} alt={product.name} priority adaptiveAspect />
             </div>
 
             <div className="md:col-span-6 space-y-4 sm:space-y-6 min-w-0">

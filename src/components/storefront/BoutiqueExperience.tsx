@@ -529,15 +529,15 @@ export function BoutiqueExperience({
                 <article
                   key={product.id}
                   onClick={() => setActiveProduct(product)}
-                  className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2rem] p-2 sm:p-2.5 lg:p-3.5 flex flex-col cursor-pointer"
+                  className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-clip p-0 flex flex-col cursor-pointer"
                 >
-                  <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7.5px] sm:text-[8.5px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#FAF5F0]">
+                  <ProductImageFrame src={product.image_url} alt={product.name} edgeToEdge>
+                    <span className="liquid-glass-dark absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7.5px] sm:text-[8.5px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#FAF5F0]">
                       <span className="relative z-10">New</span>
                     </span>
                   </ProductImageFrame>
 
-                  <div className="relative z-10 mt-2 sm:mt-3 lg:mt-4 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
+                  <div className="relative z-10 px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5 sm:pt-3 lg:px-4 lg:pb-4 lg:pt-3.5 flex-1 flex flex-col justify-between min-w-0">
                     <div className="min-w-0">
                       <p className="text-[8px] sm:text-[9px] lg:text-[10px] uppercase tracking-[0.16em] lg:tracking-[0.22em] text-[#682A29] truncate">
                         {product.category}
@@ -556,7 +556,7 @@ export function BoutiqueExperience({
                         e.stopPropagation();
                         setActiveProduct(product);
                       }}
-                      className="liquid-glass-subtle liquid-jelly mt-2 sm:mt-3 lg:mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full py-1.5 sm:py-2 lg:py-2.5 px-2 text-[9px] sm:text-[10.5px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer whitespace-nowrap"
+                      className="liquid-glass-subtle liquid-jelly mt-2 sm:mt-3 lg:mt-3.5 inline-flex w-full items-center justify-center gap-1 rounded-full py-1.5 sm:py-2 lg:py-2.5 px-2 text-[9px] sm:text-[10.5px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer whitespace-nowrap"
                     >
                       <span className="relative z-10">View Details</span>
                     </button>
@@ -714,17 +714,17 @@ export function BoutiqueExperience({
                   key={product.id}
                   data-testid="product-card"
                   onClick={() => setActiveProduct(product)}
-                  className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-2 sm:p-3 lg:p-4 flex flex-col cursor-pointer"
+                  className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] overflow-clip p-0 flex flex-col cursor-pointer"
                 >
-                  <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7px] sm:text-[8.5px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#FAF5F0] max-w-[85%] truncate">
-                      <span className="relative z-10">{product.category}</span>
-                    </span>
-                  </ProductImageFrame>
+                  <ProductImageFrame src={product.image_url} alt={product.name} edgeToEdge />
 
-                  <div className="relative z-10 mt-2 sm:mt-3 lg:mt-5 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
+                  <div className="relative z-10 px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5 sm:pt-3 lg:px-5 lg:pb-5 lg:pt-4 flex-1 flex flex-col justify-between min-w-0">
                     <div className="min-w-0">
-                      <h3 className="font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-semibold leading-tight lg:leading-snug text-[#3A0706] line-clamp-1 lg:line-clamp-2">
+                      <p className="text-[8px] sm:text-[9px] lg:text-[10px] uppercase tracking-[0.16em] lg:tracking-[0.22em] text-[#682A29] truncate">
+                        {product.category}
+                      </p>
+
+                      <h3 className="mt-0.5 font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-semibold leading-tight lg:leading-snug text-[#3A0706] line-clamp-1 lg:line-clamp-2">
                         {product.name}
                       </h3>
 

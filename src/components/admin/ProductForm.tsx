@@ -253,7 +253,7 @@ export function ProductForm({
 
           {imageUrl ? (
             <div className="liquid-glass-subtle rounded-[1.75rem] p-3.5 space-y-3">
-              <ProductImageFrame src={imageUrl} alt={name || "Dress preview"} priority />
+              <ProductImageFrame src={imageUrl} alt={name || "Dress preview"} priority adaptiveAspect />
 
               {uploadProgress !== null && (
                 <div className="space-y-1.5">
