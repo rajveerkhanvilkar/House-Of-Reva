@@ -169,7 +169,7 @@ export function AdminLoginForm({ firebaseConfigured, authReady }: AdminLoginForm
                 Verifying...
               </>
             ) : (
-              "Sign In to Atelier"
+              "Sign In"
             )}
           </LiquidGlassButton>
         </div>

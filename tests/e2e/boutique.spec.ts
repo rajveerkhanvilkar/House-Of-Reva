@@ -289,7 +289,7 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     // Sign in with username 'rajveer' and password 'rajveer6699'
     await page.getByLabel(/Email or Username/i).fill("rajveer");
     await page.getByLabel(/^Password$/i).fill("rajveer6699");
-    await page.getByRole("button", { name: /Sign In to Atelier/i }).click();
+    await page.getByRole("button", { name: /^Sign In$/i }).click();
 
     await expect(page).toHaveURL(/\/admin$/);
     await expect(page.getByRole("heading", { name: /HOUSE OF REVA Dashboard/i })).toBeVisible();
@@ -352,7 +352,7 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
 
     await page.getByLabel(/Email or Username/i).fill("rajveer");
     await page.getByLabel(/^Password$/i).fill("rajveer6699");
-    await page.getByRole("button", { name: /Sign In to Atelier/i }).click();
+    await page.getByRole("button", { name: /^Sign In$/i }).click();
     await expect(page).toHaveURL(/\/admin$/);
 
     // Open Site & Landing Photos manager
@@ -412,7 +412,7 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
 
     await page.getByLabel(/Email or Username/i).fill("rajveer");
     await page.getByLabel(/^Password$/i).fill("rajveer6699");
-    await page.getByRole("button", { name: /Sign In to Atelier/i }).click();
+    await page.getByRole("button", { name: /^Sign In$/i }).click();
     await expect(page).toHaveURL(/\/admin$/);
 
     // Open Website Text tab
