@@ -6,6 +6,7 @@ import { getDefaultSiteMedia, getSiteMediaState } from "@/lib/site-media";
 import { getDefaultSiteCopy, getSiteCopyState } from "@/lib/site-copy";
 import { formatEditorialDate, formatInr } from "@/lib/format";
 import { Navbar } from "@/components/storefront/Navbar";
+import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 import { GPayModalButton } from "@/components/ui/GPayModalButton";
 import { WaterCaustics } from "@/components/ui/WaterCaustics";
@@ -64,22 +65,9 @@ export default async function ProductDetailPage({
         </Link>
 
         <div className="liquid-glass rounded-3xl sm:rounded-[2.25rem] p-4 sm:p-8 lg:p-10">
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
-            <div className="md:col-span-6 flex items-center justify-center w-full min-w-0">
-              <div className="relative flex items-center justify-center max-w-full overflow-hidden rounded-2xl">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={product.image_url}
-                  alt={product.name}
-                  loading="eager"
-                  decoding="sync"
-                  style={{
-                    objectFit: "contain",
-                    objectPosition: "center",
-                  }}
-                  className="block w-auto h-auto max-w-full max-h-[42dvh] sm:max-h-[48dvh] md:max-h-[min(68dvh,540px)] rounded-2xl"
-                />
-              </div>
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
+            <div className="md:col-span-6 w-full max-w-[235px] sm:max-w-[300px] md:max-w-none mx-auto">
+              <ProductImageFrame src={product.image_url} alt={product.name} priority />
             </div>
 
             <div className="md:col-span-6 space-y-4 sm:space-y-6 min-w-0">

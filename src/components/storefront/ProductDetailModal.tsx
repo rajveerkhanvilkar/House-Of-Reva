@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, ExternalLink, Mail, MessageCircle, Phone, Share2, X } from "lucide-react";
 import type { Product } from "@/types/product";
 import { formatEditorialDate, formatInr } from "@/lib/format";
+import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 import { GPayModalButton } from "@/components/ui/GPayModalButton";
 
@@ -79,92 +80,52 @@ export function ProductDetailModal({
       onClick={onClose}
     >
       <div
-        data-testid="product-detail-modal"
-        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-[348px] sm:max-w-[500px] md:max-w-3xl lg:max-w-4xl max-h-[92dvh] overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-5 md:p-6 lg:p-8"
+        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-[336px] sm:max-w-[520px] md:max-w-3xl lg:max-w-4xl max-h-[86dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-5 md:gap-6 lg:gap-8 items-center">
-          {/* Mobile Header Bar (keeps photo strictly aligned below on mobile) */}
-          <div className="flex md:hidden items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-              <span className="inline-flex items-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/75 px-2.5 py-0.5 text-[9.5px] font-medium uppercase tracking-[0.16em] text-[#491012]">
-                {product.category}
-              </span>
-              {product.created_at && (
-                <span className="text-[10.5px] text-[#7A3B3A] truncate">
-                  Added {formatEditorialDate(product.created_at)}
-                </span>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close product details"
-              className="liquid-glass-subtle liquid-jelly shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
-            >
-              <X className="relative z-10 h-3.5 w-3.5" />
-            </button>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close product details"
+          className="liquid-glass-subtle liquid-jelly sticky top-0 float-right z-20 inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+        >
+          <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        </button>
+
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-start clear-both md:clear-none pt-0.5">
+          <div className="md:col-span-6 w-full max-w-[168px] sm:max-w-[215px] md:max-w-none mx-auto">
+            <ProductImageFrame src={product.image_url} alt={product.name} priority />
           </div>
 
-          {/* Centered, Borderless, Self-Fitting Photograph (No Side Bars & No Overflow) */}
-          <div className="md:col-span-6 flex items-center justify-center w-full min-w-0">
-            <div className="relative flex items-center justify-center max-w-full overflow-hidden rounded-xl sm:rounded-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={product.image_url}
-                alt={product.name}
-                loading="eager"
-                decoding="sync"
-                style={{
-                  objectFit: "contain",
-                  objectPosition: "center",
-                }}
-                className="block w-auto h-auto max-w-full max-h-[28dvh] sm:max-h-[34dvh] md:max-h-[min(64dvh,470px)] rounded-xl sm:rounded-2xl"
-              />
-            </div>
-          </div>
-
-          {/* Right / Bottom Details Column */}
-          <div className="md:col-span-6 flex flex-col justify-between space-y-2.5 sm:space-y-3.5 md:space-y-4 min-w-0">
+          <div className="md:col-span-6 flex flex-col justify-between space-y-3 sm:space-y-4 lg:space-y-5 pt-0.5 min-w-0">
             <div>
-              {/* Desktop Header Bar */}
-              <div className="hidden md:flex items-start justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className="inline-flex items-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/75 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#491012]">
-                    {product.category}
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="inline-flex items-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/75 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#491012]">
+                  {product.category}
+                </span>
+                {product.created_at && (
+                  <span className="text-[10.5px] sm:text-xs text-[#7A3B3A]">
+                    Added {formatEditorialDate(product.created_at)}
                   </span>
-                  {product.created_at && (
-                    <span className="text-xs text-[#7A3B3A]">
-                      Added {formatEditorialDate(product.created_at)}
-                    </span>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close product details"
-                  className="liquid-glass-subtle liquid-jelly shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
-                >
-                  <X className="relative z-10 h-4 w-4" />
-                </button>
+                )}
               </div>
 
-              <h2 className="md:mt-2.5 font-serif text-lg sm:text-2xl lg:text-3xl font-semibold leading-snug text-[#3A0706] line-clamp-2">
+              <h2 className="mt-1.5 sm:mt-3 font-serif text-xl sm:text-3xl lg:text-4xl font-semibold leading-snug sm:leading-tight text-[#3A0706]">
                 {product.name}
               </h2>
 
-              <p className="mt-0.5 sm:mt-1.5 font-serif text-lg sm:text-2xl lg:text-3xl font-semibold tabular-nums text-[#491012]">
+              <p className="mt-1 sm:mt-2.5 font-serif text-lg sm:text-2xl lg:text-3xl font-semibold tabular-nums text-[#491012]">
                 {formattedPrice}
               </p>
 
-              <div className="my-2 sm:my-3 md:my-3.5 h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
+              <div className="my-2.5 sm:my-4 lg:my-5 h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
 
-              <p className="text-xs sm:text-sm lg:text-base leading-snug sm:leading-relaxed text-[#491012]/85 line-clamp-2 sm:line-clamp-3 md:line-clamp-4">
+              <p className="text-xs sm:text-sm lg:text-base leading-snug sm:leading-relaxed text-[#491012]/85 whitespace-pre-line">
                 {product.description || "Handcrafted creation from the HOUSE OF REVA atelier."}
               </p>
             </div>
 
-            <div className="space-y-2 sm:space-y-2.5 md:space-y-3 pt-0.5">
+            <div className="space-y-2 sm:space-y-3 pt-1">
               <GPayModalButton
                 paymentNumber={paymentNumber}
                 paymentUpiId={paymentUpiId}
@@ -218,7 +179,7 @@ export function ProductDetailModal({
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[9.5px] sm:text-xs text-[#7A3B3A]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[9.5px] sm:text-xs text-[#7A3B3A]">
                 <Link
                   href={`/products/${product.id}`}
                   className="liquid-jelly inline-flex items-center gap-1 rounded-full px-2 py-1 sm:px-3 sm:py-1.5 font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#FAF5F0]/45"

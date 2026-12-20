@@ -698,20 +698,18 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
     z-index: 3;
   }
 
-  /* Mandatory Uncropped 7:10 Portrait Container — Zero Picture Borders or Boxy Cutouts */
+  /* Mandatory Uncropped 4:5 Portrait Container for All Dress Photographs — Zero White Wash */
   .reva-product-frame {
     position: relative;
     z-index: 10;
     width: 100%;
-    aspect-ratio: 7 / 10;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    background: linear-gradient(
-      180deg,
-      rgba(250, 245, 240, 0.34) 0%,
-      rgba(235, 222, 210, 0.44) 100%
-    );
-    border: none;
-    box-shadow: none;
+    background: #dfd0c2;
+    border: 1px solid rgba(73, 16, 18, 0.10);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 250, 244, 0.30),
+      inset 0 -3px 8px rgba(73, 16, 18, 0.08);
   }
 
   .reva-product-frame img {
