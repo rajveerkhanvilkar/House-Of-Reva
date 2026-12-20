@@ -97,10 +97,10 @@ export function LiquidGlassSelect({
             id={listId}
             role="listbox"
             aria-label={ariaLabel}
-            initial={{ opacity: 0, scale: 0.94, y: -6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -6 }}
-            transition={{ type: "spring", stiffness: 420, damping: 26, mass: 0.7 }}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="liquid-glass-menu absolute right-0 left-0 mt-2 z-50 max-h-64 overflow-y-auto overscroll-contain rounded-3xl p-1.5 space-y-1 origin-top"
           >
             {options.map((option) => {

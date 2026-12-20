@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Search, X } from "lucide-react";
@@ -30,12 +30,43 @@ export function Navbar({
   exploreLabel = "Explore",
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  // Scroll-driven specular reflection sweep for iOS / touch viewports without pointer hover
+  useEffect(() => {
+    const canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (canHoverFine || reducedMotion) return;
+
+    let rafId = 0;
+    const updateNavGlint = () => {
+      rafId = 0;
+      const el = navRef.current;
+      if (!el) return;
+      const pct = 22 + ((window.scrollY * 0.14) % 56);
+      el.style.setProperty("--mx", `${pct.toFixed(1)}%`);
+      el.style.setProperty("--my", "22%");
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateNavGlint);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
     <header className="fixed top-2 sm:top-3.5 lg:top-5 inset-x-0 z-40 px-2.5 sm:px-5 lg:px-6 pointer-events-none">
       <nav
+        ref={navRef}
         aria-label="Primary Navigation"
-        className="liquid-glass-nav pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 py-1.5 sm:px-5 sm:py-2 lg:px-6 lg:py-2.5 overflow-hidden"
+        className="liquid-glass-nav pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 py-1.5 sm:px-5 sm:py-2 lg:px-6 lg:py-2.5 overflow-clip"
       >
         <Link
           href="/"
@@ -116,38 +147,40 @@ export function Navbar({
         </div>
       </nav>
 
-      {/* Mobile Optical Watery Glass Drawer */}
+      {/* Mobile Optical Watery Glass Drawer — outer motion wrapper keeps scale/overflow off iOS WebKit backdrop layer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -6 }}
-            transition={{ type: "spring", stiffness: 380, damping: 26 }}
-            className="liquid-glass-nav-menu pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 lg:hidden origin-top overflow-hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden"
           >
-            <ul className="relative z-10 flex flex-col gap-2">
-              {NAV_LINKS.map((item) => (
-                <li key={item.href}>
+            <div className="liquid-glass-nav-menu pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 overflow-clip">
+              <ul className="relative z-10 flex flex-col gap-2">
+                {NAV_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="liquid-glass-nav-pill liquid-jelly block rounded-2xl px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
+                    >
+                      <span className="relative z-10">{item.label}</span>
+                    </Link>
+                  </li>
+                ))}
+                <li className="pt-1 sm:hidden">
                   <Link
-                    href={item.href}
+                    href="/#catalogue"
                     onClick={() => setMobileOpen(false)}
-                    className="liquid-glass-nav-pill liquid-jelly block rounded-2xl px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
+                    className="liquid-glass-dark liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF5F0]"
                   >
-                    <span className="relative z-10">{item.label}</span>
+                    <span className="relative z-10">{exploreLabel} Collection</span>
                   </Link>
                 </li>
-              ))}
-              <li className="pt-1 sm:hidden">
-                <Link
-                  href="/#catalogue"
-                  onClick={() => setMobileOpen(false)}
-                  className="liquid-glass-dark liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF5F0]"
-                >
-                  <span className="relative z-10">{exploreLabel} Collection</span>
-                </Link>
-              </li>
-            </ul>
+              </ul>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
