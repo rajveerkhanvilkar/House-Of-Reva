@@ -139,29 +139,41 @@ export function ProductDetailModal({
                 className="w-full"
               />
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1"
+                  className="block w-full"
                 >
-                  <LiquidGlassButton variant="glass" size="md" className="w-full">
-                    <MessageCircle className="h-4 w-4" />
-                    WhatsApp {boutiqueContactName.split(" ")[0]}
+                  <LiquidGlassButton
+                    variant="glass"
+                    size="md"
+                    className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                    WhatsApp
                   </LiquidGlassButton>
                 </a>
 
-                <a href={`tel:+${whatsappDigits}`} className="sm:w-auto">
-                  <LiquidGlassButton variant="glass" size="md" className="w-full">
-                    <Phone className="h-4 w-4" />
+                <a href={`tel:+${whatsappDigits}`} className="block w-full">
+                  <LiquidGlassButton
+                    variant="glass"
+                    size="md"
+                    className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                  >
+                    <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                     Call
                   </LiquidGlassButton>
                 </a>
 
-                <a href={mailtoUrl} className="sm:w-auto">
-                  <LiquidGlassButton variant="glass" size="md" className="w-full">
-                    <Mail className="h-4 w-4" />
+                <a href={mailtoUrl} className="block w-full">
+                  <LiquidGlassButton
+                    variant="glass"
+                    size="md"
+                    className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                  >
+                    <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                     Email
                   </LiquidGlassButton>
                 </a>

@@ -523,8 +523,8 @@ export function BoutiqueExperience({
                   className="liquid-glass liquid-glass-refract group rounded-[2rem] p-3.5 flex flex-col"
                 >
                   <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-dark absolute top-3 left-3 rounded-full px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAF5F0]">
-                      New Arrival
+                    <span className="liquid-glass-dark absolute top-2 left-2 z-10 rounded-full px-2 py-0.5 text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.14em] text-[#FAF5F0]">
+                      New
                     </span>
                   </ProductImageFrame>
 
@@ -708,7 +708,7 @@ export function BoutiqueExperience({
                   className="liquid-glass liquid-glass-refract group rounded-[2.25rem] p-4 flex flex-col"
                 >
                   <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-subtle absolute top-3 left-3 rounded-full px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#491012]">
+                    <span className="liquid-glass-subtle absolute top-2 left-2 z-10 rounded-full px-2 py-0.5 text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.14em] text-[#491012]">
                       {product.category}
                     </span>
                   </ProductImageFrame>

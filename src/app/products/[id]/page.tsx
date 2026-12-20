@@ -94,9 +94,9 @@ export default async function ProductDetailPage({
                 {product.description || `Handcrafted creation from the ${copy.brand_name} atelier.`}
               </p>
 
-              <p className="text-xs text-[#7A3B3A]">
+              <p className="text-xs text-[#682A29]">
                 Atelier Stylist: <strong className="text-[#3A0706]">{boutiqueContactName}</strong>{" "}
-                &middot; {boutiqueCity}
+                &middot; {boutiqueCity} &middot; {boutiquePhoneDisplay}
               </p>
 
               <div className="pt-2 space-y-3">
@@ -113,29 +113,42 @@ export default async function ProductDetailPage({
                   className="w-full"
                 />
 
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1"
+                    className="block w-full"
                   >
-                    <LiquidGlassButton variant="glass" size="lg" className="w-full">
-                      <MessageCircle className="h-4 w-4" />
-                      WhatsApp {boutiqueContactName.split(" ")[0]}
+                    <LiquidGlassButton
+                      variant="glass"
+                      size="md"
+                      className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                      WhatsApp
                     </LiquidGlassButton>
                   </a>
-                  <a href={`tel:+${whatsappDigits}`}>
-                    <LiquidGlassButton variant="glass" size="lg" className="w-full sm:w-auto">
-                      <Phone className="h-4 w-4" />
-                      {boutiquePhoneDisplay}
+                  <a href={`tel:+${whatsappDigits}`} className="block w-full">
+                    <LiquidGlassButton
+                      variant="glass"
+                      size="md"
+                      className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                    >
+                      <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                      Call
                     </LiquidGlassButton>
                   </a>
                   <a
                     href={`mailto:${boutiqueEmail}?subject=${encodeURIComponent(`Enquiry: ${product.name}`)}&body=${enquiryText}`}
+                    className="block w-full"
                   >
-                    <LiquidGlassButton variant="glass" size="lg" className="w-full sm:w-auto">
-                      <Mail className="h-4 w-4" />
+                    <LiquidGlassButton
+                      variant="glass"
+                      size="md"
+                      className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                    >
+                      <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                       Email
                     </LiquidGlassButton>
                   </a>

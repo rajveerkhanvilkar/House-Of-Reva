@@ -105,14 +105,28 @@ export function OpticalGlassDefs() {
           <feSpecularLighting
             in="dispMap"
             surfaceScale="3.2"
-            specularConstant="0.62"
-            specularExponent="40"
+            specularConstant="0.58"
+            specularExponent="38"
             lightingColor="#FFFFFF"
-            result="spec"
+            result="specTop"
           >
-            <fePointLight x="180" y="-120" z="220" />
+            <fePointLight x="180" y="-130" z="220" />
           </feSpecularLighting>
-          <feComposite in="spec" in2="SourceAlpha" operator="in" result="specMask" />
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.2"
+            specularConstant="0.56"
+            specularExponent="38"
+            lightingColor="#FFFFFF"
+            result="specBottom"
+          >
+            <fePointLight x="180" y="370" z="220" />
+          </feSpecularLighting>
+          <feMerge result="specBoth">
+            <feMergeNode in="specTop" />
+            <feMergeNode in="specBottom" />
+          </feMerge>
+          <feComposite in="specBoth" in2="SourceAlpha" operator="in" result="specMask" />
           <feBlend in="refracted" in2="specMask" mode="screen" />
         </filter>
 
@@ -148,11 +162,25 @@ export function OpticalGlassDefs() {
             specularConstant="0.45"
             specularExponent="36"
             lightingColor="#FFFFFF"
-            result="spec"
+            result="specTop"
           >
             <fePointLight x="120" y="-140" z="240" />
           </feSpecularLighting>
-          <feComposite in="spec" in2="SourceAlpha" operator="in" result="specMask" />
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="2.6"
+            specularConstant="0.42"
+            specularExponent="36"
+            lightingColor="#FFFFFF"
+            result="specBottom"
+          >
+            <fePointLight x="240" y="420" z="240" />
+          </feSpecularLighting>
+          <feMerge result="specBoth">
+            <feMergeNode in="specTop" />
+            <feMergeNode in="specBottom" />
+          </feMerge>
+          <feComposite in="specBoth" in2="SourceAlpha" operator="in" result="specMask" />
           <feBlend in="refracted" in2="specMask" mode="screen" />
         </filter>
 
