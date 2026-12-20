@@ -1,0 +1,464 @@
+@import "tailwindcss";
+
+:root {
+  /* HOUSE OF REVA — Exact Brand Palette Extracted from Original Logo */
+  --reva-oxblood: #491012;
+  --reva-oxblood-deep: #3a0706;
+  --reva-garnet: #4a0f13;
+  --reva-oxblood-soft: #5e1d1e;
+  --reva-rosewood: #7a3b3a;
+
+  --reva-silk-base: #d0beb0;
+  --reva-silk-light: #e4d4c7;
+  --reva-silk-mid: #ddcdc0;
+  --reva-silk-shadow: #b8a594;
+  --reva-taupe: #9e8978;
+
+  --reva-cream: #f4ece4;
+  --reva-ivory: #faf5f0;
+
+  /* Semantic Surface & Typography Tokens */
+  --surface-canvas: var(--reva-cream);
+  --surface-silk: var(--reva-silk-light);
+  --surface-ink: var(--reva-oxblood-deep);
+  --text-primary: var(--reva-oxblood-deep);
+  --text-secondary: var(--reva-rosewood);
+  --text-muted: var(--reva-taupe);
+  --border-hairline: rgba(73, 16, 18, 0.14);
+  --border-glass: rgba(255, 255, 255, 0.9);
+}
+
+@theme inline {
+  --color-oxblood: #491012;
+  --color-oxblood-deep: #3a0706;
+  --color-garnet: #4a0f13;
+  --color-oxblood-soft: #5e1d1e;
+  --color-rosewood: #7a3b3a;
+  --color-silk-base: #d0beb0;
+  --color-silk-light: #e4d4c7;
+  --color-silk-mid: #ddcdc0;
+  --color-silk-shadow: #b8a594;
+  --color-taupe: #9e8978;
+  --color-cream: #f4ece4;
+  --color-ivory: #faf5f0;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  background-color: var(--reva-cream);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--reva-cream);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+/* Mandatory Pre-Hydration & Active Intro Scroll Lock */
+html[data-intro-active="true"] {
+  background-color: #d6c5b7;
+}
+
+html[data-intro-active="true"],
+html[data-intro-active="true"] body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+  height: 100dvh !important;
+}
+
+.reva-ssr-intro-guard {
+  display: none;
+}
+
+html[data-intro-active="true"] .reva-ssr-intro-guard {
+  display: flex;
+}
+
+/* ============================================================================
+   SHARP CRYSTAL-CLEAR iOS OPTICAL LIQUID GLASS & PRISMATIC WATER DROPLETS
+   - Minimal blur (1.5px-5px) -> zero cloudiness or milky frost
+   - High optical clarity + crisp Snell-law edge refraction (url(#reva-lens-*))
+   - Full-spectrum prismatic Fresnel edge ring + glossy white specular glint
+   - Subtle pointer-following reflections (--mx, --my, --glass-angle)
+   ============================================================================ */
+@layer components {
+  /* 1. Crystal-Clear Optical Glass Cards & Vessels (Neutral transparent, zero yellow cast) */
+  .liquid-glass {
+    position: relative;
+    --mx: 30%;
+    --my: 16%;
+    --glass-angle: 132deg;
+    --glass-glow: 0;
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.03) 50%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+    backdrop-filter: blur(1.5px) saturate(112%) contrast(104%) brightness(1.02);
+    -webkit-backdrop-filter: blur(1.5px) saturate(112%) contrast(104%) brightness(1.02);
+    box-shadow:
+      inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -3px 7px 0 rgba(73, 16, 18, 0.12),
+      inset 1.5px 0 3px 0 rgba(255, 255, 255, 0.74),
+      inset -1px -1px 4px 0 rgba(220, 244, 255, 0.34),
+      0 20px 44px -14px rgba(58, 7, 6, 0.22),
+      0 7px 16px -6px rgba(255, 255, 255, 0.62);
+  }
+
+  /* Glossy Full-Spectrum Prismatic Fresnel Reflective Rim Ring */
+  .liquid-glass::before,
+  .liquid-glass-nav::before,
+  .liquid-glass-subtle::before,
+  .liquid-glass-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--glass-angle, 132deg),
+      rgba(255, 255, 255, 0.99) 0deg,
+      rgba(255, 232, 214, 0.72) 26deg,
+      rgba(218, 246, 255, 0.62) 52deg,
+      rgba(244, 224, 255, 0.56) 78deg,
+      rgba(73, 16, 18, 0.24) 122deg,
+      rgba(255, 246, 218, 0.52) 168deg,
+      rgba(255, 255, 255, 0.98) 208deg,
+      rgba(222, 246, 255, 0.58) 244deg,
+      rgba(255, 226, 236, 0.52) 276deg,
+      rgba(73, 16, 18, 0.20) 318deg,
+      rgba(255, 255, 255, 0.99) 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Sharp Glossy Specular Reflection + Subtle Spectral Prism Glint */
+  .liquid-glass::after,
+  .liquid-glass-nav::after,
+  .liquid-glass-subtle::after,
+  .liquid-glass-menu::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        210px circle at var(--mx, 28%) var(--my, 18%),
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(255, 244, 232, 0.20) 26%,
+        rgba(222, 245, 255, 0.12) 44%,
+        transparent 68%
+      ),
+      linear-gradient(
+        122deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(255, 236, 218, 0.12) 10%,
+        rgba(220, 246, 255, 0.10) 18%,
+        rgba(244, 224, 255, 0.08) 25%,
+        transparent 44%
+      );
+    opacity: calc(0.45 + var(--glass-glow, 0) * 0.55);
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* 2. Floating Optical Navbar — Warm Champagne Watery Glass & Subtle Blur (Uniform Across All Devices) */
+  .liquid-glass-nav {
+    position: relative;
+    --mx: 50%;
+    --my: 18%;
+    --glass-angle: 135deg;
+    --glass-glow: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 252, 245, 0.30) 0%,
+      rgba(244, 232, 216, 0.16) 54%,
+      rgba(228, 206, 184, 0.24) 100%
+    );
+    backdrop-filter: blur(5px) saturate(175%) contrast(105%) brightness(1.03);
+    -webkit-backdrop-filter: blur(5px) saturate(175%) contrast(105%) brightness(1.03);
+    box-shadow:
+      inset 0 2px 3px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -3px 8px 0 rgba(73, 16, 18, 0.16),
+      inset 2px 0 5px 0 rgba(255, 250, 242, 0.72),
+      inset -2px 0 5px 0 rgba(228, 212, 199, 0.45),
+      inset 0 0 16px 0 rgba(255, 248, 236, 0.24),
+      0 20px 44px -12px rgba(58, 7, 6, 0.24),
+      0 6px 14px -4px rgba(250, 245, 240, 0.62);
+  }
+
+  /* 3. Smaller Optical Droplets (Badges, Pills, Search, Controls) */
+  .liquid-glass-subtle {
+    position: relative;
+    --mx: 35%;
+    --my: 22%;
+    --glass-angle: 130deg;
+    --glass-glow: 0;
+    background: linear-gradient(
+      155deg,
+      rgba(255, 252, 246, 0.24) 0%,
+      rgba(244, 234, 222, 0.12) 55%,
+      rgba(228, 210, 192, 0.16) 100%
+    );
+    backdrop-filter: blur(4px) saturate(155%) contrast(104%);
+    -webkit-backdrop-filter: blur(4px) saturate(155%) contrast(104%);
+    box-shadow:
+      inset 0 1.5px 2.5px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -2.5px 6px 0 rgba(73, 16, 18, 0.12),
+      0 14px 30px -12px rgba(58, 7, 6, 0.17),
+      0 4px 10px -4px rgba(255, 252, 248, 0.52);
+  }
+
+  /* 4. Optical Watery Menu Box, Popovers & Dropdowns — Warm Champagne Reflection & Controlled Blur */
+  .liquid-glass-menu {
+    position: relative;
+    --mx: 38%;
+    --my: 14%;
+    --glass-angle: 136deg;
+    --glass-glow: 0;
+    background: linear-gradient(
+      158deg,
+      rgba(255, 252, 244, 0.36) 0%,
+      rgba(244, 232, 216, 0.24) 52%,
+      rgba(228, 206, 184, 0.30) 100%
+    );
+    backdrop-filter: blur(7px) saturate(180%) contrast(105%) brightness(1.03);
+    -webkit-backdrop-filter: blur(7px) saturate(180%) contrast(105%) brightness(1.03);
+    box-shadow:
+      inset 0 2.5px 4px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -3px 9px 0 rgba(73, 16, 18, 0.16),
+      inset 2px 0 6px 0 rgba(255, 250, 242, 0.78),
+      inset -2px 0 6px 0 rgba(228, 212, 199, 0.48),
+      inset 0 0 22px 0 rgba(255, 248, 236, 0.26),
+      0 26px 56px -14px rgba(58, 7, 6, 0.26),
+      0 8px 18px -6px rgba(250, 245, 240, 0.58);
+  }
+
+  /* 5. Glossy Lacquered Oxblood Crystal (Primary CTAs & Concierge Banner) */
+  .liquid-glass-dark {
+    position: relative;
+    --mx: 35%;
+    --my: 20%;
+    --glass-angle: 135deg;
+    --glass-glow: 0;
+    background: linear-gradient(
+      152deg,
+      rgba(108, 32, 34, 0.84) 0%,
+      rgba(73, 16, 18, 0.92) 52%,
+      rgba(50, 5, 5, 0.96) 100%
+    );
+    backdrop-filter: blur(4px) saturate(150%);
+    -webkit-backdrop-filter: blur(4px) saturate(150%);
+    border: 1px solid rgba(255, 250, 245, 0.44);
+    box-shadow:
+      inset 0 2px 3px 0 rgba(255, 255, 255, 0.54),
+      inset 0 -4px 8px 0 rgba(25, 2, 2, 0.78),
+      inset 1px 0 3px 0 rgba(220, 244, 255, 0.20),
+      inset 0 0 18px 0 rgba(255, 232, 214, 0.14),
+      0 18px 42px -12px rgba(58, 7, 6, 0.44);
+  }
+
+  .liquid-glass-dark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        210px circle at var(--mx, 30%) var(--my, 20%),
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 236, 220, 0.14) 34%,
+        transparent 68%
+      ),
+      linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(220, 244, 255, 0.08) 16%,
+        transparent 38%
+      );
+    opacity: calc(0.32 + var(--glass-glow, 0) * 0.68);
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Interactive Slime / Water-Droplet Jelly Physics for All Glassy Buttons & Pills */
+  .liquid-jelly {
+    transform-origin: center;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.22s ease,
+      background-color 0.25s ease;
+    will-change: transform;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    @supports not (-webkit-touch-callout: none) {
+      .liquid-glass-nav {
+        backdrop-filter: blur(5px) saturate(175%) contrast(105%) brightness(1.03) url(#reva-lens-pill);
+      }
+
+      .liquid-glass-menu {
+        backdrop-filter: blur(7px) saturate(180%) contrast(105%) brightness(1.03) url(#reva-lens-card);
+      }
+
+      .liquid-glass-refract {
+        backdrop-filter: blur(1.5px) saturate(140%) contrast(105%) brightness(1.03) url(#reva-lens-card);
+      }
+    }
+
+    .liquid-jelly:hover {
+      filter: brightness(1.05);
+    }
+  }
+
+  /* Travelling Specular Light Reflection */
+  .liquid-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-sheen::before {
+    z-index: 3;
+  }
+
+  /* Mandatory Uncropped 4:5 Portrait Container for All Dress Photographs */
+  .reva-product-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: radial-gradient(
+      circle at 28% 20%,
+      rgba(255, 253, 250, 0.46) 0%,
+      rgba(228, 212, 199, 0.28) 56%,
+      rgba(208, 190, 176, 0.26) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 0.92),
+      inset 0 -3px 8px rgba(73, 16, 18, 0.08);
+  }
+
+  .reva-product-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+}
+
+/* Organic Water Caustics & Fluid Reflection Motion */
+@keyframes caustic-drift {
+  0%,
+  100% {
+    transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(3%, 2.5%, 0) scale(1.08) rotate(5deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes caustic-counter {
+  0%,
+  100% {
+    transform: translate3d(3%, 1.5%, 0) scale(1.04) rotate(0deg);
+    opacity: 0.54;
+  }
+  50% {
+    transform: translate3d(-3%, -2.5%, 0) scale(0.96) rotate(-5deg);
+    opacity: 0.80;
+  }
+}
+
+@keyframes water-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.4);
+    opacity: 0;
+  }
+}
+
+.animate-caustic-slow {
+  animation: caustic-drift 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-caustic-counter {
+  animation: caustic-counter 17s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-water-ripple {
+  animation: water-ripple-expand 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Rich Silk-and-Water Canvas Atmosphere for Optical Refraction Depth */
+.silk-atmosphere {
+  background:
+    radial-gradient(1080px 660px at 8% 5%, rgba(73, 16, 18, 0.13) 0%, transparent 58%),
+    radial-gradient(940px 620px at 88% 12%, rgba(255, 252, 249, 0.96) 0%, transparent 56%),
+    radial-gradient(900px 680px at 22% 48%, rgba(184, 165, 148, 0.45) 0%, transparent 62%),
+    radial-gradient(980px 680px at 84% 70%, rgba(73, 16, 18, 0.11) 0%, transparent 58%),
+    radial-gradient(900px 720px at 52% 96%, rgba(184, 165, 148, 0.46) 0%, transparent 65%),
+    linear-gradient(180deg, #f3e8dd 0%, #e6d5c6 52%, #ddcabd 100%);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4ece4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(73, 16, 18, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(73, 16, 18, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-caustic-slow,
+  .animate-caustic-counter {
+    animation: none !important;
+  }
+}
