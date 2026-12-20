@@ -79,7 +79,7 @@ export function LiquidGlassButton({
           style={{ left: ripple.x, top: ripple.y }}
         />
       ))}
-      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
+      <span className="relative z-10 inline-flex items-center justify-center gap-1 sm:gap-2 max-w-full min-w-0">{children}</span>
     </button>
   );
 }

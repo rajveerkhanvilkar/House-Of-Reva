@@ -76,56 +76,56 @@ export function ProductDetailModal({
       role="dialog"
       aria-modal="true"
       aria-label={product.name}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#3A0706]/35 backdrop-blur-lg"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-[#3A0706]/35 backdrop-blur-lg"
       onClick={onClose}
     >
       <div
-        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto rounded-[2.25rem] p-4 sm:p-8"
+        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-[336px] sm:max-w-[520px] md:max-w-3xl lg:max-w-4xl max-h-[86dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="liquid-glass-subtle liquid-jelly sticky top-0 float-right z-20 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+          className="liquid-glass-subtle liquid-jelly sticky top-0 float-right z-20 inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
         >
-          <X className="relative z-10 h-4 w-4" />
+          <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
         </button>
 
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start clear-both md:clear-none pt-1">
-          <div className="md:col-span-6">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-start clear-both md:clear-none pt-0.5">
+          <div className="md:col-span-6 w-full max-w-[168px] sm:max-w-[215px] md:max-w-none mx-auto">
             <ProductImageFrame src={product.image_url} alt={product.name} priority />
           </div>
 
-          <div className="md:col-span-6 flex flex-col justify-between space-y-5 pt-1">
+          <div className="md:col-span-6 flex flex-col justify-between space-y-3 sm:space-y-4 lg:space-y-5 pt-0.5 min-w-0">
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/75 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#491012]">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="inline-flex items-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/75 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#491012]">
                   {product.category}
                 </span>
                 {product.created_at && (
-                  <span className="text-xs text-[#7A3B3A]">
+                  <span className="text-[10.5px] sm:text-xs text-[#7A3B3A]">
                     Added {formatEditorialDate(product.created_at)}
                   </span>
                 )}
               </div>
 
-              <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#3A0706]">
+              <h2 className="mt-1.5 sm:mt-3 font-serif text-xl sm:text-3xl lg:text-4xl font-semibold leading-snug sm:leading-tight text-[#3A0706]">
                 {product.name}
               </h2>
 
-              <p className="mt-3 font-serif text-2xl sm:text-3xl font-semibold tabular-nums text-[#491012]">
+              <p className="mt-1 sm:mt-2.5 font-serif text-lg sm:text-2xl lg:text-3xl font-semibold tabular-nums text-[#491012]">
                 {formattedPrice}
               </p>
 
-              <div className="my-5 h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
+              <div className="my-2.5 sm:my-4 lg:my-5 h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
 
-              <p className="text-sm sm:text-base leading-relaxed text-[#491012]/85 whitespace-pre-line">
+              <p className="text-xs sm:text-sm lg:text-base leading-snug sm:leading-relaxed text-[#491012]/85 whitespace-pre-line">
                 {product.description || "Handcrafted creation from the HOUSE OF REVA atelier."}
               </p>
             </div>
 
-            <div className="space-y-3 pt-2">
+            <div className="space-y-2 sm:space-y-3 pt-1">
               <GPayModalButton
                 paymentNumber={paymentNumber}
                 paymentUpiId={paymentUpiId}
@@ -136,69 +136,69 @@ export function ProductDetailModal({
                 whatsappDigits={whatsappDigits}
                 variant="primary"
                 size="md"
-                className="w-full"
+                className="w-full !py-2 sm:!py-2.5 lg:!py-3 text-[10px] sm:text-xs lg:text-sm"
               />
 
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full"
+                  className="block w-full min-w-0"
                 >
                   <LiquidGlassButton
                     variant="glass"
-                    size="md"
-                    className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                    size="sm"
+                    className="w-full h-9 sm:h-11 min-h-[36px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-                    WhatsApp
+                    <MessageCircle className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
+                    <span className="truncate">WhatsApp</span>
                   </LiquidGlassButton>
                 </a>
 
-                <a href={`tel:+${whatsappDigits}`} className="block w-full">
+                <a href={`tel:+${whatsappDigits}`} className="block w-full min-w-0">
                   <LiquidGlassButton
                     variant="glass"
-                    size="md"
-                    className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                    size="sm"
+                    className="w-full h-9 sm:h-11 min-h-[36px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
                   >
-                    <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-                    Call
+                    <Phone className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
+                    <span className="truncate">Call</span>
                   </LiquidGlassButton>
                 </a>
 
-                <a href={mailtoUrl} className="block w-full">
+                <a href={mailtoUrl} className="block w-full min-w-0">
                   <LiquidGlassButton
                     variant="glass"
-                    size="md"
-                    className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                    size="sm"
+                    className="w-full h-9 sm:h-11 min-h-[36px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
                   >
-                    <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-                    Email
+                    <Mail className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
+                    <span className="truncate">Email</span>
                   </LiquidGlassButton>
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-[#7A3B3A]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[9.5px] sm:text-xs text-[#7A3B3A]">
                 <Link
                   href={`/products/${product.id}`}
-                  className="liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium uppercase tracking-[0.16em] text-[#491012] hover:bg-[#FAF5F0]/45"
+                  className="liquid-jelly inline-flex items-center gap-1 rounded-full px-2 py-1 sm:px-3 sm:py-1.5 font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#FAF5F0]/45"
                 >
-                  Open Full Page <ExternalLink className="h-3.5 w-3.5" />
+                  Open Full Page <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </Link>
 
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium uppercase tracking-[0.16em] text-[#491012] hover:bg-[#FAF5F0]/45 cursor-pointer"
+                  className="liquid-jelly inline-flex items-center gap-1 rounded-full px-2 py-1 sm:px-3 sm:py-1.5 font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#FAF5F0]/45 cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5" /> Link Copied
+                      <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> Link Copied
                     </>
                   ) : (
                     <>
-                      <Share2 className="h-3.5 w-3.5" /> Copy Link
+                      <Share2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> Copy Link
                     </>
                   )}
                 </button>

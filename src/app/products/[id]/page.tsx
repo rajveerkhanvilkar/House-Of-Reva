@@ -64,42 +64,42 @@ export default async function ProductDetailPage({
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Collection
         </Link>
 
-        <div className="liquid-glass rounded-[2.25rem] p-5 sm:p-8 lg:p-10">
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="md:col-span-6">
+        <div className="liquid-glass rounded-3xl sm:rounded-[2.25rem] p-4 sm:p-8 lg:p-10">
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
+            <div className="md:col-span-6 w-full max-w-[235px] sm:max-w-[300px] md:max-w-none mx-auto">
               <ProductImageFrame src={product.image_url} alt={product.name} priority />
             </div>
 
-            <div className="md:col-span-6 space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="liquid-glass-subtle inline-flex items-center rounded-full px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#491012]">
+            <div className="md:col-span-6 space-y-4 sm:space-y-6 min-w-0">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                <span className="liquid-glass-subtle inline-flex items-center rounded-full px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#491012]">
                   {product.category}
                 </span>
-                <span className="text-xs text-[#7A3B3A]">
+                <span className="text-[11px] sm:text-xs text-[#7A3B3A]">
                   Curated {formatEditorialDate(product.created_at)}
                 </span>
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-5xl font-semibold leading-tight text-[#3A0706]">
+              <h1 className="font-serif text-2xl sm:text-5xl font-semibold leading-tight text-[#3A0706]">
                 {product.name}
               </h1>
 
-              <p className="font-serif text-3xl sm:text-4xl font-semibold tabular-nums text-[#491012]">
+              <p className="font-serif text-2xl sm:text-4xl font-semibold tabular-nums text-[#491012]">
                 {formattedPrice}
               </p>
 
               <div className="h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
 
-              <p className="text-sm sm:text-base leading-relaxed text-[#491012]/85 whitespace-pre-line">
+              <p className="text-xs sm:text-base leading-relaxed text-[#491012]/85 whitespace-pre-line">
                 {product.description || `Handcrafted creation from the ${copy.brand_name} atelier.`}
               </p>
 
-              <p className="text-xs text-[#682A29]">
+              <p className="text-[11px] sm:text-xs text-[#682A29]">
                 Atelier Stylist: <strong className="text-[#3A0706]">{boutiqueContactName}</strong>{" "}
                 &middot; {boutiqueCity} &middot; {boutiquePhoneDisplay}
               </p>
 
-              <div className="pt-2 space-y-3">
+              <div className="pt-1 sm:pt-2 space-y-2.5 sm:space-y-3">
                 <GPayModalButton
                   paymentNumber={copy.payment_number}
                   paymentUpiId={copy.payment_upi_id}
@@ -110,46 +110,46 @@ export default async function ProductDetailPage({
                   whatsappDigits={whatsappDigits}
                   variant="primary"
                   size="lg"
-                  className="w-full"
+                  className="w-full !py-2.5 sm:!py-3 text-[11px] sm:text-sm"
                 />
 
-                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block w-full"
+                    className="block w-full min-w-0"
                   >
                     <LiquidGlassButton
                       variant="glass"
-                      size="md"
-                      className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                      size="sm"
+                      className="w-full h-10 sm:h-11 min-h-[40px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
                     >
-                      <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-                      WhatsApp
+                      <MessageCircle className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
+                      <span className="truncate">WhatsApp</span>
                     </LiquidGlassButton>
                   </a>
-                  <a href={`tel:+${whatsappDigits}`} className="block w-full">
+                  <a href={`tel:+${whatsappDigits}`} className="block w-full min-w-0">
                     <LiquidGlassButton
                       variant="glass"
-                      size="md"
-                      className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                      size="sm"
+                      className="w-full h-10 sm:h-11 min-h-[40px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
                     >
-                      <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-                      Call
+                      <Phone className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
+                      <span className="truncate">Call</span>
                     </LiquidGlassButton>
                   </a>
                   <a
                     href={`mailto:${boutiqueEmail}?subject=${encodeURIComponent(`Enquiry: ${product.name}`)}&body=${enquiryText}`}
-                    className="block w-full"
+                    className="block w-full min-w-0"
                   >
                     <LiquidGlassButton
                       variant="glass"
-                      size="md"
-                      className="w-full h-11 min-h-[44px] !px-2 sm:!px-3 text-[11px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap"
+                      size="sm"
+                      className="w-full h-10 sm:h-11 min-h-[40px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
                     >
-                      <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-                      Email
+                      <Mail className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
+                      <span className="truncate">Email</span>
                     </LiquidGlassButton>
                   </a>
                 </div>
