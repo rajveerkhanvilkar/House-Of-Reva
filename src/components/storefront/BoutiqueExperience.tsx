@@ -527,7 +527,7 @@ export function BoutiqueExperience({
                 >
                   <ProductImageFrame src={product.image_url} alt={product.name}>
                     <span className="liquid-glass-dark absolute top-1 left-1 sm:top-2 sm:left-2 z-10 rounded-full px-1.5 sm:px-2 py-[1px] sm:py-0.5 text-[6px] sm:text-[8px] lg:text-[8.5px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#FAF5F0]">
-                      New
+                      <span className="relative z-10">New</span>
                     </span>
                   </ProductImageFrame>
 
@@ -719,8 +719,8 @@ export function BoutiqueExperience({
                   className="liquid-glass liquid-glass-refract group min-w-0 rounded-xl sm:rounded-2xl lg:rounded-[2.25rem] p-1 sm:p-2.5 lg:p-4 flex flex-col cursor-pointer"
                 >
                   <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-subtle absolute top-1 left-1 sm:top-2 sm:left-2 z-10 rounded-full px-1.5 sm:px-2 py-[1px] sm:py-0.5 text-[5.5px] sm:text-[8px] lg:text-[8.5px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.14em] text-[#491012] max-w-[85%] truncate">
-                      {product.category}
+                    <span className="liquid-glass-dark absolute top-1 left-1 sm:top-2 sm:left-2 z-10 rounded-full px-1.5 sm:px-2 py-[1px] sm:py-0.5 text-[5.5px] sm:text-[8px] lg:text-[8.5px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.14em] text-[#FAF5F0] max-w-[85%] truncate">
+                      <span className="relative z-10">{product.category}</span>
                     </span>
                   </ProductImageFrame>
 
