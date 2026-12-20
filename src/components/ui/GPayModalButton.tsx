@@ -15,7 +15,7 @@ interface GPayModalButtonProps {
   note?: string;
   label?: string;
   whatsappDigits?: string;
-  variant?: "primary" | "glass" | "outline";
+  variant?: "primary" | "glass" | "outline" | "dark-glass";
   size?: "sm" | "md" | "lg";
   className?: string;
 }

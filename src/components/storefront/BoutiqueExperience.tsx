@@ -804,7 +804,7 @@ export function BoutiqueExperience({
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-center">
               <div className="lg:col-span-6 w-full max-w-[260px] sm:max-w-sm lg:max-w-none mx-auto">
                 <div className="liquid-glass-subtle rounded-xl sm:rounded-2xl lg:rounded-[2rem] p-1.5 sm:p-2 lg:p-2.5 overflow-hidden">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg sm:rounded-xl lg:rounded-[1.5rem] bg-[#D0BEB0]">
+                  <div className="relative z-10 aspect-[4/3] w-full overflow-hidden rounded-lg sm:rounded-xl lg:rounded-[1.5rem] bg-[#D0BEB0]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={media.maison_image}
@@ -879,8 +879,8 @@ export function BoutiqueExperience({
                   {copy.contact_description}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pt-1 text-[11px] sm:text-xs lg:text-sm text-[#FAF5F0]/90">
-                  <div className="liquid-glass-subtle flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pt-1 text-[11px] sm:text-xs lg:text-sm text-[#FAF5F0]">
+                  <div className="liquid-glass-on-dark liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5">
                     <UserCheck className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
                     <span className="relative z-10 truncate">
                       Contact:{" "}
@@ -889,20 +889,20 @@ export function BoutiqueExperience({
                       </strong>
                     </span>
                   </div>
-                  <div className="liquid-glass-subtle flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5">
+                  <div className="liquid-glass-on-dark liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5">
                     <MapPin className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
                     <span className="relative z-10 truncate">{activeCity}</span>
                   </div>
                   <a
                     href={`tel:+${whatsappDigits}`}
-                    className="liquid-glass-subtle liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 hover:brightness-110 transition-[filter]"
+                    className="liquid-glass-on-dark liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 hover:brightness-115 transition-[filter]"
                   >
                     <Phone className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
                     <span className="relative z-10 text-[#FAF5F0] font-medium">{activePhoneDisplay}</span>
                   </a>
                   <a
                     href={`mailto:${activeEmail}`}
-                    className="liquid-glass-subtle liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 hover:brightness-110 transition-[filter] truncate"
+                    className="liquid-glass-on-dark liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 hover:brightness-115 transition-[filter] truncate"
                   >
                     <Mail className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
                     <span className="relative z-10 truncate text-[#FAF5F0]">{activeEmail}</span>
@@ -918,9 +918,9 @@ export function BoutiqueExperience({
                   className="w-full"
                 >
                   <LiquidGlassButton
-                    variant="glass"
+                    variant="dark-glass"
                     size="md"
-                    className="liquid-glass-pearl w-full !py-2.5 sm:!py-3 text-[11px] sm:text-xs lg:text-sm whitespace-nowrap"
+                    className="w-full !py-2.5 sm:!py-3 text-[11px] sm:text-xs lg:text-sm whitespace-nowrap"
                   >
                     <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                     WhatsApp {activeContactName.split(" ")[0]}
@@ -933,14 +933,14 @@ export function BoutiqueExperience({
                   note={`${copy.brand_name} Bespoke Payment`}
                   label={`${copy.payment_button_label} · ${copy.payment_number}`}
                   whatsappDigits={whatsappDigits}
-                  variant="glass"
+                  variant="dark-glass"
                   size="md"
-                  className="liquid-glass-pearl w-full !py-2.5 sm:!py-3 text-[11px] sm:text-xs lg:text-sm whitespace-nowrap"
+                  className="w-full !py-2.5 sm:!py-3 text-[11px] sm:text-xs lg:text-sm whitespace-nowrap"
                 />
                 <a href={`tel:+${whatsappDigits}`} className="w-full">
                   <button
                     type="button"
-                    className="liquid-glass-subtle liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs lg:text-sm font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#FAF5F0] hover:brightness-115 cursor-pointer whitespace-nowrap"
+                    className="liquid-glass-on-dark liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs lg:text-sm font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#FAF5F0] hover:brightness-115 cursor-pointer whitespace-nowrap"
                   >
                     <Phone className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                     <span className="relative z-10 truncate">Call {activePhoneDisplay}</span>

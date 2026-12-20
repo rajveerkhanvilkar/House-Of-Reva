@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { LENS_CARD_DATA_URI, LENS_PILL_DATA_URI } from "@/lib/lens-maps";
 
 const GLASS_SELECTOR =
-  ".liquid-glass, .liquid-glass-nav, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark";
+  ".liquid-glass, .liquid-glass-nav, .liquid-glass-nav-menu, .liquid-glass-nav-pill, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark, .liquid-glass-on-dark";
 
 /**
  * Global SVG optical refraction filters + laptop/desktop-only mouse pointer tracker.

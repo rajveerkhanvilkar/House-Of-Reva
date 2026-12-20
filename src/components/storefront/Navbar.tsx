@@ -49,7 +49,7 @@ export function Navbar({
             className="h-7 w-7 sm:h-9 sm:w-9 lg:h-11 lg:w-11 shrink-0 transition-transform duration-500 group-hover:scale-105"
           />
           <div className="flex flex-col leading-none min-w-0">
-            <span className="font-serif text-[13px] sm:text-base lg:text-lg font-bold tracking-[0.12em] sm:tracking-[0.16em] lg:tracking-[0.18em] text-[#3A0706] [text-shadow:0_1px_10px_rgba(255,252,248,0.85)] truncate">
+            <span className="font-serif text-[13px] sm:text-base lg:text-lg font-bold tracking-[0.12em] sm:tracking-[0.16em] lg:tracking-[0.18em] text-[#3A0706] [text-shadow:0_1px_10px_rgba(255,244,210,0.85)] truncate">
               {brandName}
             </span>
             <span className="hidden sm:block text-[8px] lg:text-[9px] font-medium tracking-[0.28em] lg:tracking-[0.34em] uppercase text-[#5E1D1E] mt-0.5">
@@ -64,7 +64,7 @@ export function Navbar({
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="liquid-jelly inline-block rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#3A0706] [text-shadow:0_1px_8px_rgba(255,252,248,0.85)] hover:bg-[#FAF5F0]/45 transition-colors duration-300"
+                className="liquid-jelly inline-block rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#3A0706] [text-shadow:0_1px_8px_rgba(255,244,210,0.75)] hover:bg-[#F5D882]/26 transition-colors duration-300"
               >
                 {item.label}
               </Link>
@@ -79,7 +79,7 @@ export function Navbar({
               type="button"
               onClick={onSearchClick}
               aria-label="Search Catalogue"
-              className="liquid-glass-subtle liquid-jelly inline-flex h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+              className="liquid-glass-nav-pill liquid-jelly inline-flex h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
             >
               <Search className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
@@ -87,7 +87,7 @@ export function Navbar({
             <Link
               href="/#catalogue"
               aria-label="Browse Catalogue"
-              className="liquid-glass-subtle liquid-jelly inline-flex h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0]"
+              className="liquid-glass-nav-pill liquid-jelly inline-flex h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0]"
             >
               <Search className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
@@ -105,7 +105,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
             aria-expanded={mobileOpen}
-            className="liquid-glass-subtle liquid-jelly inline-flex lg:hidden h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-[#491012] cursor-pointer"
+            className="liquid-glass-nav-pill liquid-jelly inline-flex lg:hidden h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-[#491012] cursor-pointer"
           >
             {mobileOpen ? (
               <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -124,7 +124,7 @@ export function Navbar({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -6 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
-            className="liquid-glass-menu pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 lg:hidden origin-top overflow-hidden"
+            className="liquid-glass-nav-menu pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 lg:hidden origin-top overflow-hidden"
           >
             <ul className="relative z-10 flex flex-col gap-2">
               {NAV_LINKS.map((item) => (
@@ -132,7 +132,7 @@ export function Navbar({
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="liquid-glass-subtle liquid-jelly block rounded-2xl !bg-[#FAF5F0]/72 px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,252,248,0.95)]"
+                    className="liquid-glass-nav-pill liquid-jelly block rounded-2xl px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
                   >
                     <span className="relative z-10">{item.label}</span>
                   </Link>

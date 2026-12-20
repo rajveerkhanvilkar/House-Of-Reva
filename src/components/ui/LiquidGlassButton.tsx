@@ -9,7 +9,7 @@ interface Ripple {
 }
 
 interface LiquidGlassButtonProps {
-  variant?: "primary" | "glass" | "outline";
+  variant?: "primary" | "glass" | "outline" | "dark-glass";
   size?: "sm" | "md" | "lg";
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
@@ -59,6 +59,7 @@ export function LiquidGlassButton({
     primary: "liquid-glass-dark text-[#FAF5F0] hover:brightness-110",
     glass: "liquid-glass text-[#3A0706]",
     outline: "liquid-glass-subtle text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0]",
+    "dark-glass": "liquid-glass-on-dark text-[#FAF5F0] hover:brightness-115",
   }[variant];
 
   return (
