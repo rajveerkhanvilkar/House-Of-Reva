@@ -381,43 +381,43 @@ export function BoutiqueExperience({
         className="relative z-10"
       >
         {/* 1. EDITORIAL FASHION HERO SECTION */}
-        <section className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-34 lg:pt-36 pb-14 sm:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left space-y-5 sm:space-y-6">
-              <div className="liquid-glass liquid-jelly inline-flex max-w-full items-center gap-2 sm:gap-2.5 rounded-full px-3.5 sm:px-4 py-1.5">
-                <span className="relative z-10 h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#491012]" />
-                <span className="relative z-10 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.24em] text-[#491012] leading-snug">
+        <section className="relative mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-36 pb-8 sm:pb-14 lg:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-center">
+            <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left space-y-3 sm:space-y-4 lg:space-y-6">
+              <div className="liquid-glass liquid-jelly inline-flex max-w-full items-center gap-1.5 sm:gap-2.5 rounded-full px-2.5 sm:px-3.5 lg:px-4 py-1 sm:py-1.5">
+                <span className="relative z-10 h-1.5 w-1.5 lg:h-2 lg:w-2 shrink-0 rounded-full bg-[#491012]" />
+                <span className="relative z-10 text-[8.5px] sm:text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.11em] sm:tracking-[0.2em] lg:tracking-[0.24em] text-[#491012] leading-snug">
                   {copy.hero_badge}
                 </span>
               </div>
 
               <h1
                 data-testid="hero-headline"
-                className="font-serif text-[2.25rem] sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.08] tracking-[-0.015em] text-[#3A0706]"
+                className="font-serif text-[1.65rem] sm:text-4xl lg:text-[4.25rem] font-semibold leading-[1.08] tracking-[-0.015em] text-[#3A0706]"
               >
                 <span className="block">{copy.hero_headline_line1}</span>
                 <span className="block">{copy.hero_headline_line2}</span>
               </h1>
 
-              <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#491012]/85">
+              <p className="max-w-md lg:max-w-xl text-xs sm:text-sm lg:text-base leading-relaxed text-[#491012]/85">
                 {copy.hero_description}
               </p>
 
-              <div className="w-full sm:w-auto flex flex-col sm:flex-row justify-center lg:justify-start items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+              <div className="w-full max-w-sm sm:max-w-none sm:w-auto grid grid-cols-2 sm:flex sm:flex-row justify-center lg:justify-start items-stretch sm:items-center gap-2 sm:gap-3 lg:gap-4 pt-0.5">
                 <LiquidGlassButton
                   variant="primary"
-                  size="lg"
-                  className="w-full sm:w-auto"
+                  size="md"
+                  className="w-full sm:w-auto !px-3 sm:!px-6 lg:!px-8 !py-2 sm:!py-2.5 lg:!py-3.5 text-[10px] sm:text-xs lg:text-sm tracking-[0.1em] sm:tracking-[0.16em]"
                   onClick={() => scrollToCatalogue()}
                 >
                   {copy.hero_primary_cta}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
                 </LiquidGlassButton>
 
                 <LiquidGlassButton
                   variant="glass"
-                  size="lg"
-                  className="w-full sm:w-auto"
+                  size="md"
+                  className="w-full sm:w-auto !px-3 sm:!px-6 lg:!px-8 !py-2 sm:!py-2.5 lg:!py-3.5 text-[10px] sm:text-xs lg:text-sm tracking-[0.1em] sm:tracking-[0.16em]"
                   onClick={() => {
                     document.getElementById("maison")?.scrollIntoView({ behavior: "smooth" });
                   }}
@@ -427,18 +427,18 @@ export function BoutiqueExperience({
               </div>
 
               {/* Authentic Silk Crest Accent Card */}
-              <div className="liquid-glass liquid-jelly w-full max-w-md inline-flex items-center gap-3.5 sm:gap-4 rounded-3xl p-3.5 sm:p-4 text-left">
+              <div className="liquid-glass liquid-jelly w-full max-w-sm lg:max-w-md inline-flex items-center gap-2.5 sm:gap-3.5 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 lg:p-4 text-left">
                 <BrandLogo
                   variant="silk"
                   size="md"
                   src={media.hero_crest}
-                  className="relative z-10 h-12 w-12 sm:h-14 sm:w-14 shrink-0 border border-[#FAF5F0]/70"
+                  className="relative z-10 h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 shrink-0 border border-[#FAF5F0]/70"
                 />
                 <div className="relative z-10 min-w-0">
-                  <p className="font-serif text-sm sm:text-base font-semibold tracking-wide text-[#3A0706]">
+                  <p className="font-serif text-xs sm:text-sm lg:text-base font-semibold tracking-wide text-[#3A0706]">
                     {copy.hero_crest_title}
                   </p>
-                  <p className="text-xs text-[#682A29] leading-snug">
+                  <p className="text-[10.5px] sm:text-xs text-[#682A29] leading-snug">
                     {copy.hero_crest_subtitle}
                   </p>
                 </div>
@@ -446,9 +446,9 @@ export function BoutiqueExperience({
             </div>
 
             {/* Hero Fashion Photography inside Optical Convex Glass Frame */}
-            <div className="lg:col-span-6">
-              <div className="liquid-glass liquid-glass-refract relative rounded-[2.5rem] p-3.5 sm:p-4 overflow-hidden">
-                <div className="relative z-10 aspect-[3/4] w-full overflow-hidden rounded-[1.85rem] bg-[#D0BEB0]">
+            <div className="lg:col-span-6 w-full max-w-[235px] sm:max-w-[310px] lg:max-w-none mx-auto">
+              <div className="liquid-glass liquid-glass-refract relative rounded-[1.45rem] sm:rounded-[2rem] lg:rounded-[2.5rem] p-2 sm:p-3 lg:p-4 overflow-hidden">
+                <div className="relative z-10 aspect-[3/4] w-full overflow-hidden rounded-[1.1rem] sm:rounded-[1.5rem] lg:rounded-[1.85rem] bg-[#D0BEB0]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={media.hero_image}
@@ -462,23 +462,23 @@ export function BoutiqueExperience({
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3A0706]/55 via-transparent to-transparent"
                   />
-                  <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
-                    <div className="liquid-glass liquid-jelly rounded-3xl px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-3">
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 lg:bottom-6 lg:left-6 lg:right-6">
+                    <div className="liquid-glass liquid-jelly rounded-2xl sm:rounded-3xl px-2.5 py-2 sm:px-4 sm:py-2.5 lg:px-5 lg:py-3.5 flex items-center justify-between gap-2 sm:gap-3">
                       <div className="relative z-10 min-w-0">
-                        <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#FAF5F0] drop-shadow-sm">
+                        <p className="text-[8px] sm:text-[9.5px] lg:text-[10px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.26em] text-[#FAF5F0] drop-shadow-sm">
                           {copy.hero_muse_eyebrow}
                         </p>
-                        <p className="font-serif text-base sm:text-lg font-semibold text-[#FAF5F0] drop-shadow-sm truncate">
+                        <p className="font-serif text-xs sm:text-sm lg:text-lg font-semibold text-[#FAF5F0] drop-shadow-sm truncate">
                           {copy.hero_muse_title}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => scrollToCatalogue("Sarees")}
-                        className="liquid-glass-dark liquid-jelly relative z-10 shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#FAF5F0] cursor-pointer"
+                        className="liquid-glass-dark liquid-jelly relative z-10 shrink-0 inline-flex h-7 w-7 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#FAF5F0] cursor-pointer"
                         aria-label="Explore Sarees Collection"
                       >
-                        <ArrowRight className="relative z-10 h-4 w-4" />
+                        <ArrowRight className="relative z-10 h-3 w-3 sm:h-3.5 sm:w-3.5 lg:h-4 lg:w-4" />
                       </button>
                     </div>
                   </div>
@@ -490,80 +490,87 @@ export function BoutiqueExperience({
 
         <WaterHorizonDivider />
 
-        {/* 2. NEW ARRIVALS */}
+        {/* 2. NEW ARRIVALS — 4-Column Compact Cards on Mobile & Tablet */}
         <section
           id="new-arrivals"
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20"
+          className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-20"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#682A29]">
+          <div className="flex flex-row items-end justify-between gap-2 mb-4 sm:mb-7 lg:mb-10">
+            <div className="min-w-0">
+              <p className="text-[9px] sm:text-[10.5px] lg:text-[11px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.28em] text-[#682A29]">
                 {copy.arrivals_eyebrow}
               </p>
-              <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold text-[#3A0706]">
+              <h2 className="mt-1 font-serif text-xl sm:text-3xl lg:text-4xl font-semibold text-[#3A0706]">
                 {copy.arrivals_title}
               </h2>
             </div>
             <button
               type="button"
               onClick={() => scrollToCatalogue("All")}
-              className="liquid-glass-subtle liquid-jelly self-start sm:self-auto inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-[#491012] cursor-pointer"
+              className="liquid-glass-subtle liquid-jelly shrink-0 inline-flex items-center gap-1 sm:gap-2 rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-[8.5px] sm:text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#491012] cursor-pointer whitespace-nowrap"
             >
-              <span className="relative z-10 inline-flex items-center gap-2">
-                {copy.arrivals_cta} <ArrowRight className="h-3.5 w-3.5" />
+              <span className="relative z-10 inline-flex items-center gap-1 sm:gap-2">
+                <span className="sm:hidden">Catalogue</span>
+                <span className="hidden sm:inline">{copy.arrivals_cta}</span>
+                <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               </span>
             </button>
           </div>
 
           {newArrivals.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-3 md:gap-4 lg:gap-6">
               {newArrivals.map((product) => (
                 <article
                   key={product.id}
-                  className="liquid-glass liquid-glass-refract group rounded-[2rem] p-3.5 flex flex-col"
+                  onClick={() => setActiveProduct(product)}
+                  className="liquid-glass liquid-glass-refract group min-w-0 rounded-xl sm:rounded-2xl lg:rounded-[2rem] p-1 sm:p-2 lg:p-3.5 flex flex-col cursor-pointer"
                 >
                   <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-dark absolute top-2 left-2 z-10 rounded-full px-2 py-0.5 text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.14em] text-[#FAF5F0]">
+                    <span className="liquid-glass-dark absolute top-1 left-1 sm:top-2 sm:left-2 z-10 rounded-full px-1.5 sm:px-2 py-[1px] sm:py-0.5 text-[6px] sm:text-[8px] lg:text-[8.5px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#FAF5F0]">
                       New
                     </span>
                   </ProductImageFrame>
 
-                  <div className="relative z-10 mt-4 flex-1 flex flex-col justify-between px-1">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#682A29]">
+                  <div className="relative z-10 mt-1.5 sm:mt-2.5 lg:mt-4 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
+                    <div className="min-w-0">
+                      <p className="hidden sm:block text-[8px] md:text-[9px] lg:text-[10px] uppercase tracking-[0.16em] lg:tracking-[0.22em] text-[#682A29] truncate">
                         {product.category}
                       </p>
-                      <h3 className="mt-1 font-serif text-xl font-semibold text-[#3A0706] line-clamp-1">
+                      <h3 className="mt-0.5 font-serif text-[10px] sm:text-xs md:text-sm lg:text-xl font-semibold text-[#3A0706] line-clamp-1 leading-tight">
                         {product.name}
                       </h3>
-                      <p className="mt-1 font-serif text-lg font-semibold tabular-nums text-[#491012]">
+                      <p className="mt-0.5 font-serif text-[10px] sm:text-xs md:text-base lg:text-lg font-semibold tabular-nums text-[#491012] truncate">
                         {formatInr(product.price)}
                       </p>
                     </div>
 
                     <button
                       type="button"
-                      onClick={() => setActiveProduct(product)}
-                      className="liquid-glass-subtle liquid-jelly mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveProduct(product);
+                      }}
+                      className="liquid-glass-subtle liquid-jelly mt-1.5 sm:mt-2.5 lg:mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full py-1 sm:py-1.5 lg:py-2.5 px-1 text-[7.5px] sm:text-[10px] lg:text-xs font-medium uppercase tracking-[0.06em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer whitespace-nowrap"
                     >
-                      <span className="relative z-10">View Details</span>
+                      <span className="relative z-10 sm:hidden">View</span>
+                      <span className="relative z-10 hidden sm:inline">View Details</span>
                     </button>
                   </div>
                 </article>
               ))}
             </div>
           ) : (
-            <div className="liquid-glass liquid-glass-refract rounded-[2.25rem] p-8 sm:p-12 text-center">
+            <div className="liquid-glass liquid-glass-refract rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-5 sm:p-8 lg:p-12 text-center">
               <BrandLogo
                 variant="transparent"
                 size="sm"
                 src={media.brand_logo}
-                className="relative z-10 mx-auto h-12 w-12 opacity-85"
+                className="relative z-10 mx-auto h-9 w-9 sm:h-12 sm:w-12 opacity-85"
               />
-              <h3 className="relative z-10 mt-3 font-serif text-2xl sm:text-3xl font-semibold text-[#3A0706]">
+              <h3 className="relative z-10 mt-2.5 sm:mt-3 font-serif text-lg sm:text-2xl lg:text-3xl font-semibold text-[#3A0706]">
                 {copy.arrivals_empty_title}
               </h3>
-              <p className="relative z-10 mx-auto mt-2 max-w-lg text-sm text-[#491012]/85 leading-relaxed">
+              <p className="relative z-10 mx-auto mt-1.5 sm:mt-2 max-w-lg text-xs sm:text-sm text-[#491012]/85 leading-relaxed">
                 {isBackendConfigured
                   ? copy.arrivals_empty_subtitle
                   : "Connect your House of Reva Firebase keys in .env.local to publish dresses straight from Firebase."}
@@ -575,26 +582,26 @@ export function BoutiqueExperience({
         {/* 3. FEATURED COLLECTIONS */}
         <section
           id="collections"
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20"
+          className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-20"
         >
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#682A29]">
+          <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-8 lg:mb-12">
+            <p className="text-[9px] sm:text-[10.5px] lg:text-[11px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.28em] text-[#682A29]">
               {copy.collections_eyebrow}
             </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-semibold text-[#3A0706]">
+            <h2 className="mt-1 sm:mt-2 font-serif text-xl sm:text-3xl lg:text-5xl font-semibold text-[#3A0706]">
               {copy.collections_title}
             </h2>
           </div>
 
-          <div className="mx-auto max-w-md md:max-w-none grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-4 lg:gap-7">
             {featuredCollections.map((col) => (
               <button
                 key={col.title}
                 type="button"
                 onClick={() => scrollToCatalogue(col.category)}
-                className="liquid-glass liquid-glass-refract group relative overflow-hidden rounded-[2.25rem] p-3 text-left cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+                className="liquid-glass liquid-glass-refract group min-w-0 relative overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-[2.25rem] p-1 sm:p-2 lg:p-3 text-left cursor-pointer transition-transform duration-300 hover:-translate-y-1"
               >
-                <div className="relative z-10 aspect-[3/4] w-full overflow-hidden rounded-[1.65rem] bg-[#D0BEB0]">
+                <div className="relative z-10 aspect-[3/4] w-full overflow-hidden rounded-lg sm:rounded-xl lg:rounded-[1.65rem] bg-[#D0BEB0]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={col.image}
@@ -604,14 +611,18 @@ export function BoutiqueExperience({
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3A0706]/80 via-[#3A0706]/15 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3A0706]/82 via-[#3A0706]/15 to-transparent"
                   />
-                  <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 text-[#FAF5F0]">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#E4D4C7]">
+                  <div className="absolute inset-x-1.5 bottom-1.5 sm:inset-x-3.5 sm:bottom-3.5 lg:inset-x-5 lg:bottom-5 text-[#FAF5F0]">
+                    <p className="hidden sm:block text-[8px] lg:text-[10px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.26em] text-[#E4D4C7]">
                       {copy.collection_card_eyebrow}
                     </p>
-                    <h3 className="mt-1 font-serif text-2xl font-semibold">{col.title}</h3>
-                    <p className="mt-1 text-xs text-[#FAF5F0]/85 line-clamp-2">{col.subtitle}</p>
+                    <h3 className="font-serif text-[10.5px] sm:text-base md:text-lg lg:text-2xl font-semibold leading-tight">
+                      {col.title}
+                    </h3>
+                    <p className="hidden md:line-clamp-2 mt-1 text-[11px] lg:text-xs text-[#FAF5F0]/85">
+                      {col.subtitle}
+                    </p>
                   </div>
                 </div>
               </button>
@@ -621,32 +632,31 @@ export function BoutiqueExperience({
 
         <WaterHorizonDivider />
 
-        {/* 4. FEATURED PRODUCTS & INTERACTIVE CATALOGUE */}
+        {/* 4. FEATURED PRODUCTS & INTERACTIVE CATALOGUE — 4-Column Compact Grid on Mobile & Tablet */}
         <section
           id="catalogue"
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20"
+          className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-20"
         >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#682A29]">
+          <div className="flex flex-row items-end justify-between gap-2 mb-4 sm:mb-6 lg:mb-8">
+            <div className="min-w-0">
+              <p className="text-[9px] sm:text-[10.5px] lg:text-[11px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.28em] text-[#682A29]">
                 {copy.catalogue_eyebrow}
               </p>
-              <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-semibold text-[#3A0706]">
+              <h2 className="mt-1 font-serif text-xl sm:text-3xl lg:text-5xl font-semibold text-[#3A0706]">
                 {copy.catalogue_title}
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#682A29]">
-              Showing{" "}
+            <p className="shrink-0 text-[10px] sm:text-xs lg:text-sm text-[#682A29]">
               <span className="font-semibold text-[#3A0706]">{filteredProducts.length}</span>{" "}
-              published {filteredProducts.length === 1 ? "creation" : "creations"}
+              {filteredProducts.length === 1 ? "dress" : "dresses"}
             </p>
           </div>
 
           {/* Search, Category Filter & Optical Liquid Glass Sort Dropdown */}
-          <div className="liquid-glass rounded-[2rem] p-4 sm:p-5 mb-8 space-y-4 overflow-visible z-20">
-            <div className="relative z-30 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_15.5rem] gap-3 items-center">
+          <div className="liquid-glass rounded-2xl sm:rounded-3xl lg:rounded-[2rem] p-2.5 sm:p-4 lg:p-5 mb-4 sm:mb-6 lg:mb-8 space-y-2.5 sm:space-y-4 overflow-visible z-20">
+            <div className="relative z-30 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_15.5rem] gap-2 sm:gap-3 items-center">
               <div className="relative w-full h-11">
-                <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#682A29] z-10" />
+                <Search className="pointer-events-none absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#682A29] z-10" />
                 <input
                   ref={searchInputRef}
                   type="search"
@@ -654,7 +664,7 @@ export function BoutiqueExperience({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={copy.catalogue_search_placeholder}
                   aria-label="Search published dresses"
-                  className="liquid-glass-subtle w-full h-11 min-h-[44px] rounded-full pl-11 pr-10 text-sm text-[#3A0706] placeholder:text-[#682A29]/75 focus:outline-none focus:ring-2 focus:ring-[#491012]/30"
+                  className="liquid-glass-subtle w-full h-11 min-h-[44px] rounded-full pl-10 sm:pl-11 pr-9 sm:pr-10 text-xs sm:text-sm text-[#3A0706] placeholder:text-[#682A29]/75 focus:outline-none focus:ring-2 focus:ring-[#491012]/30"
                 />
                 {searchQuery && (
                   <button
@@ -663,7 +673,7 @@ export function BoutiqueExperience({
                     aria-label="Clear search"
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#682A29] hover:text-[#491012] cursor-pointer z-10"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </button>
                 )}
               </div>
@@ -673,12 +683,12 @@ export function BoutiqueExperience({
                 onChange={(val) => setSortOrder(val as PriceSortOrder)}
                 options={SORT_OPTIONS}
                 ariaLabel="Sort products by price or arrival"
-                icon={<SlidersHorizontal className="h-4 w-4" />}
+                icon={<SlidersHorizontal className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
                 className="w-full"
               />
             </div>
 
-            <div className="relative z-10 flex flex-wrap gap-2">
+            <div className="relative z-10 flex flex-wrap gap-1.5 sm:gap-2">
               {["All", ...PRODUCT_CATEGORIES].map((category) => {
                 const active = selectedCategory === category;
                 return (
@@ -686,7 +696,7 @@ export function BoutiqueExperience({
                     key={category}
                     type="button"
                     onClick={() => setSelectedCategory(category)}
-                    className={`liquid-jelly rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.15em] cursor-pointer ${
+                    className={`liquid-jelly rounded-full px-2.5 sm:px-3.5 lg:px-4 py-1 sm:py-1.5 text-[9px] sm:text-[11px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.15em] cursor-pointer ${
                       active
                         ? "liquid-glass-dark text-[#FAF5F0]"
                         : "liquid-glass-subtle text-[#491012] hover:bg-[#FAF5F0]/55"
@@ -700,46 +710,52 @@ export function BoutiqueExperience({
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-1.5 sm:gap-3 md:gap-4 lg:gap-7">
               {filteredProducts.map((product) => (
                 <article
                   key={product.id}
                   data-testid="product-card"
-                  className="liquid-glass liquid-glass-refract group rounded-[2.25rem] p-4 flex flex-col"
+                  onClick={() => setActiveProduct(product)}
+                  className="liquid-glass liquid-glass-refract group min-w-0 rounded-xl sm:rounded-2xl lg:rounded-[2.25rem] p-1 sm:p-2.5 lg:p-4 flex flex-col cursor-pointer"
                 >
                   <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-subtle absolute top-2 left-2 z-10 rounded-full px-2 py-0.5 text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.14em] text-[#491012]">
+                    <span className="liquid-glass-subtle absolute top-1 left-1 sm:top-2 sm:left-2 z-10 rounded-full px-1.5 sm:px-2 py-[1px] sm:py-0.5 text-[5.5px] sm:text-[8px] lg:text-[8.5px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.14em] text-[#491012] max-w-[85%] truncate">
                       {product.category}
                     </span>
                   </ProductImageFrame>
 
-                  <div className="relative z-10 mt-5 flex-1 flex flex-col justify-between px-1">
-                    <div>
-                      <h3 className="font-serif text-2xl font-semibold leading-snug text-[#3A0706]">
+                  <div className="relative z-10 mt-1.5 sm:mt-3 lg:mt-5 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-[10px] sm:text-xs md:text-base lg:text-2xl font-semibold leading-tight lg:leading-snug text-[#3A0706] line-clamp-1 lg:line-clamp-2">
                         {product.name}
                       </h3>
 
-                      <p className="mt-2 font-serif text-2xl font-semibold tabular-nums text-[#491012]">
+                      <p className="mt-0.5 lg:mt-2 font-serif text-[10px] sm:text-xs md:text-base lg:text-2xl font-semibold tabular-nums text-[#491012] truncate">
                         {formatInr(product.price)}
                       </p>
 
-                      <p className="mt-2 text-sm text-[#491012]/80 line-clamp-2 leading-relaxed">
+                      <p className="hidden lg:block mt-2 text-sm text-[#491012]/80 line-clamp-2 leading-relaxed">
                         {product.description || "Handcrafted creation from HOUSE OF REVA."}
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center gap-2.5">
+                    <div className="mt-1.5 sm:mt-3 lg:mt-5 flex items-center gap-1.5 sm:gap-2 lg:gap-2.5">
                       <LiquidGlassButton
                         variant="primary"
                         size="sm"
-                        className="flex-1"
-                        onClick={() => setActiveProduct(product)}
+                        className="flex-1 !px-1 sm:!px-3 !py-1 sm:!py-1.5 lg:!py-2 text-[7.5px] sm:text-[10px] lg:text-xs tracking-[0.06em] sm:tracking-[0.14em] whitespace-nowrap"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveProduct(product);
+                        }}
                       >
-                        View Details
+                        <span className="sm:hidden">View</span>
+                        <span className="hidden sm:inline">View Details</span>
                       </LiquidGlassButton>
                       <Link
                         href={`/products/${product.id}`}
-                        className="liquid-glass-subtle liquid-jelly inline-flex h-9 items-center justify-center rounded-full px-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#491012]"
+                        onClick={(e) => e.stopPropagation()}
+                        className="liquid-glass-subtle liquid-jelly hidden lg:inline-flex h-9 items-center justify-center rounded-full px-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#491012]"
                       >
                         <span className="relative z-10">Page</span>
                       </Link>
@@ -749,19 +765,19 @@ export function BoutiqueExperience({
               ))}
             </div>
           ) : (
-            <div className="liquid-glass liquid-glass-refract rounded-[2.25rem] p-10 sm:p-14 text-center">
-              <p className="relative z-10 font-serif text-2xl sm:text-3xl font-semibold text-[#3A0706]">
+            <div className="liquid-glass liquid-glass-refract rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-6 sm:p-10 lg:p-14 text-center">
+              <p className="relative z-10 font-serif text-lg sm:text-2xl lg:text-3xl font-semibold text-[#3A0706]">
                 {liveProducts.length === 0
                   ? copy.catalogue_empty_title
                   : "No Dresses Match This Filter"}
               </p>
-              <p className="relative z-10 mx-auto mt-2 max-w-md text-sm text-[#682A29]">
+              <p className="relative z-10 mx-auto mt-1.5 sm:mt-2 max-w-md text-xs sm:text-sm text-[#682A29]">
                 {liveProducts.length === 0
                   ? copy.catalogue_empty_subtitle
                   : "Try clearing your search query or switching to All Categories."}
               </p>
               {liveProducts.length > 0 && (
-                <div className="relative z-10 mt-5">
+                <div className="relative z-10 mt-4 sm:mt-5">
                   <LiquidGlassButton
                     variant="outline"
                     size="sm"
@@ -782,13 +798,13 @@ export function BoutiqueExperience({
         {/* 5. BRAND INTRODUCTION — THE MAISON */}
         <section
           id="maison"
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-24"
+          className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-24"
         >
-          <div className="liquid-glass liquid-glass-refract rounded-[2.5rem] p-5 sm:p-10 lg:p-12 overflow-hidden">
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-6">
-                <div className="liquid-glass-subtle rounded-[2rem] p-2.5 overflow-hidden">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] bg-[#D0BEB0]">
+          <div className="liquid-glass liquid-glass-refract rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] p-3.5 sm:p-7 lg:p-12 overflow-hidden">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-center">
+              <div className="lg:col-span-6 w-full max-w-[260px] sm:max-w-sm lg:max-w-none mx-auto">
+                <div className="liquid-glass-subtle rounded-xl sm:rounded-2xl lg:rounded-[2rem] p-1.5 sm:p-2 lg:p-2.5 overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg sm:rounded-xl lg:rounded-[1.5rem] bg-[#D0BEB0]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={media.maison_image}
@@ -800,42 +816,42 @@ export function BoutiqueExperience({
                 </div>
               </div>
 
-              <div className="lg:col-span-6 space-y-5">
-                <div className="flex items-center gap-3">
+              <div className="lg:col-span-6 space-y-3 sm:space-y-4 lg:space-y-5">
+                <div className="flex items-center gap-2.5 sm:gap-3">
                   <BrandLogo
                     variant="transparent"
                     size="sm"
                     src={media.brand_logo}
-                    className="h-10 w-10"
+                    className="h-8 w-8 sm:h-10 sm:w-10"
                   />
-                  <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#682A29]">
+                  <p className="text-[9.5px] sm:text-[10.5px] lg:text-[11px] font-medium uppercase tracking-[0.22em] lg:tracking-[0.28em] text-[#682A29]">
                     {copy.maison_eyebrow}
                   </p>
                 </div>
 
-                <h2 className="font-serif text-3xl sm:text-5xl font-semibold leading-tight text-[#3A0706]">
+                <h2 className="font-serif text-xl sm:text-3xl lg:text-5xl font-semibold leading-tight text-[#3A0706]">
                   <span className="block">{copy.maison_headline_line1}</span>
                   <span className="block">{copy.maison_headline_line2}</span>
                 </h2>
 
-                <p className="text-sm sm:text-base leading-relaxed text-[#491012]/85">
+                <p className="text-xs sm:text-sm lg:text-base leading-relaxed text-[#491012]/85">
                   {copy.maison_body}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
-                  <div className="liquid-glass-subtle rounded-2xl p-4">
-                    <p className="relative z-10 font-serif text-2xl font-semibold text-[#3A0706]">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:gap-4 pt-1">
+                  <div className="liquid-glass-subtle rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 lg:p-4">
+                    <p className="relative z-10 font-serif text-base sm:text-xl lg:text-2xl font-semibold text-[#3A0706]">
                       {copy.maison_pillar_1_title}
                     </p>
-                    <p className="relative z-10 mt-1 text-xs text-[#682A29]">
+                    <p className="relative z-10 mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-[#682A29] leading-snug">
                       {copy.maison_pillar_1_subtitle}
                     </p>
                   </div>
-                  <div className="liquid-glass-subtle rounded-2xl p-4">
-                    <p className="relative z-10 font-serif text-2xl font-semibold text-[#3A0706]">
+                  <div className="liquid-glass-subtle rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 lg:p-4">
+                    <p className="relative z-10 font-serif text-base sm:text-xl lg:text-2xl font-semibold text-[#3A0706]">
                       {copy.maison_pillar_2_title}
                     </p>
-                    <p className="relative z-10 mt-1 text-xs text-[#682A29]">
+                    <p className="relative z-10 mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-[#682A29] leading-snug">
                       {copy.maison_pillar_2_subtitle}
                     </p>
                   </div>
@@ -848,53 +864,53 @@ export function BoutiqueExperience({
         {/* 6. CONTACT & PRIVATE ATELIER CONSULTATION */}
         <section
           id="contact"
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20"
+          className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8 pb-10 sm:pb-14 lg:pb-20"
         >
-          <div className="liquid-glass-dark rounded-[2.5rem] p-7 sm:p-12 lg:p-16 text-[#FAF5F0] relative overflow-hidden">
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#E4D4C7]">
+          <div className="liquid-glass-dark rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] p-4 sm:p-8 lg:p-16 text-[#FAF5F0] relative overflow-hidden">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-8 items-center">
+              <div className="lg:col-span-7 space-y-2.5 sm:space-y-4">
+                <p className="text-[9.5px] sm:text-[10.5px] lg:text-[11px] font-medium uppercase tracking-[0.22em] lg:tracking-[0.3em] text-[#E4D4C7]">
                   {copy.contact_eyebrow}
                 </p>
-                <h2 className="font-serif text-3xl sm:text-5xl font-semibold leading-tight">
+                <h2 className="font-serif text-xl sm:text-3xl lg:text-5xl font-semibold leading-tight">
                   {copy.contact_headline}
                 </h2>
-                <p className="max-w-xl text-sm sm:text-base text-[#E4D4C7]/90 leading-relaxed">
+                <p className="max-w-xl text-xs sm:text-sm lg:text-base text-[#E4D4C7]/90 leading-relaxed">
                   {copy.contact_description}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-[#FAF5F0]/90">
-                  <div className="liquid-glass-subtle flex items-center gap-2.5 rounded-2xl px-4 py-2.5">
-                    <UserCheck className="relative z-10 h-4 w-4 shrink-0 text-[#FAF5F0]" />
-                    <span className="relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pt-1 text-[11px] sm:text-xs lg:text-sm text-[#FAF5F0]/90">
+                  <div className="liquid-glass-subtle flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5">
+                    <UserCheck className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
+                    <span className="relative z-10 truncate">
                       Contact:{" "}
                       <strong className="text-[#FAF5F0] font-semibold">
                         {activeContactName}
                       </strong>
                     </span>
                   </div>
-                  <div className="liquid-glass-subtle flex items-center gap-2.5 rounded-2xl px-4 py-2.5">
-                    <MapPin className="relative z-10 h-4 w-4 shrink-0 text-[#FAF5F0]" />
-                    <span className="relative z-10">{activeCity}</span>
+                  <div className="liquid-glass-subtle flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5">
+                    <MapPin className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
+                    <span className="relative z-10 truncate">{activeCity}</span>
                   </div>
                   <a
                     href={`tel:+${whatsappDigits}`}
-                    className="liquid-glass-subtle liquid-jelly flex items-center gap-2.5 rounded-2xl px-4 py-2.5 hover:brightness-110 transition-[filter]"
+                    className="liquid-glass-subtle liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 hover:brightness-110 transition-[filter]"
                   >
-                    <Phone className="relative z-10 h-4 w-4 shrink-0 text-[#FAF5F0]" />
+                    <Phone className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
                     <span className="relative z-10 text-[#FAF5F0] font-medium">{activePhoneDisplay}</span>
                   </a>
                   <a
                     href={`mailto:${activeEmail}`}
-                    className="liquid-glass-subtle liquid-jelly flex items-center gap-2.5 rounded-2xl px-4 py-2.5 hover:brightness-110 transition-[filter] truncate"
+                    className="liquid-glass-subtle liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 hover:brightness-110 transition-[filter] truncate"
                   >
-                    <Mail className="relative z-10 h-4 w-4 shrink-0 text-[#FAF5F0]" />
+                    <Mail className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
                     <span className="relative z-10 truncate text-[#FAF5F0]">{activeEmail}</span>
                   </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:w-full lg:max-w-[24rem] lg:ml-auto">
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-3 lg:w-full lg:max-w-[24rem] lg:ml-auto">
                 <a
                   href={conciergeWhatsappUrl}
                   target="_blank"
@@ -904,9 +920,9 @@ export function BoutiqueExperience({
                   <LiquidGlassButton
                     variant="glass"
                     size="md"
-                    className="liquid-glass-pearl w-full whitespace-nowrap"
+                    className="liquid-glass-pearl w-full !py-2.5 sm:!py-3 text-[11px] sm:text-xs lg:text-sm whitespace-nowrap"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                     WhatsApp {activeContactName.split(" ")[0]}
                   </LiquidGlassButton>
                 </a>
@@ -919,14 +935,14 @@ export function BoutiqueExperience({
                   whatsappDigits={whatsappDigits}
                   variant="glass"
                   size="md"
-                  className="liquid-glass-pearl w-full whitespace-nowrap"
+                  className="liquid-glass-pearl w-full !py-2.5 sm:!py-3 text-[11px] sm:text-xs lg:text-sm whitespace-nowrap"
                 />
                 <a href={`tel:+${whatsappDigits}`} className="w-full">
                   <button
                     type="button"
-                    className="liquid-glass-subtle liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-[#FAF5F0] hover:brightness-115 cursor-pointer whitespace-nowrap"
+                    className="liquid-glass-subtle liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs lg:text-sm font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#FAF5F0] hover:brightness-115 cursor-pointer whitespace-nowrap"
                   >
-                    <Phone className="relative z-10 h-4 w-4 shrink-0" />
+                    <Phone className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                     <span className="relative z-10 truncate">Call {activePhoneDisplay}</span>
                   </button>
                 </a>
@@ -937,22 +953,22 @@ export function BoutiqueExperience({
       </motion.main>
 
       {/* 7. PREMIUM OPTICAL GLASS FOOTER (NO PUBLIC ADMIN BUTTON) */}
-      <footer className="liquid-glass relative z-10 rounded-t-[2.5rem] mx-auto overflow-hidden">
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div className="flex flex-col sm:flex-row items-center gap-3.5">
-              <BrandLogo variant="transparent" size="md" src={media.brand_logo} />
+      <footer className="liquid-glass relative z-10 rounded-t-2xl sm:rounded-t-3xl lg:rounded-t-[2.5rem] mx-auto overflow-hidden">
+        <div className="relative z-10 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-6 sm:py-9 lg:py-12">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-center md:text-left">
+            <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3.5">
+              <BrandLogo variant="transparent" size="md" src={media.brand_logo} className="h-10 w-10 sm:h-12 sm:w-12" />
               <div>
-                <p className="font-serif text-lg font-semibold tracking-[0.2em] text-[#3A0706]">
+                <p className="font-serif text-base sm:text-lg font-semibold tracking-[0.2em] text-[#3A0706]">
                   {copy.footer_copyright_brand}
                 </p>
-                <p className="text-xs text-[#682A29]">
+                <p className="text-[11px] sm:text-xs text-[#682A29]">
                   {activeContactName} &middot; {activePhoneDisplay} &middot; {activeCity}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs uppercase tracking-[0.16em] text-[#491012]/85">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-[10.5px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#491012]/85">
               <a href="#new-arrivals" className="hover:text-[#3A0706]">
                 New Arrivals
               </a>
@@ -968,7 +984,7 @@ export function BoutiqueExperience({
               <button
                 type="button"
                 onClick={replayIntro}
-                className="liquid-glass-subtle liquid-jelly inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-medium text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+                className="liquid-glass-subtle liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-[11px] font-medium text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
               >
                 <span className="relative z-10 inline-flex items-center gap-1.5">
                   <RotateCcw className="h-3 w-3" /> {copy.footer_replay_cta}
@@ -977,7 +993,7 @@ export function BoutiqueExperience({
             </div>
           </div>
 
-          <div className="mt-8 border-t border-[#491012]/12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#682A29]">
+          <div className="mt-5 sm:mt-8 border-t border-[#491012]/12 pt-4 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs text-[#682A29]">
             <p>&copy; {new Date().getFullYear()} {copy.footer_copyright_brand}. All rights reserved.</p>
             <p>{activeCity}</p>
           </div>

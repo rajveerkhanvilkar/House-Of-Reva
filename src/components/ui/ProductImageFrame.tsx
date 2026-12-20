@@ -21,7 +21,7 @@ export function ProductImageFrame({
   children,
 }: ProductImageFrameProps) {
   return (
-    <div className={`reva-product-frame rounded-2xl ${className}`}>
+    <div className={`reva-product-frame rounded-lg sm:rounded-xl lg:rounded-2xl ${className}`}>
       {src && (
         <div
           aria-hidden="true"

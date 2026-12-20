@@ -32,27 +32,27 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-3 sm:top-5 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <header className="fixed top-2 sm:top-3.5 lg:top-5 inset-x-0 z-40 px-2.5 sm:px-5 lg:px-6 pointer-events-none">
       <nav
         aria-label="Primary Navigation"
-        className="liquid-glass-nav pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-full px-3.5 py-2 sm:px-6 sm:py-2.5 overflow-hidden"
+        className="liquid-glass-nav pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 py-1.5 sm:px-5 sm:py-2 lg:px-6 lg:py-2.5 overflow-hidden"
       >
         <Link
           href="/"
-          className="relative z-10 flex items-center gap-2 sm:gap-3 group min-w-0"
+          className="relative z-10 flex items-center gap-2 sm:gap-2.5 lg:gap-3 group min-w-0"
           aria-label="HOUSE OF REVA Home"
         >
           <BrandLogo
             variant="transparent"
             size="sm"
             src={logoSrc}
-            className="h-8 w-8 sm:h-11 sm:w-11 shrink-0 transition-transform duration-500 group-hover:scale-105"
+            className="h-7 w-7 sm:h-9 sm:w-9 lg:h-11 lg:w-11 shrink-0 transition-transform duration-500 group-hover:scale-105"
           />
           <div className="flex flex-col leading-none min-w-0">
-            <span className="font-serif text-[15px] sm:text-lg font-bold tracking-[0.12em] sm:tracking-[0.18em] text-[#3A0706] [text-shadow:0_1px_10px_rgba(255,252,248,0.85)] truncate">
+            <span className="font-serif text-[13px] sm:text-base lg:text-lg font-bold tracking-[0.12em] sm:tracking-[0.16em] lg:tracking-[0.18em] text-[#3A0706] [text-shadow:0_1px_10px_rgba(255,252,248,0.85)] truncate">
               {brandName}
             </span>
-            <span className="hidden sm:block text-[9px] font-medium tracking-[0.34em] uppercase text-[#5E1D1E] mt-0.5">
+            <span className="hidden sm:block text-[8px] lg:text-[9px] font-medium tracking-[0.28em] lg:tracking-[0.34em] uppercase text-[#5E1D1E] mt-0.5">
               {brandSubtitle}
             </span>
           </div>
@@ -73,29 +73,29 @@ export function Navbar({
         </ul>
 
         {/* Right Controls (No public admin link) */}
-        <div className="relative z-10 flex items-center gap-2">
+        <div className="relative z-10 flex items-center gap-1.5 sm:gap-2">
           {onSearchClick ? (
             <button
               type="button"
               onClick={onSearchClick}
               aria-label="Search Catalogue"
-              className="liquid-glass-subtle liquid-jelly inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+              className="liquid-glass-subtle liquid-jelly inline-flex h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
             >
-              <Search className="relative z-10 h-4 w-4" />
+              <Search className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
           ) : (
             <Link
               href="/#catalogue"
               aria-label="Browse Catalogue"
-              className="liquid-glass-subtle liquid-jelly inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0]"
+              className="liquid-glass-subtle liquid-jelly inline-flex h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0]"
             >
-              <Search className="relative z-10 h-4 w-4" />
+              <Search className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
           )}
 
           <Link
             href="/#catalogue"
-            className="liquid-glass-dark liquid-jelly hidden sm:inline-flex items-center rounded-full px-5 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#FAF5F0]"
+            className="liquid-glass-dark liquid-jelly hidden sm:inline-flex items-center rounded-full px-4 py-1.5 lg:px-5 lg:py-2 text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.18em] text-[#FAF5F0]"
           >
             <span className="relative z-10">{exploreLabel}</span>
           </Link>
@@ -105,12 +105,12 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
             aria-expanded={mobileOpen}
-            className="liquid-glass-subtle liquid-jelly inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-full text-[#491012] cursor-pointer"
+            className="liquid-glass-subtle liquid-jelly inline-flex lg:hidden h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-[#491012] cursor-pointer"
           >
             {mobileOpen ? (
-              <X className="relative z-10 h-4 w-4" />
+              <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             ) : (
-              <Menu className="relative z-10 h-4 w-4" />
+              <Menu className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             )}
           </button>
         </div>
