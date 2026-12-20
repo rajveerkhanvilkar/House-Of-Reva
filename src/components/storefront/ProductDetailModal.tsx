@@ -139,7 +139,7 @@ export function ProductDetailModal({
                 className="w-full !py-2 sm:!py-2.5 lg:!py-3 text-[10px] sm:text-xs lg:text-sm"
               />
 
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 lg:gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -149,10 +149,10 @@ export function ProductDetailModal({
                   <LiquidGlassButton
                     variant="glass"
                     size="sm"
-                    className="w-full h-9 sm:h-11 min-h-[36px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
+                    className="w-full h-9 sm:h-10 lg:h-11 min-h-[36px] sm:min-h-[40px] lg:min-h-[44px] !px-1.5 lg:!px-3 !py-1.5 text-[9px] sm:text-[10px] md:text-[9.5px] lg:text-xs tracking-[0.02em] sm:tracking-[0.06em] md:tracking-[0.03em] lg:tracking-[0.12em] whitespace-nowrap"
                   >
-                    <MessageCircle className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
-                    <span className="truncate">WhatsApp</span>
+                    <MessageCircle className="h-3 w-3 lg:h-4 lg:w-4 shrink-0" />
+                    <span>WhatsApp</span>
                   </LiquidGlassButton>
                 </a>
 
@@ -160,10 +160,10 @@ export function ProductDetailModal({
                   <LiquidGlassButton
                     variant="glass"
                     size="sm"
-                    className="w-full h-9 sm:h-11 min-h-[36px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
+                    className="w-full h-9 sm:h-10 lg:h-11 min-h-[36px] sm:min-h-[40px] lg:min-h-[44px] !px-1.5 lg:!px-3 !py-1.5 text-[9px] sm:text-[10px] md:text-[9.5px] lg:text-xs tracking-[0.02em] sm:tracking-[0.06em] md:tracking-[0.03em] lg:tracking-[0.12em] whitespace-nowrap"
                   >
-                    <Phone className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
-                    <span className="truncate">Call</span>
+                    <Phone className="h-3 w-3 lg:h-4 lg:w-4 shrink-0" />
+                    <span>Call</span>
                   </LiquidGlassButton>
                 </a>
 
@@ -171,10 +171,10 @@ export function ProductDetailModal({
                   <LiquidGlassButton
                     variant="glass"
                     size="sm"
-                    className="w-full h-9 sm:h-11 min-h-[36px] sm:min-h-[44px] !px-1 sm:!px-3 !py-1.5 text-[8.5px] sm:text-[11px] md:text-xs tracking-[0.02em] sm:tracking-[0.12em] whitespace-nowrap"
+                    className="w-full h-9 sm:h-10 lg:h-11 min-h-[36px] sm:min-h-[40px] lg:min-h-[44px] !px-1.5 lg:!px-3 !py-1.5 text-[9px] sm:text-[10px] md:text-[9.5px] lg:text-xs tracking-[0.02em] sm:tracking-[0.06em] md:tracking-[0.03em] lg:tracking-[0.12em] whitespace-nowrap"
                   >
-                    <Mail className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
-                    <span className="truncate">Email</span>
+                    <Mail className="h-3 w-3 lg:h-4 lg:w-4 shrink-0" />
+                    <span>Email</span>
                   </LiquidGlassButton>
                 </a>
               </div>
