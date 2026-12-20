@@ -61,7 +61,7 @@ export default function RootLayout({
         <meta name="color-scheme" content="light only" />
         <meta name="supported-color-schemes" content="light" />
         <link rel="preload" href="/brand/logo.png" as="image" />
-        <link rel="preload" href="/brand/Logo.jpeg" as="image" />
+        <link rel="preload" href="/images/hero-couture.jpg" as="image" fetchPriority="high" />
         <script dangerouslySetInnerHTML={{ __html: INTRO_PREHYDRATION_SCRIPT }} />
       </head>
       <body className="silk-atmosphere min-h-dvh antialiased selection:bg-[#491012] selection:text-[#FAF5F0]">

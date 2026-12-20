@@ -136,7 +136,7 @@ function IntroSequence({
           ? { opacity: 0, scale: 1.035 }
           : { opacity: 1, scale: 1 }
       }
-      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       onAnimationComplete={() => {
         if (stage === "exiting") {
           onDone();
@@ -149,7 +149,7 @@ function IntroSequence({
         className="pointer-events-none absolute inset-0"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.65, ease: "easeOut" }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
         onAnimationComplete={() => {
           if (stage === "ambient") {
             setStage("reveal");
@@ -251,7 +251,7 @@ function IntroSequence({
                   scale: 1.055,
                 }
           }
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
           onAnimationComplete={() => {
             if (stage === "reveal") {
               setStage("tagline");
@@ -262,6 +262,9 @@ function IntroSequence({
           <img
             src={logoSrc}
             alt="HOUSE OF REVA Official Crest"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             className="h-full w-full object-contain drop-shadow-[0_12px_28px_rgba(73,16,18,0.16)]"
           />
         </motion.div>
@@ -275,7 +278,7 @@ function IntroSequence({
               ? { opacity: 1, y: 0 }
               : { opacity: 0, y: 10 }
           }
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           onAnimationComplete={() => {
             if (stage === "tagline") {
               setStage("exiting");

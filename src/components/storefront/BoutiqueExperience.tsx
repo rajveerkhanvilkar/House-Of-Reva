@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { collection, doc, onSnapshot, query, where } from "firebase/firestore";
 import {
   ArrowRight,
   Mail,
@@ -23,7 +22,6 @@ import {
   SITE_CONFIG_COLLECTION,
   SITE_COPY_DOC,
 } from "@/lib/firebase/config";
-import { getFirebaseClientDb } from "@/lib/firebase/client";
 import { PRODUCT_CATEGORIES } from "@/lib/theme";
 import {
   SITE_MEDIA_SLOTS,
@@ -112,102 +110,122 @@ export function BoutiqueExperience({
     boutiqueCity,
   ]);
 
-  // Real-time Firestore listener (pushes admin uploads, edits, and deletions immediately with glass UI)
+  // Real-time Firestore listener loaded dynamically after first paint so mobile bundle loads faster
   useEffect(() => {
-    const db = useFirebaseRealtime ? getFirebaseClientDb() : null;
-    if (db) {
-      const productsQuery = query(
-        collection(db, PRODUCTS_COLLECTION),
-        where("is_published", "==", true),
-      );
+    let active = true;
+    let cleanupRemote: (() => void) | null = null;
 
-      const unsubProducts = onSnapshot(
-        productsQuery,
-        (snap) => {
-          const items: Product[] = snap.docs
-            .map((docSnap) => {
-              const row = docSnap.data() as Record<string, unknown>;
-              return {
-                id: docSnap.id,
-                name: String(row.name ?? ""),
-                price: Number(row.price ?? 0),
-                description: String(row.description ?? ""),
-                image_url: String(row.image_url ?? ""),
-                image_path: typeof row.image_path === "string" ? row.image_path : null,
-                category: String(row.category ?? "Sarees"),
-                is_published: Boolean(row.is_published),
-                created_at: String(row.created_at ?? new Date().toISOString()),
-                updated_at: String(row.updated_at ?? new Date().toISOString()),
-              };
-            })
-            .sort(
-              (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-            );
+    if (useFirebaseRealtime) {
+      void (async () => {
+        try {
+          const [{ collection, doc, onSnapshot, query, where }, { getFirebaseClientDb }] =
+            await Promise.all([import("firebase/firestore"), import("@/lib/firebase/client")]);
 
-          setRealtimeProducts(items);
-          setActiveProduct((prev) =>
-            prev ? items.find((item) => item.id === prev.id) ?? null : null,
+          if (!active) return;
+          const db = getFirebaseClientDb();
+          if (!db) return;
+
+          const productsQuery = query(
+            collection(db, PRODUCTS_COLLECTION),
+            where("is_published", "==", true),
           );
-        },
-        () => {
-          // Retain SSR products cleanly if client rules disallow snapshot
-        },
-      );
 
-      const unsubMedia = onSnapshot(
-        doc(db, SITE_CONFIG_COLLECTION, LANDING_MEDIA_DOC),
-        (docSnap) => {
-          const defaults = getDefaultSiteMedia();
-          if (!docSnap.exists()) {
-            setRealtimeSiteMedia(defaults);
-            return;
-          }
-          const customSlots =
-            (docSnap.data()?.customSlots as
-              | Partial<Record<SiteMediaSlotKey, { url?: string }>>
-              | undefined) ?? {};
-          const merged: SiteMediaMap = { ...defaults };
-          for (const meta of SITE_MEDIA_SLOTS) {
-            const customUrl = customSlots[meta.key]?.url;
-            if (typeof customUrl === "string" && customUrl.length > 0) {
-              merged[meta.key] = customUrl;
-            }
-          }
-          setRealtimeSiteMedia(merged);
-        },
-        () => {
-          // Retain SSR media cleanly
-        },
-      );
+          const unsubProducts = onSnapshot(
+            productsQuery,
+            (snap) => {
+              const items: Product[] = snap.docs
+                .map((docSnap) => {
+                  const row = docSnap.data() as Record<string, unknown>;
+                  return {
+                    id: docSnap.id,
+                    name: String(row.name ?? ""),
+                    price: Number(row.price ?? 0),
+                    description: String(row.description ?? ""),
+                    image_url: String(row.image_url ?? ""),
+                    image_path: typeof row.image_path === "string" ? row.image_path : null,
+                    category: String(row.category ?? "Sarees"),
+                    is_published: Boolean(row.is_published),
+                    created_at: String(row.created_at ?? new Date().toISOString()),
+                    updated_at: String(row.updated_at ?? new Date().toISOString()),
+                  };
+                })
+                .sort(
+                  (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+                );
 
-      const unsubCopy = onSnapshot(
-        doc(db, SITE_CONFIG_COLLECTION, SITE_COPY_DOC),
-        (docSnap) => {
-          const base = siteCopy ?? getDefaultSiteCopy();
-          if (!docSnap.exists()) {
-            setRealtimeSiteCopy(base);
-            return;
-          }
-          const rawValues =
-            (docSnap.data()?.values as Record<string, unknown> | undefined) ?? {};
-          const merged: SiteCopyMap = { ...base };
-          for (const field of SITE_COPY_FIELDS) {
-            const val = rawValues[field.key];
-            if (typeof val === "string" && val.trim().length > 0) {
-              merged[field.key] = val.trim();
-            }
-          }
-          setRealtimeSiteCopy(merged);
-        },
-        () => {
-          // Retain SSR copy cleanly
-        },
-      );
+              setRealtimeProducts(items);
+              setActiveProduct((prev) =>
+                prev ? items.find((item) => item.id === prev.id) ?? null : null,
+              );
+            },
+            () => {
+              // Retain SSR products cleanly if client rules disallow snapshot
+            },
+          );
+
+          const unsubMedia = onSnapshot(
+            doc(db, SITE_CONFIG_COLLECTION, LANDING_MEDIA_DOC),
+            (docSnap) => {
+              const defaults = getDefaultSiteMedia();
+              if (!docSnap.exists()) {
+                setRealtimeSiteMedia(defaults);
+                return;
+              }
+              const customSlots =
+                (docSnap.data()?.customSlots as
+                  | Partial<Record<SiteMediaSlotKey, { url?: string }>>
+                  | undefined) ?? {};
+              const merged: SiteMediaMap = { ...defaults };
+              for (const meta of SITE_MEDIA_SLOTS) {
+                const customUrl = customSlots[meta.key]?.url;
+                if (typeof customUrl === "string" && customUrl.length > 0) {
+                  merged[meta.key] = customUrl;
+                }
+              }
+              setRealtimeSiteMedia(merged);
+            },
+            () => {
+              // Retain SSR media cleanly
+            },
+          );
+
+          const unsubCopy = onSnapshot(
+            doc(db, SITE_CONFIG_COLLECTION, SITE_COPY_DOC),
+            (docSnap) => {
+              const base = siteCopy ?? getDefaultSiteCopy();
+              if (!docSnap.exists()) {
+                setRealtimeSiteCopy(base);
+                return;
+              }
+              const rawValues =
+                (docSnap.data()?.values as Record<string, unknown> | undefined) ?? {};
+              const merged: SiteCopyMap = { ...base };
+              for (const field of SITE_COPY_FIELDS) {
+                const val = rawValues[field.key];
+                if (typeof val === "string" && val.trim().length > 0) {
+                  merged[field.key] = val.trim();
+                }
+              }
+              setRealtimeSiteCopy(merged);
+            },
+            () => {
+              // Retain SSR copy cleanly
+            },
+          );
+
+          cleanupRemote = () => {
+            unsubProducts();
+            unsubMedia();
+            unsubCopy();
+          };
+        } catch {
+          // Ignore lazy Firebase SDK failure and retain cached SSR content
+        }
+      })();
 
       return () => {
-        unsubProducts();
-        unsubMedia();
-        unsubCopy();
+        active = false;
+        cleanupRemote?.();
       };
     }
 
@@ -435,6 +453,9 @@ export function BoutiqueExperience({
                   <img
                     src={media.hero_image}
                     alt="HOUSE OF REVA Oxblood Silk Couture Saree Editorial"
+                    loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-top"
                   />
                   <div
