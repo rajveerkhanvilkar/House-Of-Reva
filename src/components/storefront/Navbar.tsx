@@ -39,17 +39,17 @@ export function Navbar({
       >
         <Link
           href="/"
-          className="relative z-10 flex items-center gap-2.5 sm:gap-3 group min-w-0"
+          className="relative z-10 flex items-center gap-2 sm:gap-3 group min-w-0"
           aria-label="HOUSE OF REVA Home"
         >
           <BrandLogo
             variant="transparent"
             size="sm"
             src={logoSrc}
-            className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 transition-transform duration-500 group-hover:scale-105"
+            className="h-8 w-8 sm:h-11 sm:w-11 shrink-0 transition-transform duration-500 group-hover:scale-105"
           />
           <div className="flex flex-col leading-none min-w-0">
-            <span className="font-serif text-base sm:text-lg font-bold tracking-[0.18em] text-[#3A0706] [text-shadow:0_1px_10px_rgba(255,252,248,0.85)] truncate">
+            <span className="font-serif text-[15px] sm:text-lg font-bold tracking-[0.12em] sm:tracking-[0.18em] text-[#3A0706] [text-shadow:0_1px_10px_rgba(255,252,248,0.85)] truncate">
               {brandName}
             </span>
             <span className="hidden sm:block text-[9px] font-medium tracking-[0.34em] uppercase text-[#5E1D1E] mt-0.5">
@@ -126,13 +126,13 @@ export function Navbar({
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
             className="liquid-glass-menu pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 lg:hidden origin-top overflow-hidden"
           >
-            <ul className="relative z-10 flex flex-col gap-2.5">
+            <ul className="relative z-10 flex flex-col gap-2">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="liquid-glass-subtle liquid-jelly block rounded-2xl !bg-[#FAF5F0]/65 px-4 py-3 text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,252,248,0.95)]"
+                    className="liquid-glass-subtle liquid-jelly block rounded-2xl !bg-[#FAF5F0]/72 px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,252,248,0.95)]"
                   >
                     <span className="relative z-10">{item.label}</span>
                   </Link>

@@ -363,19 +363,19 @@ export function BoutiqueExperience({
         className="relative z-10"
       >
         {/* 1. EDITORIAL FASHION HERO SECTION */}
-        <section className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-16 sm:pb-24">
+        <section className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-34 lg:pt-36 pb-14 sm:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6 sm:space-y-7">
-              <div className="liquid-glass liquid-jelly inline-flex items-center gap-3 rounded-full px-4 py-1.5">
-                <span className="relative z-10 h-2 w-2 rounded-full bg-[#491012]" />
-                <span className="relative z-10 text-[11px] font-medium uppercase tracking-[0.26em] text-[#491012]">
+            <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left space-y-5 sm:space-y-6">
+              <div className="liquid-glass liquid-jelly inline-flex max-w-full items-center gap-2 sm:gap-2.5 rounded-full px-3.5 sm:px-4 py-1.5">
+                <span className="relative z-10 h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#491012]" />
+                <span className="relative z-10 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.24em] text-[#491012] leading-snug">
                   {copy.hero_badge}
                 </span>
               </div>
 
               <h1
                 data-testid="hero-headline"
-                className="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.06] tracking-[-0.015em] text-[#3A0706]"
+                className="font-serif text-[2.25rem] sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.08] tracking-[-0.015em] text-[#3A0706]"
               >
                 <span className="block">{copy.hero_headline_line1}</span>
                 <span className="block">{copy.hero_headline_line2}</span>
@@ -385,10 +385,11 @@ export function BoutiqueExperience({
                 {copy.hero_description}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+              <div className="w-full sm:w-auto flex flex-col sm:flex-row justify-center lg:justify-start items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
                 <LiquidGlassButton
                   variant="primary"
                   size="lg"
+                  className="w-full sm:w-auto"
                   onClick={() => scrollToCatalogue()}
                 >
                   {copy.hero_primary_cta}
@@ -398,6 +399,7 @@ export function BoutiqueExperience({
                 <LiquidGlassButton
                   variant="glass"
                   size="lg"
+                  className="w-full sm:w-auto"
                   onClick={() => {
                     document.getElementById("maison")?.scrollIntoView({ behavior: "smooth" });
                   }}
@@ -407,12 +409,12 @@ export function BoutiqueExperience({
               </div>
 
               {/* Authentic Silk Crest Accent Card */}
-              <div className="liquid-glass liquid-jelly inline-flex items-center gap-4 rounded-3xl p-3.5 sm:p-4 max-w-md">
+              <div className="liquid-glass liquid-jelly w-full max-w-md inline-flex items-center gap-3.5 sm:gap-4 rounded-3xl p-3.5 sm:p-4 text-left">
                 <BrandLogo
                   variant="silk"
                   size="md"
                   src={media.hero_crest}
-                  className="relative z-10 h-14 w-14 shrink-0 border border-[#FAF5F0]/70"
+                  className="relative z-10 h-12 w-12 sm:h-14 sm:w-14 shrink-0 border border-[#FAF5F0]/70"
                 />
                 <div className="relative z-10 min-w-0">
                   <p className="font-serif text-sm sm:text-base font-semibold tracking-wide text-[#3A0706]">
@@ -563,7 +565,7 @@ export function BoutiqueExperience({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+          <div className="mx-auto max-w-md md:max-w-none grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
             {featuredCollections.map((col) => (
               <button
                 key={col.title}
@@ -799,7 +801,7 @@ export function BoutiqueExperience({
                   {copy.maison_body}
                 </p>
 
-                <div className="grid grid-cols-2 gap-4 pt-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
                   <div className="liquid-glass-subtle rounded-2xl p-4">
                     <p className="relative z-10 font-serif text-2xl font-semibold text-[#3A0706]">
                       {copy.maison_pillar_1_title}
@@ -871,19 +873,19 @@ export function BoutiqueExperience({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3.5 lg:items-end">
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:w-full lg:max-w-[24rem] lg:ml-auto">
                 <a
                   href={conciergeWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto lg:w-72"
+                  className="w-full"
                 >
                   <LiquidGlassButton
                     variant="glass"
-                    size="lg"
-                    className="liquid-glass-pearl w-full"
+                    size="md"
+                    className="liquid-glass-pearl w-full whitespace-nowrap"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <MessageCircle className="h-4 w-4 shrink-0" />
                     WhatsApp {activeContactName.split(" ")[0]}
                   </LiquidGlassButton>
                 </a>
@@ -895,16 +897,16 @@ export function BoutiqueExperience({
                   label={`${copy.payment_button_label} · ${copy.payment_number}`}
                   whatsappDigits={whatsappDigits}
                   variant="glass"
-                  size="lg"
-                  className="liquid-glass-pearl w-full sm:w-auto lg:w-72"
+                  size="md"
+                  className="liquid-glass-pearl w-full whitespace-nowrap"
                 />
-                <a href={`tel:+${whatsappDigits}`} className="w-full sm:w-auto lg:w-72">
+                <a href={`tel:+${whatsappDigits}`} className="w-full">
                   <button
                     type="button"
-                    className="liquid-glass-subtle liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-[#FAF5F0] hover:brightness-115 cursor-pointer"
+                    className="liquid-glass-subtle liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-[#FAF5F0] hover:brightness-115 cursor-pointer whitespace-nowrap"
                   >
-                    <Phone className="relative z-10 h-4 w-4" />
-                    <span className="relative z-10">Call {activePhoneDisplay}</span>
+                    <Phone className="relative z-10 h-4 w-4 shrink-0" />
+                    <span className="relative z-10 truncate">Call {activePhoneDisplay}</span>
                   </button>
                 </a>
               </div>
@@ -916,8 +918,8 @@ export function BoutiqueExperience({
       {/* 7. PREMIUM OPTICAL GLASS FOOTER (NO PUBLIC ADMIN BUTTON) */}
       <footer className="liquid-glass relative z-10 rounded-t-[2.5rem] mx-auto overflow-hidden">
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3.5">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div className="flex flex-col sm:flex-row items-center gap-3.5">
               <BrandLogo variant="transparent" size="md" src={media.brand_logo} />
               <div>
                 <p className="font-serif text-lg font-semibold tracking-[0.2em] text-[#3A0706]">
