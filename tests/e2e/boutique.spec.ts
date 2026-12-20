@@ -139,9 +139,13 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     await expect(listbox).toBeHidden();
     await expect(sortBtn).toContainText("Price: Low to High");
 
-    // Verify Kurtis and Co-ord Sets appear cleanly in public category filter pills
-    await expect(page.getByRole("button", { name: /^Kurtis$/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /^Co-ord Sets$/i })).toBeVisible();
+    // Verify Kurtis and Co-ord Sets appear cleanly inside the Category dropdown list
+    const catFilterBtn = page.getByRole("button", { name: /Filter dresses by category/i });
+    await catFilterBtn.scrollIntoViewIfNeeded();
+    await catFilterBtn.click();
+    await expect(page.getByRole("option", { name: /^Kurtis$/i })).toBeVisible();
+    await expect(page.getByRole("option", { name: /^Co-ord Sets$/i })).toBeVisible();
+    await page.keyboard.press("Escape");
 
     // Verify Pune, Tanushree Jadhav, new email & GPay 8805084949 payment option in Concierge section
     const contactSection = page.locator("#contact");
@@ -169,7 +173,7 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     await expect(gpayDialog).toBeHidden();
 
     // Verify .liquid-jelly pill & LiquidGlassButton share unified pan-y + directional slime-stretch physics
-    const jellyPill = page.getByRole("button", { name: /^All$/i }).first();
+    const jellyPill = page.getByRole("button", { name: /Filter dresses by category/i });
     await jellyPill.scrollIntoViewIfNeeded();
     const touchAction = await jellyPill.evaluate((el) => window.getComputedStyle(el).touchAction);
     expect(touchAction).toContain("pan-y");

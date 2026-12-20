@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  LayoutGrid,
   Mail,
   MapPin,
   MessageCircle,
@@ -63,6 +64,11 @@ const SORT_OPTIONS = [
   { value: "newest", label: "Newest Arrivals" },
   { value: "price-asc", label: "Price: Low to High" },
   { value: "price-desc", label: "Price: High to Low" },
+];
+
+const CATEGORY_OPTIONS = [
+  { value: "All", label: "All Categories" },
+  ...PRODUCT_CATEGORIES.map((category) => ({ value: category, label: category })),
 ];
 
 export function BoutiqueExperience({
@@ -651,9 +657,9 @@ export function BoutiqueExperience({
             </p>
           </div>
 
-          {/* Search, Category Filter & Optical Liquid Glass Sort Dropdown */}
-          <div className="liquid-glass rounded-2xl sm:rounded-3xl lg:rounded-[2rem] p-2.5 sm:p-4 lg:p-5 mb-4 sm:mb-6 lg:mb-8 space-y-2.5 sm:space-y-4 overflow-visible z-20">
-            <div className="relative z-30 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_15.5rem] gap-2 sm:gap-3 items-center">
+          {/* Search, Category Filter List & Optical Liquid Glass Sort Dropdown */}
+          <div className="liquid-glass relative z-30 rounded-2xl sm:rounded-3xl lg:rounded-[2rem] p-2.5 sm:p-4 lg:p-5 mb-4 sm:mb-6 lg:mb-8 overflow-visible">
+            <div className="relative z-30 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_13rem_14rem] gap-2 sm:gap-3 items-center">
               <div className="relative w-full h-11">
                 <Search className="pointer-events-none absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#682A29] z-10" />
                 <input
@@ -677,34 +683,27 @@ export function BoutiqueExperience({
                 )}
               </div>
 
-              <LiquidGlassSelect
-                value={sortOrder}
-                onChange={(val) => setSortOrder(val as PriceSortOrder)}
-                options={SORT_OPTIONS}
-                ariaLabel="Sort products by price or arrival"
-                icon={<SlidersHorizontal className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
-                className="w-full"
-              />
-            </div>
+              <div className="relative z-40 w-full">
+                <LiquidGlassSelect
+                  value={selectedCategory}
+                  onChange={setSelectedCategory}
+                  options={CATEGORY_OPTIONS}
+                  ariaLabel="Filter dresses by category"
+                  icon={<LayoutGrid className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+                  className="w-full"
+                />
+              </div>
 
-            <div className="relative z-10 flex flex-wrap gap-1.5 sm:gap-2">
-              {["All", ...PRODUCT_CATEGORIES].map((category) => {
-                const active = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    className={`liquid-jelly rounded-full px-2.5 sm:px-3.5 lg:px-4 py-1 sm:py-1.5 text-[9px] sm:text-[11px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.15em] cursor-pointer ${
-                      active
-                        ? "liquid-glass-dark text-[#FAF5F0]"
-                        : "liquid-glass-subtle text-[#491012] hover:bg-[#FAF5F0]/55"
-                    }`}
-                  >
-                    <span className="relative z-10">{category}</span>
-                  </button>
-                );
-              })}
+              <div className="relative z-30 w-full">
+                <LiquidGlassSelect
+                  value={sortOrder}
+                  onChange={(val) => setSortOrder(val as PriceSortOrder)}
+                  options={SORT_OPTIONS}
+                  ariaLabel="Sort products by price or arrival"
+                  icon={<SlidersHorizontal className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+                  className="w-full"
+                />
+              </div>
             </div>
           </div>
 
