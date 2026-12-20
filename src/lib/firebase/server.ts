@@ -19,42 +19,52 @@ export interface AuthorizedAdmin {
   authMode: "firebase" | "local";
 }
 
-type FirebaseAdminModules = {
-  app: typeof import("firebase-admin/app");
-  auth: typeof import("firebase-admin/auth");
-  firestore: typeof import("firebase-admin/firestore");
-  storage: typeof import("firebase-admin/storage");
-};
-
-let cachedModules: FirebaseAdminModules | null = null;
+let cachedAppMod: typeof import("firebase-admin/app") | null = null;
+let cachedAuthMod: typeof import("firebase-admin/auth") | null = null;
+let cachedFirestoreMod: typeof import("firebase-admin/firestore") | null = null;
+let cachedStorageMod: typeof import("firebase-admin/storage") | null = null;
 let lastAdminInitError: string | null = null;
 
-function loadFirebaseAdminModules(): FirebaseAdminModules | null {
-  if (cachedModules) return cachedModules;
+function tryLoadModule<T>(name: string, loader: () => T): T | null {
   try {
-    // Load CJS entry points lazily inside try/catch so Vercel / Next serverless
-    // functions never emit top-level TLA `import("firebase-admin/...")` ESM graphs.
-    /* eslint-disable @typescript-eslint/no-require-imports */
-    const appMod = require("firebase-admin/app") as typeof import("firebase-admin/app");
-    const authMod = require("firebase-admin/auth") as typeof import("firebase-admin/auth");
-    const firestoreMod = require("firebase-admin/firestore") as typeof import("firebase-admin/firestore");
-    const storageMod = require("firebase-admin/storage") as typeof import("firebase-admin/storage");
-    /* eslint-enable @typescript-eslint/no-require-imports */
-
-    cachedModules = {
-      app: appMod,
-      auth: authMod,
-      firestore: firestoreMod,
-      storage: storageMod,
-    };
-    return cachedModules;
+    return loader();
   } catch (err) {
     lastAdminInitError =
-      err instanceof Error ? `module_load: ${err.message}` : "module_load: unknown error";
-    console.error("[HOUSE OF REVA] Failed loading firebase-admin modules:", err);
+      err instanceof Error ? `module_load(${name}): ${err.message}` : `module_load(${name}): unknown error`;
+    console.error(`[HOUSE OF REVA] Failed loading ${name}:`, err);
     return null;
   }
 }
+
+/* eslint-disable @typescript-eslint/no-require-imports */
+function loadAppMod() {
+  if (!cachedAppMod) {
+    cachedAppMod = tryLoadModule("firebase-admin/app", () => require("firebase-admin/app"));
+  }
+  return cachedAppMod;
+}
+
+function loadAuthMod() {
+  if (!cachedAuthMod) {
+    cachedAuthMod = tryLoadModule("firebase-admin/auth", () => require("firebase-admin/auth"));
+  }
+  return cachedAuthMod;
+}
+
+function loadFirestoreMod() {
+  if (!cachedFirestoreMod) {
+    cachedFirestoreMod = tryLoadModule("firebase-admin/firestore", () => require("firebase-admin/firestore"));
+  }
+  return cachedFirestoreMod;
+}
+
+function loadStorageMod() {
+  if (!cachedStorageMod) {
+    cachedStorageMod = tryLoadModule("firebase-admin/storage", () => require("firebase-admin/storage"));
+  }
+  return cachedStorageMod;
+}
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 export function getFirebaseAdminInitError(): string | null {
   return lastAdminInitError;
@@ -64,19 +74,18 @@ function getFirebaseAdminApp(): App | null {
   const serverConfig = getFirebaseServerConfig();
   if (!serverConfig) return null;
 
-  const mods = loadFirebaseAdminModules();
-  if (!mods) return null;
+  const appMod = loadAppMod();
+  if (!appMod) return null;
 
   try {
-    const existing = mods.app.getApps().find((app) => app.name === "house-of-reva-admin");
+    const existing = appMod.getApps().find((app) => app.name === "house-of-reva-admin");
     if (existing) {
-      lastAdminInitError = null;
       return existing;
     }
 
-    const initialized = mods.app.initializeApp(
+    const initialized = appMod.initializeApp(
       {
-        credential: mods.app.cert({
+        credential: appMod.cert({
           projectId: serverConfig.projectId,
           clientEmail: serverConfig.clientEmail,
           privateKey: serverConfig.privateKey,
@@ -85,7 +94,6 @@ function getFirebaseAdminApp(): App | null {
       },
       "house-of-reva-admin",
     );
-    lastAdminInitError = null;
     return initialized;
   } catch (err) {
     lastAdminInitError =
@@ -98,8 +106,8 @@ function getFirebaseAdminApp(): App | null {
 export function getFirebaseAdminAuth(): Auth | null {
   try {
     const app = getFirebaseAdminApp();
-    const mods = loadFirebaseAdminModules();
-    return app && mods ? mods.auth.getAuth(app) : null;
+    const authMod = loadAuthMod();
+    return app && authMod ? authMod.getAuth(app) : null;
   } catch (err) {
     lastAdminInitError =
       err instanceof Error ? `auth_init: ${err.message}` : "auth_init: unknown error";
@@ -111,8 +119,8 @@ export function getFirebaseAdminAuth(): Auth | null {
 export function getFirebaseAdminDb(): Firestore | null {
   try {
     const app = getFirebaseAdminApp();
-    const mods = loadFirebaseAdminModules();
-    return app && mods ? mods.firestore.getFirestore(app) : null;
+    const firestoreMod = loadFirestoreMod();
+    return app && firestoreMod ? firestoreMod.getFirestore(app) : null;
   } catch (err) {
     lastAdminInitError =
       err instanceof Error ? `firestore_init: ${err.message}` : "firestore_init: unknown error";
@@ -125,9 +133,9 @@ export function getFirebaseAdminBucket() {
   try {
     const serverConfig = getFirebaseServerConfig();
     const app = getFirebaseAdminApp();
-    const mods = loadFirebaseAdminModules();
-    if (!app || !mods || !serverConfig?.storageBucket) return null;
-    const storage: Storage = mods.storage.getStorage(app);
+    const storageMod = loadStorageMod();
+    if (!app || !storageMod || !serverConfig?.storageBucket) return null;
+    const storage: Storage = storageMod.getStorage(app);
     return storage.bucket(serverConfig.storageBucket);
   } catch (err) {
     lastAdminInitError =

@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { SITE_CONFIG_COLLECTION, SITE_COPY_DOC, getFirebaseEnvDiagnostics } from "@/lib/firebase/config";
-import { getFirebaseAdminDb, getFirebaseAdminInitError } from "@/lib/firebase/server";
+import {
+  getFirebaseAdminAuth,
+  getFirebaseAdminDb,
+  getFirebaseAdminInitError,
+} from "@/lib/firebase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -9,8 +13,10 @@ export async function GET() {
   let firestoreOk = false;
   let firestoreError: string | null = null;
   let adminDbAvailable = false;
+  let adminAuthAvailable = false;
 
   try {
+    adminAuthAvailable = getFirebaseAdminAuth() !== null;
     const db = getFirebaseAdminDb();
     adminDbAvailable = db !== null;
     if (db) {
@@ -25,6 +31,7 @@ export async function GET() {
     ok: true,
     nodeVersion: process.version,
     env,
+    adminAuthAvailable,
     adminDbAvailable,
     adminInitError: getFirebaseAdminInitError(),
     firestoreOk,
