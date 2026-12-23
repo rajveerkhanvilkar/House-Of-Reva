@@ -4,7 +4,7 @@ import { getDefaultSiteMedia, getSiteMediaState } from "@/lib/site-media";
 import { getDefaultSiteCopy, getSiteCopyState } from "@/lib/site-copy";
 import { BoutiqueExperience } from "@/components/storefront/BoutiqueExperience";
 
-export const revalidate = 30;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [{ products, configured }, siteMediaState, siteCopyState] = await Promise.all([

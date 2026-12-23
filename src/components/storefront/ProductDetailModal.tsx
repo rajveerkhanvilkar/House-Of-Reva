@@ -111,17 +111,17 @@ export function ProductDetailModal({
                 )}
               </div>
 
-              <h2 className="mt-1.5 sm:mt-3 font-serif text-xl sm:text-3xl lg:text-4xl font-bold leading-snug sm:leading-tight text-[#3A0706]">
+              <h2 className="mt-1.5 sm:mt-3 font-serif text-xl sm:text-3xl lg:text-4xl font-bold leading-snug sm:leading-tight text-[#320505] [text-shadow:0_0_0.35px_currentColor]">
                 {product.name}
               </h2>
 
               <div className="mt-1 sm:mt-2.5 flex flex-wrap items-baseline gap-2 sm:gap-3">
-                <p className="font-serif text-lg sm:text-2xl lg:text-3xl font-bold tabular-nums text-[#491012]">
+                <p className="font-serif text-lg sm:text-2xl lg:text-3xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor]">
                   {formattedPrice}
                 </p>
                 {typeof product.mrp === "number" && product.mrp > product.price && (
                   <>
-                    <span className="font-serif text-sm sm:text-lg lg:text-xl font-bold tabular-nums text-[#7A3B3A] line-through">
+                    <span className="font-serif text-sm sm:text-lg lg:text-xl font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.25px_currentColor] line-through">
                       MRP {formatInr(product.mrp)}
                     </span>
                     {discountPct && (
@@ -135,7 +135,7 @@ export function ProductDetailModal({
 
               <div className="my-2.5 sm:my-4 lg:my-5 h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
 
-              <p className="text-xs sm:text-sm lg:text-base font-medium leading-snug sm:leading-relaxed text-[#491012]/90 whitespace-pre-line">
+              <p className="text-xs sm:text-sm lg:text-base font-semibold leading-snug sm:leading-relaxed text-[#3A0706]/90 whitespace-pre-line">
                 {product.description || "Handcrafted creation from the HOUSE OF REVA atelier."}
               </p>
             </div>

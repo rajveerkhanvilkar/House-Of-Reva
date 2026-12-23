@@ -543,15 +543,15 @@ export function BoutiqueExperience({
                       <p className="text-[8px] sm:text-[9px] lg:text-[10px] uppercase tracking-[0.16em] lg:tracking-[0.22em] text-[#682A29] truncate">
                         {product.category}
                       </p>
-                      <h3 className="mt-0.5 font-serif text-xs sm:text-sm md:text-base lg:text-xl font-bold text-[#3A0706] line-clamp-1 leading-tight">
+                      <h3 className="mt-0.5 font-serif text-xs sm:text-sm md:text-base lg:text-xl font-bold text-[#320505] [text-shadow:0_0_0.3px_currentColor] line-clamp-1 leading-tight">
                         {product.name}
                       </h3>
                       <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5 min-w-0">
-                        <p className="font-serif text-xs sm:text-sm md:text-base lg:text-lg font-bold tabular-nums text-[#491012] truncate">
+                        <p className="font-serif text-xs sm:text-sm md:text-base lg:text-lg font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor] truncate">
                           {formatInr(product.price)}
                         </p>
                         {typeof product.mrp === "number" && product.mrp > product.price && (
-                          <span className="font-serif text-[10px] sm:text-xs lg:text-sm font-bold tabular-nums text-[#7A3B3A] line-through">
+                          <span className="font-serif text-[10px] sm:text-xs lg:text-sm font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.25px_currentColor] line-through">
                             {formatInr(product.mrp)}
                           </span>
                         )}
@@ -732,17 +732,17 @@ export function BoutiqueExperience({
 
                   <div className="relative z-10 mt-2 sm:mt-3 lg:mt-5 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
                     <div className="min-w-0">
-                      <h3 className="font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-bold leading-tight lg:leading-snug text-[#3A0706] line-clamp-1 lg:line-clamp-2">
+                      <h3 className="font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-bold leading-tight lg:leading-snug text-[#320505] [text-shadow:0_0_0.35px_currentColor] line-clamp-1 lg:line-clamp-2">
                         {product.name}
                       </h3>
 
                       <div className="mt-0.5 lg:mt-2 flex flex-wrap items-baseline gap-1.5 lg:gap-2 min-w-0">
-                        <p className="font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-bold tabular-nums text-[#491012] truncate">
+                        <p className="font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor] truncate">
                           {formatInr(product.price)}
                         </p>
                         {typeof product.mrp === "number" && product.mrp > product.price && (
                           <>
-                            <span className="font-serif text-[10px] sm:text-xs lg:text-base font-bold tabular-nums text-[#7A3B3A] line-through">
+                            <span className="font-serif text-[10px] sm:text-xs lg:text-base font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.25px_currentColor] line-through">
                               {formatInr(product.mrp)}
                             </span>
                             {getDiscountPercent(product.price, product.mrp) && (
@@ -754,7 +754,7 @@ export function BoutiqueExperience({
                         )}
                       </div>
 
-                      <p className="hidden lg:block mt-2 text-sm font-medium text-[#491012]/85 line-clamp-2 leading-relaxed">
+                      <p className="hidden lg:block mt-2 text-sm font-semibold text-[#3A0706]/90 line-clamp-2 leading-relaxed">
                         {product.description || "Handcrafted creation from HOUSE OF REVA."}
                       </p>
                     </div>

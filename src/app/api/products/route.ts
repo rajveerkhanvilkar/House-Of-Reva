@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchPublishedProducts } from "@/lib/products";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request: NextRequest) {
   const { products, configured } = await fetchPublishedProducts();
   const searchParams = request.nextUrl.searchParams;
@@ -29,5 +31,12 @@ export async function GET(request: NextRequest) {
     filtered = [...filtered].sort((a, b) => b.price - a.price);
   }
 
-  return NextResponse.json({ products: filtered, configured });
+  return NextResponse.json(
+    { products: filtered, configured },
+    {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      },
+    },
+  );
 }

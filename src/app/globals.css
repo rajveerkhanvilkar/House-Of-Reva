@@ -59,7 +59,6 @@ html {
   color-scheme: light only;
   forced-color-adjust: none;
   scroll-behavior: smooth;
-  scrollbar-gutter: stable;
   background-color: var(--reva-cream);
   color: var(--text-primary);
   overflow-x: clip;
@@ -74,7 +73,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   print-color-adjust: exact;
-  overflow-y: auto;
   min-height: 100dvh;
 }
 

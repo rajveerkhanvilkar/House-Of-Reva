@@ -122,10 +122,10 @@ export function GPayModalButton({
               <div className="relative z-10 space-y-5">
                 <div>
                   <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#7A3B3A]">
-                    Order Valuation &amp; Direct UPI
+                    Direct UPI &amp; Google Pay
                   </p>
-                  <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#3A0706]">
-                    {label}
+                  <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#320505] [text-shadow:0_0_0.3px_currentColor]">
+                    Order Valuation{typeof amount === "number" && amount > 0 ? ` · ${formatInr(amount)}` : ""}
                   </h3>
                   <p className="mt-1 text-xs font-medium text-[#7A3B3A]">
                     Pay directly to <strong className="text-[#3A0706]">{payeeName}</strong> (HOUSE

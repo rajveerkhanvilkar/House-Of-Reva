@@ -57,7 +57,7 @@ export default async function ProductDetailPage({
         exploreLabel={copy.nav_explore_label}
       />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 lg:pt-36 pb-20">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 lg:pt-36 pb-20">
         <Link
           href="/#catalogue"
           className="liquid-jelly inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-[#491012] hover:bg-[#FAF5F0]/45 mb-6"
@@ -81,17 +81,17 @@ export default async function ProductDetailPage({
                 </span>
               </div>
 
-              <h1 className="font-serif text-2xl sm:text-5xl font-bold leading-tight text-[#3A0706]">
+              <h1 className="font-serif text-2xl sm:text-5xl font-bold leading-tight text-[#320505] [text-shadow:0_0_0.35px_currentColor]">
                 {product.name}
               </h1>
 
               <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-4">
-                <p className="font-serif text-2xl sm:text-4xl font-bold tabular-nums text-[#491012]">
+                <p className="font-serif text-2xl sm:text-4xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor]">
                   {formattedPrice}
                 </p>
                 {typeof product.mrp === "number" && product.mrp > product.price && (
                   <>
-                    <span className="font-serif text-lg sm:text-2xl font-bold tabular-nums text-[#7A3B3A] line-through">
+                    <span className="font-serif text-lg sm:text-2xl font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.25px_currentColor] line-through">
                       MRP {formatInr(product.mrp)}
                     </span>
                     {discountPct && (
@@ -105,7 +105,7 @@ export default async function ProductDetailPage({
 
               <div className="h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
 
-              <p className="text-xs sm:text-base font-medium leading-relaxed text-[#491012]/90 whitespace-pre-line">
+              <p className="text-xs sm:text-base font-semibold leading-relaxed text-[#3A0706]/90 whitespace-pre-line">
                 {product.description || `Handcrafted creation from the ${copy.brand_name} atelier.`}
               </p>
 
