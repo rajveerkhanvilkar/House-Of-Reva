@@ -60,9 +60,13 @@ export async function POST(request: NextRequest) {
       name: validation.data.name,
       price: validation.data.price,
       mrp: validation.data.mrp ?? null,
+      discount_percent: validation.data.discount_percent ?? null,
       description: validation.data.description,
       image_url: validation.data.image_url,
       image_path: validation.data.image_path ?? null,
+      images: validation.data.images ?? [
+        { url: validation.data.image_url, path: validation.data.image_path ?? null },
+      ],
       category: validation.data.category,
       is_published: validation.data.is_published,
       created_at: now,

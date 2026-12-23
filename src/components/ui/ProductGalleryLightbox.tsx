@@ -1,0 +1,245 @@
+"use client";
+
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
+import type { ProductImageItem } from "@/types/product";
+
+interface ProductGalleryLightboxProps {
+  open: boolean;
+  images: ProductImageItem[];
+  title: string;
+  initialIndex?: number;
+  onClose: () => void;
+}
+
+/**
+ * Full-screen phone-gallery-style photo viewer with swipeable slides,
+ * conditional pagination dots (only when >1 photo), arrow keys, and tap-to-zoom.
+ */
+export function ProductGalleryLightbox({
+  open,
+  images,
+  title,
+  initialIndex = 0,
+  onClose,
+}: ProductGalleryLightboxProps) {
+  if (!open || images.length === 0 || typeof document === "undefined") {
+    return null;
+  }
+
+  const safeInitial = Math.max(0, Math.min(initialIndex, images.length - 1));
+  return (
+    <ProductGalleryLightboxInner
+      key={`${title}-${safeInitial}-${images.length}`}
+      images={images}
+      title={title}
+      safeInitial={safeInitial}
+      onClose={onClose}
+    />
+  );
+}
+
+function ProductGalleryLightboxInner({
+  images,
+  title,
+  safeInitial,
+  onClose,
+}: {
+  images: ProductImageItem[];
+  title: string;
+  safeInitial: number;
+  onClose: () => void;
+}) {
+  const [activeIndex, setActiveIndex] = useState(safeInitial);
+  const [zoomed, setZoomed] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const goToSlide = useCallback(
+    (idx: number) => {
+      const clamped = Math.max(0, Math.min(idx, images.length - 1));
+      setActiveIndex(clamped);
+      setZoomed(false);
+      const track = trackRef.current;
+      if (track) {
+        track.scrollTo({ left: track.clientWidth * clamped, behavior: "smooth" });
+      }
+    },
+    [images.length],
+  );
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const track = trackRef.current;
+      if (track && safeInitial > 0) {
+        track.scrollTo({
+          left: track.clientWidth * safeInitial,
+          behavior: "instant" as ScrollBehavior,
+        });
+      }
+    });
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      } else if (e.key === "ArrowRight" && activeIndex < images.length - 1) {
+        goToSlide(activeIndex + 1);
+      } else if (e.key === "ArrowLeft" && activeIndex > 0) {
+        goToSlide(activeIndex - 1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [safeInitial, activeIndex, images.length, goToSlide, onClose]);
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track || track.clientWidth <= 0) return;
+    const nextIdx = Math.round(track.scrollLeft / track.clientWidth);
+    if (nextIdx !== activeIndex && nextIdx >= 0 && nextIdx < images.length) {
+      setActiveIndex(nextIdx);
+      setZoomed(false);
+    }
+  };
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} Photo Gallery`}
+      data-testid="photo-gallery-lightbox"
+      className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#140404]/95 backdrop-blur-md text-[#FAF5F0] select-none"
+      onClick={onClose}
+    >
+      {/* Top Gallery Toolbar */}
+      <div
+        className="relative z-20 flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 bg-gradient-to-b from-black/50 to-transparent"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="min-w-0">
+          <p className="font-serif text-base sm:text-xl font-bold truncate text-[#FAF5F0]">
+            {title}
+          </p>
+          <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E4D4C7]/85">
+            {images.length > 1
+              ? `Photo ${activeIndex + 1} of ${images.length} · Tap image to zoom`
+              : "Tap image to zoom"}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setZoomed((z) => !z)}
+            aria-label={zoomed ? "Zoom out" : "Zoom in"}
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF5F0] hover:bg-white/20 cursor-pointer"
+          >
+            {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
+            <span className="hidden sm:inline">{zoomed ? "1x" : "Zoom"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close photo gallery"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/15 text-[#FAF5F0] hover:bg-white/25 cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Main Swipeable Gallery Viewport */}
+      <div
+        className="relative flex-1 flex items-center justify-center overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          className={`flex h-full w-full items-center ${
+            zoomed
+              ? "overflow-auto cursor-zoom-out"
+              : "overflow-x-auto overflow-y-hidden snap-x snap-mandatory cursor-zoom-in"
+          } [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
+          {images.map((img, idx) => (
+            <div
+              key={`${img.url}-${idx}`}
+              onClick={() => setZoomed((z) => !z)}
+              className="w-full h-full shrink-0 snap-center flex items-center justify-center p-3 sm:p-8 overflow-auto"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={img.url}
+                alt={`${title} view ${idx + 1}`}
+                className="transition-transform duration-300 ease-out"
+                style={{
+                  objectFit: "contain",
+                  objectPosition: "center",
+                  maxWidth: zoomed ? "none" : "100%",
+                  maxHeight: zoomed ? "none" : "80dvh",
+                  width: zoomed ? "auto" : "100%",
+                  height: zoomed ? "auto" : "100%",
+                  transform: zoomed && idx === activeIndex ? "scale(1.65)" : "scale(1)",
+                  transformOrigin: "center",
+                }}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Prev / Next Navigation Buttons when >1 Photo */}
+        {images.length > 1 && activeIndex > 0 && !zoomed && (
+          <button
+            type="button"
+            onClick={() => goToSlide(activeIndex - 1)}
+            aria-label="Previous photo"
+            className="hidden sm:inline-flex absolute left-4 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white hover:bg-black/70 cursor-pointer"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+        )}
+
+        {images.length > 1 && activeIndex < images.length - 1 && !zoomed && (
+          <button
+            type="button"
+            onClick={() => goToSlide(activeIndex + 1)}
+            aria-label="Next photo"
+            className="hidden sm:inline-flex absolute right-4 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white hover:bg-black/70 cursor-pointer"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        )}
+      </div>
+
+      {/* Bottom Dots Indicator — STRICTLY shown ONLY when images.length > 1 */}
+      <div
+        className="relative z-20 flex items-center justify-center gap-2.5 px-4 py-4 min-h-[44px]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {images.length > 1 &&
+          images.map((_, idx) => {
+            const active = idx === activeIndex;
+            return (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`View gallery photo ${idx + 1}`}
+                onClick={() => goToSlide(idx)}
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  active ? "w-7 bg-[#FAF5F0]" : "w-2.5 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            );
+          })}
+      </div>
+    </div>,
+    document.body,
+  );
+}

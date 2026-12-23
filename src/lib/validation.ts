@@ -1,5 +1,10 @@
+import { getDiscountPercent, normalizeProductImages } from "@/lib/format";
 import { ACCEPTED_IMAGE_TYPES, MAX_IMAGE_SIZE_BYTES, PRODUCT_CATEGORIES } from "@/lib/theme";
 import type { ProductInput } from "@/types/product";
+
+function isValidImageUrl(url: string): boolean {
+  return url.startsWith("https://") || url.startsWith("http://") || url.startsWith("/");
+}
 
 export interface ValidationResult<T> {
   ok: true;
@@ -61,6 +66,32 @@ export function validateProductInput(raw: Record<string, unknown>): ValidationRe
     }
   }
 
+  let parsedDiscount: number | null = null;
+  const rawDiscountMissing =
+    raw.discount_percent === undefined ||
+    raw.discount_percent === null ||
+    (typeof raw.discount_percent === "string" && raw.discount_percent.trim() === "");
+
+  if (!rawDiscountMissing) {
+    const candidateDisc =
+      typeof raw.discount_percent === "number"
+        ? raw.discount_percent
+        : typeof raw.discount_percent === "string"
+          ? Number(raw.discount_percent.replace(/%|,/g, "").trim())
+          : Number.NaN;
+
+    if (!Number.isFinite(candidateDisc) || candidateDisc < 0 || candidateDisc >= 100) {
+      fieldErrors.discount_percent = "Discount % must be between 0 and 99.";
+    } else if (candidateDisc > 0) {
+      parsedDiscount = Math.round(candidateDisc);
+    }
+  }
+
+  const effectiveDiscount =
+    Number.isFinite(parsedPrice) && parsedPrice > 0
+      ? getDiscountPercent(parsedPrice, parsedMrp, parsedDiscount)
+      : parsedDiscount;
+
   const description = typeof raw.description === "string" ? raw.description.trim() : "";
   if (description.length > 3000) {
     fieldErrors.description = "Description must be 3000 characters or fewer.";
@@ -76,22 +107,16 @@ export function validateProductInput(raw: Record<string, unknown>): ValidationRe
     fieldErrors.category = "Invalid category.";
   }
 
-  const imageUrl = typeof raw.image_url === "string" ? raw.image_url.trim() : "";
-  if (!imageUrl) {
-    fieldErrors.image_url = "Please upload a product photograph.";
-  } else {
-    const isHttps = imageUrl.startsWith("https://");
-    const isHttp = imageUrl.startsWith("http://");
-    const isRelative = imageUrl.startsWith("/");
-    if (!isHttps && !isHttp && !isRelative) {
-      fieldErrors.image_url = "Invalid image URL format.";
-    }
+  const rawImages = normalizeProductImages(raw.images, raw.image_url, raw.image_path);
+  if (rawImages.length === 0) {
+    fieldErrors.image_url = "Please upload at least one dress photograph.";
+  } else if (rawImages.some((img) => !isValidImageUrl(img.url))) {
+    fieldErrors.image_url = "Invalid image URL format.";
   }
 
-  const imagePath =
-    typeof raw.image_path === "string" && raw.image_path.trim().length > 0
-      ? raw.image_path.trim()
-      : null;
+  const coverImage = rawImages[0];
+  const imageUrl = coverImage?.url ?? "";
+  const imagePath = coverImage?.path ?? null;
 
   const isPublished = Boolean(raw.is_published);
 
@@ -109,9 +134,11 @@ export function validateProductInput(raw: Record<string, unknown>): ValidationRe
       name,
       price: Math.round(parsedPrice * 100) / 100,
       mrp: parsedMrp,
+      discount_percent: effectiveDiscount,
       description,
       image_url: imageUrl,
       image_path: imagePath,
+      images: rawImages,
       category,
       is_published: isPublished,
     },

@@ -35,7 +35,14 @@ import {
   getDefaultSiteCopy,
   type SiteCopyMap,
 } from "@/lib/site-copy-config";
-import { formatInr, getDiscountPercent, parseOptionalMrp } from "@/lib/format";
+import {
+  formatInr,
+  getDiscountPercent,
+  getProductImages,
+  normalizeProductImages,
+  parseOptionalDiscount,
+  parseOptionalMrp,
+} from "@/lib/format";
 import { useIntro } from "@/components/intro/IntroContext";
 import { CinematicIntro } from "@/components/intro/CinematicIntro";
 import { Navbar } from "@/components/storefront/Navbar";
@@ -44,7 +51,8 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 import { GPayModalButton } from "@/components/ui/GPayModalButton";
 import { LiquidGlassSelect } from "@/components/ui/LiquidGlassSelect";
-import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
+import { ProductImageCarousel } from "@/components/ui/ProductImageCarousel";
+import { ProductGalleryLightbox } from "@/components/ui/ProductGalleryLightbox";
 import { WaterCaustics, WaterHorizonDivider } from "@/components/ui/WaterCaustics";
 
 interface BoutiqueExperienceProps {
@@ -87,6 +95,10 @@ export function BoutiqueExperience({
   const [realtimeSiteMedia, setRealtimeSiteMedia] = useState<SiteMediaMap | null>(null);
   const [realtimeSiteCopy, setRealtimeSiteCopy] = useState<SiteCopyMap | null>(null);
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    product: Product;
+    index: number;
+  } | null>(null);
 
   const liveProducts = useMemo(
     () => realtimeProducts ?? initialProducts,
@@ -142,14 +154,25 @@ export function BoutiqueExperience({
               const items: Product[] = snap.docs
                 .map((docSnap) => {
                   const row = docSnap.data() as Record<string, unknown>;
+                  const imageUrl = String(row.image_url ?? "");
+                  const imagePath =
+                    typeof row.image_path === "string" ? row.image_path : null;
+                  const price = Number(row.price ?? 0);
+                  const mrp = parseOptionalMrp(row.mrp);
                   return {
                     id: docSnap.id,
                     name: String(row.name ?? ""),
-                    price: Number(row.price ?? 0),
-                    mrp: parseOptionalMrp(row.mrp),
+                    price,
+                    mrp,
+                    discount_percent: getDiscountPercent(
+                      price,
+                      mrp,
+                      parseOptionalDiscount(row.discount_percent),
+                    ),
                     description: String(row.description ?? ""),
-                    image_url: String(row.image_url ?? ""),
-                    image_path: typeof row.image_path === "string" ? row.image_path : null,
+                    image_url: imageUrl,
+                    image_path: imagePath,
+                    images: normalizeProductImages(row.images, imageUrl, imagePath),
                     category: String(row.category ?? "Sarees"),
                     is_published: Boolean(row.is_published),
                     created_at: String(row.created_at ?? new Date().toISOString()),
@@ -525,52 +548,70 @@ export function BoutiqueExperience({
           </div>
 
           {newArrivals.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5 lg:gap-6">
-              {newArrivals.map((product) => (
-                <article
-                  key={product.id}
-                  onClick={() => setActiveProduct(product)}
-                  className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2rem] p-2 sm:p-2.5 lg:p-3.5 flex flex-col cursor-pointer"
-                >
-                  <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7.5px] sm:text-[8.5px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#FAF5F0]">
-                      <span className="relative z-10">New</span>
-                    </span>
-                  </ProductImageFrame>
-
-                  <div className="relative z-10 mt-2 sm:mt-3 lg:mt-4 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
-                    <div className="min-w-0">
-                      <p className="text-[8px] sm:text-[9px] lg:text-[10px] uppercase tracking-[0.16em] lg:tracking-[0.22em] text-[#682A29] truncate">
-                        {product.category}
-                      </p>
-                      <h3 className="mt-0.5 font-serif text-xs sm:text-sm md:text-base lg:text-xl font-bold text-[#320505] [text-shadow:0_0_0.3px_currentColor] line-clamp-1 leading-tight">
-                        {product.name}
-                      </h3>
-                      <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5 min-w-0">
-                        <p className="font-serif text-xs sm:text-sm md:text-base lg:text-lg font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor] truncate">
-                          {formatInr(product.price)}
-                        </p>
-                        {typeof product.mrp === "number" && product.mrp > product.price && (
-                          <span className="font-serif text-[10px] sm:text-xs lg:text-sm font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.25px_currentColor] line-through">
-                            {formatInr(product.mrp)}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveProduct(product);
-                      }}
-                      className="liquid-glass-subtle liquid-jelly mt-2 sm:mt-3 lg:mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full py-1.5 sm:py-2 lg:py-2.5 px-2 text-[9px] sm:text-[10.5px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer whitespace-nowrap"
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 md:gap-5 lg:gap-6">
+              {newArrivals.map((product) => {
+                const gallery = getProductImages(product);
+                const discountPct = getDiscountPercent(
+                  product.price,
+                  product.mrp,
+                  product.discount_percent,
+                );
+                return (
+                  <article
+                    key={product.id}
+                    onClick={() => setActiveProduct(product)}
+                    className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2rem] p-1.5 sm:p-2 lg:p-3 flex flex-col cursor-pointer"
+                  >
+                    <ProductImageCarousel
+                      images={gallery}
+                      alt={product.name}
+                      showExpandButton
+                      onImageTap={(index) => setLightboxState({ product, index })}
                     >
-                      <span className="relative z-10">View Details</span>
-                    </button>
-                  </div>
-                </article>
-              ))}
+                      <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7.5px] sm:text-[8.5px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#FAF5F0]">
+                        <span className="relative z-10">New</span>
+                      </span>
+                    </ProductImageCarousel>
+
+                    <div className="relative z-10 mt-2 sm:mt-3 lg:mt-4 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
+                      <div className="min-w-0">
+                        <p className="text-[8px] sm:text-[9px] lg:text-[10px] uppercase tracking-[0.16em] lg:tracking-[0.22em] text-[#682A29] truncate">
+                          {product.category}
+                        </p>
+                        <h3 className="mt-0.5 font-serif text-xs sm:text-sm md:text-base lg:text-xl font-bold text-[#320505] [text-shadow:0_0_0.3px_currentColor] line-clamp-1 leading-tight">
+                          {product.name}
+                        </h3>
+                        <div className="mt-0.5 flex flex-wrap items-baseline gap-1 sm:gap-1.5 min-w-0">
+                          <p className="font-serif text-sm sm:text-base md:text-lg lg:text-xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor] truncate">
+                            {formatInr(product.price)}
+                          </p>
+                          {discountPct && (
+                            <span className="rounded-full bg-[#491012] px-1.5 sm:px-2 py-0.5 text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#FAF5F0]">
+                              {discountPct}% OFF
+                            </span>
+                          )}
+                          {typeof product.mrp === "number" && product.mrp > product.price && (
+                            <span className="font-serif text-[9.5px] sm:text-[11px] lg:text-xs font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor] line-through">
+                              {formatInr(product.mrp)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveProduct(product);
+                        }}
+                        className="liquid-glass-subtle liquid-jelly mt-2 sm:mt-3 lg:mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full py-1.5 sm:py-2 lg:py-2.5 px-2 text-[9px] sm:text-[10.5px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer whitespace-nowrap"
+                      >
+                        <span className="relative z-10">View Details</span>
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <div className="liquid-glass liquid-glass-refract rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-5 sm:p-8 lg:p-12 text-center">
@@ -716,72 +757,83 @@ export function BoutiqueExperience({
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5 lg:gap-7">
-              {filteredProducts.map((product) => (
-                <article
-                  key={product.id}
-                  data-testid="product-card"
-                  onClick={() => setActiveProduct(product)}
-                  className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-2 sm:p-3 lg:p-4 flex flex-col cursor-pointer"
-                >
-                  <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7px] sm:text-[8.5px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#FAF5F0] max-w-[85%] truncate">
-                      <span className="relative z-10">{product.category}</span>
-                    </span>
-                  </ProductImageFrame>
+            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-4 md:gap-5 lg:gap-6">
+              {filteredProducts.map((product) => {
+                const gallery = getProductImages(product);
+                const discountPct = getDiscountPercent(
+                  product.price,
+                  product.mrp,
+                  product.discount_percent,
+                );
+                return (
+                  <article
+                    key={product.id}
+                    data-testid="product-card"
+                    onClick={() => setActiveProduct(product)}
+                    className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-1.5 sm:p-2.5 lg:p-3 flex flex-col cursor-pointer"
+                  >
+                    <ProductImageCarousel
+                      images={gallery}
+                      alt={product.name}
+                      showExpandButton
+                      onImageTap={(index) => setLightboxState({ product, index })}
+                    >
+                      <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7px] sm:text-[8.5px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#FAF5F0] max-w-[85%] truncate">
+                        <span className="relative z-10">{product.category}</span>
+                      </span>
+                    </ProductImageCarousel>
 
-                  <div className="relative z-10 mt-2 sm:mt-3 lg:mt-5 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
-                    <div className="min-w-0">
-                      <h3 className="font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-bold leading-tight lg:leading-snug text-[#320505] [text-shadow:0_0_0.35px_currentColor] line-clamp-1 lg:line-clamp-2">
-                        {product.name}
-                      </h3>
+                    <div className="relative z-10 mt-2 sm:mt-3 lg:mt-4 flex-1 flex flex-col justify-between px-0.5 sm:px-1 min-w-0">
+                      <div className="min-w-0">
+                        <h3 className="font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-bold leading-tight lg:leading-snug text-[#320505] [text-shadow:0_0_0.35px_currentColor] line-clamp-1 lg:line-clamp-2">
+                          {product.name}
+                        </h3>
 
-                      <div className="mt-0.5 lg:mt-2 flex flex-wrap items-baseline gap-1.5 lg:gap-2 min-w-0">
-                        <p className="font-serif text-xs sm:text-sm md:text-base lg:text-2xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor] truncate">
-                          {formatInr(product.price)}
-                        </p>
-                        {typeof product.mrp === "number" && product.mrp > product.price && (
-                          <>
-                            <span className="font-serif text-[10px] sm:text-xs lg:text-base font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.25px_currentColor] line-through">
+                        <div className="mt-0.5 lg:mt-2 flex flex-wrap items-baseline gap-1 sm:gap-1.5 lg:gap-2 min-w-0">
+                          <p className="font-serif text-sm sm:text-base md:text-lg lg:text-2xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor] truncate">
+                            {formatInr(product.price)}
+                          </p>
+                          {discountPct && (
+                            <span className="rounded-full bg-[#491012] px-1.5 sm:px-2 py-0.5 text-[8.5px] sm:text-[9.5px] lg:text-[10px] font-bold uppercase tracking-[0.08em] text-[#FAF5F0]">
+                              {discountPct}% OFF
+                            </span>
+                          )}
+                          {typeof product.mrp === "number" && product.mrp > product.price && (
+                            <span className="font-serif text-[9.5px] sm:text-[11px] lg:text-sm font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor] line-through">
                               {formatInr(product.mrp)}
                             </span>
-                            {getDiscountPercent(product.price, product.mrp) && (
-                              <span className="hidden sm:inline-block rounded-full bg-[#491012]/10 px-2 py-0.5 text-[9px] lg:text-[10px] font-bold uppercase tracking-[0.12em] text-[#491012]">
-                                {getDiscountPercent(product.price, product.mrp)}% OFF
-                              </span>
-                            )}
-                          </>
-                        )}
+                          )}
+                        </div>
+
+                        <p className="hidden lg:block mt-2 text-sm font-semibold text-[#3A0706]/90 line-clamp-2 leading-relaxed">
+                          {product.description || "Handcrafted creation from HOUSE OF REVA."}
+                        </p>
                       </div>
 
-                      <p className="hidden lg:block mt-2 text-sm font-semibold text-[#3A0706]/90 line-clamp-2 leading-relaxed">
-                        {product.description || "Handcrafted creation from HOUSE OF REVA."}
-                      </p>
+                      <div className="mt-2 sm:mt-3 lg:mt-5 flex items-center gap-1.5 sm:gap-2 lg:gap-2.5">
+                        <LiquidGlassButton
+                          variant="primary"
+                          size="sm"
+                          className="flex-1 !px-2 sm:!px-3 !py-1.5 sm:!py-1.5 lg:!py-2 text-[9px] sm:text-[10.5px] lg:text-xs tracking-[0.08em] sm:tracking-[0.14em] whitespace-nowrap"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveProduct(product);
+                          }}
+                        >
+                          View Details
+                        </LiquidGlassButton>
+                        <Link
+                          href={`/products/${product.id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="liquid-glass-subtle liquid-jelly hidden lg:inline-flex h-9 items-center justify-center rounded-full px-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#491012]"
+                        >
+                          <span className="relative z-10">Page</span>
+                        </Link>
+                      </div>
                     </div>
-
-                    <div className="mt-2 sm:mt-3 lg:mt-5 flex items-center gap-1.5 sm:gap-2 lg:gap-2.5">
-                      <LiquidGlassButton
-                        variant="primary"
-                        size="sm"
-                        className="flex-1 !px-2 sm:!px-3 !py-1.5 sm:!py-1.5 lg:!py-2 text-[9px] sm:text-[10.5px] lg:text-xs tracking-[0.08em] sm:tracking-[0.14em] whitespace-nowrap"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveProduct(product);
-                        }}
-                      >
-                        View Details
-                      </LiquidGlassButton>
-                      <Link
-                        href={`/products/${product.id}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="liquid-glass-subtle liquid-jelly hidden lg:inline-flex h-9 items-center justify-center rounded-full px-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#491012]"
-                      >
-                        <span className="relative z-10">Page</span>
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <div className="liquid-glass liquid-glass-refract rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-6 sm:p-10 lg:p-14 text-center">
@@ -1028,6 +1080,14 @@ export function BoutiqueExperience({
         paymentNumber={copy.payment_number}
         paymentUpiId={copy.payment_upi_id}
         paymentLabel={copy.payment_button_label}
+      />
+
+      <ProductGalleryLightbox
+        open={Boolean(lightboxState)}
+        images={lightboxState ? getProductImages(lightboxState.product) : []}
+        title={lightboxState?.product.name ?? ""}
+        initialIndex={lightboxState?.index ?? 0}
+        onClose={() => setLightboxState(null)}
       />
     </div>
   );

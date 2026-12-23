@@ -4,8 +4,14 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Check, ExternalLink, Mail, MessageCircle, Phone, Share2, X } from "lucide-react";
 import type { Product } from "@/types/product";
-import { formatEditorialDate, formatInr, getDiscountPercent } from "@/lib/format";
-import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
+import {
+  formatEditorialDate,
+  formatInr,
+  getDiscountPercent,
+  getProductImages,
+} from "@/lib/format";
+import { ProductImageCarousel } from "@/components/ui/ProductImageCarousel";
+import { ProductGalleryLightbox } from "@/components/ui/ProductGalleryLightbox";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 import { GPayModalButton } from "@/components/ui/GPayModalButton";
 
@@ -30,8 +36,6 @@ export function ProductDetailModal({
   paymentUpiId = "",
   paymentLabel = "Pay with GPay",
 }: ProductDetailModalProps) {
-  const [copied, setCopied] = useState(false);
-
   useEffect(() => {
     if (!product) return;
     const handleEsc = (e: KeyboardEvent) => {
@@ -43,8 +47,41 @@ export function ProductDetailModal({
 
   if (!product) return null;
 
+  return (
+    <ProductDetailModalInner
+      key={product.id}
+      product={product}
+      onClose={onClose}
+      boutiqueEmail={boutiqueEmail}
+      boutiqueWhatsapp={boutiqueWhatsapp}
+      boutiqueContactName={boutiqueContactName}
+      paymentNumber={paymentNumber}
+      paymentUpiId={paymentUpiId}
+      paymentLabel={paymentLabel}
+    />
+  );
+}
+
+function ProductDetailModalInner({
+  product,
+  onClose,
+  boutiqueEmail,
+  boutiqueWhatsapp,
+  boutiqueContactName,
+  paymentNumber = "8805084949",
+  paymentUpiId = "",
+  paymentLabel = "Pay with GPay",
+}: Omit<ProductDetailModalProps, "product"> & { product: Product }) {
+  const [copied, setCopied] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   const formattedPrice = formatInr(product.price);
-  const discountPct = getDiscountPercent(product.price, product.mrp);
+  const discountPct = getDiscountPercent(
+    product.price,
+    product.mrp,
+    product.discount_percent,
+  );
+  const galleryImages = getProductImages(product);
   const shareUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/products/${product.id}`
@@ -81,7 +118,7 @@ export function ProductDetailModal({
       onClick={onClose}
     >
       <div
-        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-[336px] sm:max-w-[520px] md:max-w-3xl lg:max-w-4xl max-h-[86dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
+        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-[356px] sm:max-w-[540px] md:max-w-4xl lg:max-w-5xl max-h-[88dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -93,12 +130,18 @@ export function ProductDetailModal({
           <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
         </button>
 
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-start clear-both md:clear-none pt-0.5">
-          <div className="md:col-span-6 w-full max-w-[168px] sm:max-w-[215px] md:max-w-none mx-auto">
-            <ProductImageFrame src={product.image_url} alt={product.name} priority />
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start clear-both md:clear-none pt-0.5">
+          <div className="md:col-span-7 w-full max-w-[245px] sm:max-w-[310px] md:max-w-none mx-auto">
+            <ProductImageCarousel
+              images={galleryImages}
+              alt={product.name}
+              priority
+              showExpandButton
+              onImageTap={(idx) => setLightboxIndex(idx)}
+            />
           </div>
 
-          <div className="md:col-span-6 flex flex-col justify-between space-y-3 sm:space-y-4 lg:space-y-5 pt-0.5 min-w-0">
+          <div className="md:col-span-5 flex flex-col justify-between space-y-3 sm:space-y-4 lg:space-y-5 pt-0.5 min-w-0">
             <div>
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="inline-flex items-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/75 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#491012]">
@@ -115,21 +158,19 @@ export function ProductDetailModal({
                 {product.name}
               </h2>
 
-              <div className="mt-1 sm:mt-2.5 flex flex-wrap items-baseline gap-2 sm:gap-3">
-                <p className="font-serif text-lg sm:text-2xl lg:text-3xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor]">
+              <div className="mt-1.5 sm:mt-2.5 flex flex-wrap items-baseline gap-2 sm:gap-2.5">
+                <p className="font-serif text-xl sm:text-3xl lg:text-4xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor]">
                   {formattedPrice}
                 </p>
+                {discountPct && (
+                  <span className="rounded-full bg-[#491012] px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#FAF5F0] shadow-[0_2px_8px_rgba(73,16,18,0.2)]">
+                    {discountPct}% OFF
+                  </span>
+                )}
                 {typeof product.mrp === "number" && product.mrp > product.price && (
-                  <>
-                    <span className="font-serif text-sm sm:text-lg lg:text-xl font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.25px_currentColor] line-through">
-                      MRP {formatInr(product.mrp)}
-                    </span>
-                    {discountPct && (
-                      <span className="rounded-full bg-[#491012]/10 px-2.5 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#491012]">
-                        {discountPct}% OFF
-                      </span>
-                    )}
-                  </>
+                  <span className="font-serif text-xs sm:text-sm lg:text-base font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor] line-through">
+                    MRP {formatInr(product.mrp)}
+                  </span>
                 )}
               </div>
 
@@ -147,6 +188,7 @@ export function ProductDetailModal({
                 payeeName={boutiqueContactName}
                 amount={product.price}
                 mrp={product.mrp}
+                discountPercent={discountPct}
                 note={`HOUSE OF REVA - ${product.name}`}
                 label={`${paymentLabel} · ${formattedPrice}`}
                 whatsappDigits={whatsappDigits}
@@ -224,6 +266,13 @@ export function ProductDetailModal({
           </div>
         </div>
       </div>
+      <ProductGalleryLightbox
+        open={lightboxIndex !== null}
+        images={galleryImages}
+        title={product.name}
+        initialIndex={lightboxIndex ?? 0}
+        onClose={() => setLightboxIndex(null)}
+      />
     </div>
   );
 }

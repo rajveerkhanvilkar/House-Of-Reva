@@ -13,6 +13,7 @@ interface GPayModalButtonProps {
   payeeName: string;
   amount?: number;
   mrp?: number | null;
+  discountPercent?: number | null;
   note?: string;
   label?: string;
   whatsappDigits?: string;
@@ -27,6 +28,7 @@ export function GPayModalButton({
   payeeName,
   amount,
   mrp,
+  discountPercent,
   note,
   label = "Pay with GPay",
   whatsappDigits = "919422886494",
@@ -72,7 +74,8 @@ export function GPayModalButton({
     }
   };
 
-  const discountPct = typeof amount === "number" ? getDiscountPercent(amount, mrp) : null;
+  const discountPct =
+    typeof amount === "number" ? getDiscountPercent(amount, mrp, discountPercent) : null;
 
   const whatsappConfirmUrl = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
@@ -139,13 +142,18 @@ export function GPayModalButton({
                       <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7A3B3A]">
                         Order Valuation
                       </span>
-                      {discountPct && typeof mrp === "number" && (
+                      {discountPct && (
                         <p className="mt-0.5 text-[11px] font-bold text-[#491012]">
-                          MRP{" "}
-                          <span className="line-through text-[#7A3B3A]">
-                            {formatInr(mrp)}
-                          </span>{" "}
-                          &middot; Save {formatInr(mrp - amount)} ({discountPct}% OFF)
+                          {typeof mrp === "number" && mrp > amount && (
+                            <>
+                              MRP{" "}
+                              <span className="line-through text-[#7A3B3A]">
+                                {formatInr(mrp)}
+                              </span>{" "}
+                              &middot;{" "}
+                            </>
+                          )}
+                          {discountPct}% OFF
                         </p>
                       )}
                     </div>
@@ -197,16 +205,16 @@ export function GPayModalButton({
                     href={links.gpayIosUri}
                     onClick={handleOpenGPayApp}
                     data-testid="gpay-direct-link"
-                    className="liquid-glass-dark liquid-jelly inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF5F0]"
+                    className="liquid-glass-dark liquid-jelly inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF5F0] whitespace-nowrap"
                   >
-                    <Smartphone className="h-4 w-4" /> Open Google Pay
+                    <Smartphone className="h-3.5 w-3.5 shrink-0" /> Open Google Pay
                   </a>
                   <a
                     href={links.upiPayUri}
                     data-testid="upi-fallback-link"
-                    className="liquid-glass-subtle liquid-jelly inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-xs font-medium uppercase tracking-[0.15em] text-[#491012]"
+                    className="liquid-glass-subtle liquid-jelly inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#491012] whitespace-nowrap"
                   >
-                    <ExternalLink className="h-4 w-4" /> Any UPI App
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" /> Any UPI App
                   </a>
                 </div>
 

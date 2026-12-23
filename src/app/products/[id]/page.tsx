@@ -4,9 +4,9 @@ import { ArrowLeft, Mail, MessageCircle, Phone } from "lucide-react";
 import { fetchPublishedProductById } from "@/lib/products";
 import { getDefaultSiteMedia, getSiteMediaState } from "@/lib/site-media";
 import { getDefaultSiteCopy, getSiteCopyState } from "@/lib/site-copy";
-import { formatEditorialDate, formatInr, getDiscountPercent } from "@/lib/format";
+import { formatEditorialDate, formatInr, getDiscountPercent, getProductImages } from "@/lib/format";
 import { Navbar } from "@/components/storefront/Navbar";
-import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
+import { ProductFullPageGallery } from "@/components/storefront/ProductFullPageGallery";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 import { GPayModalButton } from "@/components/ui/GPayModalButton";
 import { WaterCaustics } from "@/components/ui/WaterCaustics";
@@ -39,7 +39,12 @@ export default async function ProductDetailPage({
 
   const whatsappDigits = boutiqueWhatsapp.replace(/[^0-9]/g, "");
   const formattedPrice = formatInr(product.price);
-  const discountPct = getDiscountPercent(product.price, product.mrp);
+  const discountPct = getDiscountPercent(
+    product.price,
+    product.mrp,
+    product.discount_percent,
+  );
+  const galleryImages = getProductImages(product);
   const enquiryText = encodeURIComponent(
     `Namaste ${boutiqueContactName} (${copy.brand_name}, ${boutiqueCity}), I would like to enquire about "${product.name}" (${formattedPrice}).`,
   );
@@ -67,11 +72,14 @@ export default async function ProductDetailPage({
 
         <div className="liquid-glass rounded-3xl sm:rounded-[2.25rem] p-4 sm:p-8 lg:p-10">
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
-            <div className="md:col-span-6 w-full max-w-[235px] sm:max-w-[300px] md:max-w-none mx-auto">
-              <ProductImageFrame src={product.image_url} alt={product.name} priority />
+            <div className="md:col-span-7 w-full max-w-[300px] sm:max-w-[390px] md:max-w-none mx-auto">
+              <ProductFullPageGallery
+                images={galleryImages}
+                productName={product.name}
+              />
             </div>
 
-            <div className="md:col-span-6 space-y-4 sm:space-y-6 min-w-0">
+            <div className="md:col-span-5 space-y-4 sm:space-y-6 min-w-0">
               <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span className="liquid-glass-subtle inline-flex items-center rounded-full px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#491012]">
                   {product.category}
@@ -85,21 +93,19 @@ export default async function ProductDetailPage({
                 {product.name}
               </h1>
 
-              <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-4">
+              <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3.5">
                 <p className="font-serif text-2xl sm:text-4xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor]">
                   {formattedPrice}
                 </p>
+                {discountPct && (
+                  <span className="rounded-full bg-[#491012] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#FAF5F0] shadow-[0_2px_8px_rgba(73,16,18,0.2)]">
+                    {discountPct}% OFF
+                  </span>
+                )}
                 {typeof product.mrp === "number" && product.mrp > product.price && (
-                  <>
-                    <span className="font-serif text-lg sm:text-2xl font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.25px_currentColor] line-through">
-                      MRP {formatInr(product.mrp)}
-                    </span>
-                    {discountPct && (
-                      <span className="rounded-full bg-[#491012]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#491012]">
-                        {discountPct}% OFF
-                      </span>
-                    )}
-                  </>
+                  <span className="font-serif text-xs sm:text-base font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor] line-through">
+                    MRP {formatInr(product.mrp)}
+                  </span>
                 )}
               </div>
 
@@ -121,6 +127,7 @@ export default async function ProductDetailPage({
                   payeeName={boutiqueContactName}
                   amount={product.price}
                   mrp={product.mrp}
+                  discountPercent={discountPct}
                   note={`${copy.brand_name} - ${product.name}`}
                   label={`${copy.payment_button_label} · ${formattedPrice}`}
                   whatsappDigits={whatsappDigits}

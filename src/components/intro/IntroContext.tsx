@@ -73,11 +73,13 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
     } else {
       document.documentElement.removeAttribute("data-intro-active");
       document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
+      document.documentElement.style.height = "";
       document.documentElement.style.touchAction = "";
+      document.body.style.overflow = "";
+      document.body.style.height = "";
       document.body.style.touchAction = "";
     }
-  }, [isIntroActive]);
+  }, [isIntroActive, pathname]);
 
   const completeIntro = useCallback(() => {
     clientOverride = "completed";

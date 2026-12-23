@@ -1,20 +1,33 @@
 import { getFirebaseAdminDb } from "@/lib/firebase/server";
 import { PRODUCTS_COLLECTION, getFirebasePublicConfig } from "@/lib/firebase/config";
-import { parseOptionalMrp } from "@/lib/format";
+import {
+  getDiscountPercent,
+  normalizeProductImages,
+  parseOptionalDiscount,
+  parseOptionalMrp,
+} from "@/lib/format";
 import { getLocalProductById, listLocalProducts } from "@/lib/local-store";
 import type { Product } from "@/types/product";
 
 const VALID_PRODUCT_ID = /^[a-zA-Z0-9_-]{8,128}$/;
 
 function normalizeProduct(id: string, row: Record<string, unknown>): Product {
+  const price = Number(row.price ?? 0);
+  const mrp = parseOptionalMrp(row.mrp);
+  const explicitDiscount = parseOptionalDiscount(row.discount_percent);
+  const images = normalizeProductImages(row.images, row.image_url, row.image_path);
+
   return {
     id,
     name: String(row.name ?? ""),
-    price: Number(row.price ?? 0),
-    mrp: parseOptionalMrp(row.mrp),
+    price,
+    mrp,
+    discount_percent: getDiscountPercent(price, mrp, explicitDiscount),
     description: String(row.description ?? ""),
-    image_url: String(row.image_url ?? ""),
-    image_path: typeof row.image_path === "string" ? row.image_path : null,
+    image_url: images[0]?.url ?? String(row.image_url ?? ""),
+    image_path:
+      images[0]?.path ?? (typeof row.image_path === "string" ? row.image_path : null),
+    images,
     category: String(row.category ?? "Sarees"),
     is_published: Boolean(row.is_published),
     created_at: String(row.created_at ?? new Date().toISOString()),

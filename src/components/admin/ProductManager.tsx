@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { Product } from "@/types/product";
 import { PRODUCT_CATEGORIES } from "@/lib/theme";
-import { formatEditorialDate, formatInr } from "@/lib/format";
+import { formatEditorialDate, formatInr, getDiscountPercent, getProductImages } from "@/lib/format";
 import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 import { LiquidGlassSelect } from "@/components/ui/LiquidGlassSelect";
@@ -187,40 +187,62 @@ export function ProductManager({
                 className="liquid-glass-subtle rounded-[1.75rem] p-4 flex flex-col justify-between"
               >
                 <div>
-                  <ProductImageFrame src={product.image_url} alt={product.name}>
-                    <span
-                      className={`absolute top-3 left-3 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                        product.is_published
-                          ? "bg-[#491012] text-[#FAF5F0]"
-                          : "border border-[#491012]/30 bg-[#FAF5F0]/90 text-[#491012]"
-                      }`}
-                    >
-                      {product.is_published ? "Published" : "Draft"}
-                    </span>
-                  </ProductImageFrame>
+                  {(() => {
+                    const gallery = getProductImages(product);
+                    const discountPct = getDiscountPercent(
+                      product.price,
+                      product.mrp,
+                      product.discount_percent,
+                    );
+                    return (
+                      <>
+                        <ProductImageFrame src={gallery[0]?.url || product.image_url} alt={product.name}>
+                          <span
+                            className={`absolute top-3 left-3 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${
+                              product.is_published
+                                ? "bg-[#491012] text-[#FAF5F0]"
+                                : "border border-[#491012]/30 bg-[#FAF5F0]/90 text-[#491012]"
+                            }`}
+                          >
+                            {product.is_published ? "Published" : "Draft"}
+                          </span>
+                          {gallery.length > 1 && (
+                            <span className="absolute top-3 right-3 rounded-full border border-[#491012]/25 bg-[#FAF5F0]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#491012]">
+                              {gallery.length} Photos
+                            </span>
+                          )}
+                        </ProductImageFrame>
 
-                  <div className="mt-4 space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.18em] text-[#7A3B3A]">
-                      <span>{product.category}</span>
-                      <span>{formatEditorialDate(product.updated_at)}</span>
-                    </div>
-                    <h3 className="font-serif text-xl font-bold text-[#3A0706] line-clamp-1">
-                      {product.name}
-                    </h3>
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <p className="font-serif text-xl font-bold tabular-nums text-[#491012]">
-                        {formatInr(product.price)}
-                      </p>
-                      {typeof product.mrp === "number" && product.mrp > product.price && (
-                        <span className="font-serif text-sm font-bold tabular-nums text-[#7A3B3A] line-through">
-                          MRP {formatInr(product.mrp)}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs font-medium text-[#491012]/80 line-clamp-2">
-                      {product.description || "No description provided."}
-                    </p>
-                  </div>
+                        <div className="mt-4 space-y-1.5">
+                          <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.18em] text-[#7A3B3A]">
+                            <span>{product.category}</span>
+                            <span>{formatEditorialDate(product.updated_at)}</span>
+                          </div>
+                          <h3 className="font-serif text-xl font-bold text-[#3A0706] line-clamp-1">
+                            {product.name}
+                          </h3>
+                          <div className="flex flex-wrap items-baseline gap-2">
+                            <p className="font-serif text-xl font-bold tabular-nums text-[#491012]">
+                              {formatInr(product.price)}
+                            </p>
+                            {discountPct && (
+                              <span className="rounded-full bg-[#491012] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#FAF5F0]">
+                                {discountPct}% OFF
+                              </span>
+                            )}
+                            {typeof product.mrp === "number" && product.mrp > product.price && (
+                              <span className="font-serif text-xs font-bold tabular-nums text-[#7A3B3A] line-through">
+                                MRP {formatInr(product.mrp)}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs font-medium text-[#491012]/80 line-clamp-2">
+                            {product.description || "No description provided."}
+                          </p>
+                        </div>
+                      </>
+                    );
+                  })()}
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-[#491012]/10 flex flex-wrap gap-2">

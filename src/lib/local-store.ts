@@ -43,9 +43,11 @@ export function createLocalProduct(input: ProductInput): Product {
     name: input.name,
     price: input.price,
     mrp: input.mrp ?? null,
+    discount_percent: input.discount_percent ?? null,
     description: input.description,
     image_url: input.image_url,
     image_path: input.image_path ?? null,
+    images: input.images ?? [{ url: input.image_url, path: input.image_path ?? null }],
     category: input.category,
     is_published: input.is_published,
     created_at: now,
@@ -60,7 +62,7 @@ export function createLocalProduct(input: ProductInput): Product {
 export function updateLocalProduct(
   id: string,
   patch: Partial<ProductInput>,
-): { product: Product; previousImagePath: string | null } | null {
+): { product: Product; removedImagePaths: string[] } | null {
   const all = readAll();
   const idx = all.findIndex((p) => p.id === id);
   if (idx === -1) return null;
@@ -74,9 +76,25 @@ export function updateLocalProduct(
   all[idx] = updated;
   writeAll(all);
 
+  const nextPaths = new Set(
+    (updated.images ?? [{ url: updated.image_url, path: updated.image_path }])
+      .map((item) => item.path)
+      .filter((p): p is string => Boolean(p)),
+  );
+  if (updated.image_path) nextPaths.add(updated.image_path);
+
+  const oldPaths = new Set(
+    (existing.images ?? [{ url: existing.image_url, path: existing.image_path }])
+      .map((item) => item.path)
+      .filter((p): p is string => Boolean(p)),
+  );
+  if (existing.image_path) oldPaths.add(existing.image_path);
+
+  const removedImagePaths = Array.from(oldPaths).filter((p) => !nextPaths.has(p));
+
   return {
     product: updated,
-    previousImagePath: existing.image_path ?? null,
+    removedImagePaths,
   };
 }
 

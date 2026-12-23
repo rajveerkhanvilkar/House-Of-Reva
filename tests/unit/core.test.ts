@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatInr, getDiscountPercent, parseOptionalMrp } from "@/lib/format";
+import {
+  formatInr,
+  getDiscountPercent,
+  getProductImages,
+  normalizeProductImages,
+  parseOptionalDiscount,
+  parseOptionalMrp,
+} from "@/lib/format";
 import { checkRateLimit, resetRateLimit } from "@/lib/rate-limit";
 import {
   evaluatePasswordStrength,
@@ -235,5 +242,78 @@ describe("buildGPayLinks payment URI builder", () => {
     });
     expect(withVpa.hasExplicitUpiId).toBe(true);
     expect(withVpa.upiPayUri).toContain("pa=8805084949%40okaxis");
+  });
+});
+
+describe("discount percentage and multi-photo sequence helpers", () => {
+  it("computes and parses discount percentages cleanly from MRP or explicit override", () => {
+    expect(parseOptionalDiscount("20")).toBe(20);
+    expect(parseOptionalDiscount(16)).toBe(16);
+    expect(parseOptionalDiscount("15%")).toBe(15);
+    expect(parseOptionalDiscount("120")).toBeNull();
+    expect(getDiscountPercent(54000, 64000)).toBe(16);
+    expect(getDiscountPercent(850, null, 15)).toBe(15);
+    expect(getDiscountPercent(60000, 50000)).toBeNull();
+  });
+
+  it("normalizes 1 to 4 sequential dress photos and preserves cover alignment", () => {
+    const gallery = normalizeProductImages(
+      [
+        { url: "/images/collection-silk.jpg", path: "products/1.jpg" },
+        { url: "/images/collection-bridal.jpg", path: "products/2.jpg" },
+        { url: "/images/collection-silk.jpg", path: "dup.jpg" },
+        { url: "/images/collection-festive.jpg", path: "products/3.jpg" },
+        { url: "/images/maison-atelier.jpg", path: "products/4.jpg" },
+        { url: "/images/hero-saree.jpg", path: "products/5.jpg" },
+      ],
+      "/images/fallback.jpg",
+    );
+    expect(gallery).toHaveLength(4);
+    expect(gallery.map((g) => g.url)).toEqual([
+      "/images/collection-silk.jpg",
+      "/images/collection-bridal.jpg",
+      "/images/collection-festive.jpg",
+      "/images/maison-atelier.jpg",
+    ]);
+
+    const singleFallback = getProductImages({
+      image_url: "/images/collection-silk.jpg",
+      image_path: null,
+    });
+    expect(singleFallback).toHaveLength(1);
+    expect(singleFallback[0].url).toBe("/images/collection-silk.jpg");
+  });
+
+  it("validates sequential images and discount_percent in validateProductInput", () => {
+    const okResult = validateProductInput({
+      name: "Emerald Bridal Silk",
+      price: "54000",
+      mrp: "64000",
+      discount_percent: "16",
+      description: "Rich brocade weave.",
+      image_url: "",
+      images: [
+        { url: "/images/collection-silk.jpg", path: "p/1.jpg" },
+        { url: "/images/collection-bridal.jpg", path: "p/2.jpg" },
+      ],
+      category: "Bridal Couture",
+      is_published: true,
+    });
+    expect(okResult.ok).toBe(true);
+    if (okResult.ok) {
+      expect(okResult.data.image_url).toBe("/images/collection-silk.jpg");
+      expect(okResult.data.images).toHaveLength(2);
+      expect(okResult.data.discount_percent).toBe(16);
+    }
+
+    const badDiscount = validateProductInput({
+      name: "Invalid Discount Dress",
+      price: "54000",
+      discount_percent: "105",
+      image_url: "/images/collection-silk.jpg",
+      category: "Sarees",
+      is_published: true,
+    });
+    expect(badDiscount.ok).toBe(false);
   });
 });

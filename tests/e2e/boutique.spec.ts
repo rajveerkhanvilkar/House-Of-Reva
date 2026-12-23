@@ -311,42 +311,71 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     const testDressName = `E2E Royal Silk Saree ${Date.now()}`;
 
     const fileInput = page.locator('input[type="file"]');
-    await fileInput.setInputFiles(path.resolve(process.cwd(), "public/images/collection-silk.jpg"));
+    await fileInput.setInputFiles([
+      path.resolve(process.cwd(), "public/images/collection-silk.jpg"),
+      path.resolve(process.cwd(), "public/images/collection-bridal.jpg"),
+    ]);
     await expect(page.getByRole("button", { name: /Replace Image/i })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/2\/4 Sequence/i)).toBeVisible();
 
     await page.getByLabel(/Dress Name/i).fill(testDressName);
-    await page.getByLabel(/Price Tag/i).fill("54000");
-    await page.getByLabel(/MRP/i).fill("64000");
+    await page.locator("#dress-price").fill("54000");
+    await page.locator("#dress-mrp").fill("64000");
+    await expect(page.locator("#dress-discount")).toHaveValue("16");
     await page.getByLabel(/Description/i).fill("Handwoven Banarasi pure silk saree verified in QA.");
 
     await page.getByRole("button", { name: /Save Product/i }).click();
     await expect(page.getByText(new RegExp(`"${testDressName}" saved`, "i"))).toBeVisible();
 
-    // Verify published dress appears on public storefront with uncropped 4:5 object-fit: contain & MRP
+    // Verify published dress appears on public storefront with 2 carousel dots, discount badge, smaller MRP & object-fit contain
     await page.goto("/", { waitUntil: "networkidle" });
     const card = page.getByTestId("product-card").filter({ hasText: testDressName }).first();
     await expect(card).toBeVisible();
     await expect(card).toContainText("₹54,000");
+    await expect(card).toContainText("16% OFF");
     await expect(card).toContainText("₹64,000");
+    await expect(card.getByTestId("carousel-dots").locator("button")).toHaveCount(2);
 
-    const fitStyle = await card.locator("img").evaluate((img) => {
+    const fitStyle = await card.locator("img").first().evaluate((img) => {
       const cs = window.getComputedStyle(img);
       return { objectFit: cs.objectFit, objectPosition: cs.objectPosition };
     });
     expect(fitStyle.objectFit).toBe("contain");
     expect(fitStyle.objectPosition).toBe("50% 50%");
 
-    // Verify View Details -> Pay with GPay opens Order Valuation directly -> Open Full Page scrolls freely
+    // Tapping the dress photo opens phone-gallery Lightbox with zoom and 2 gallery dots
+    await card.locator("img").first().click();
+    const lightbox = page.getByTestId("photo-gallery-lightbox");
+    await expect(lightbox).toBeVisible();
+    await expect(lightbox.getByRole("button", { name: /View gallery photo/i })).toHaveCount(2);
+    await lightbox.getByRole("button", { name: /Close photo gallery/i }).click();
+    await expect(lightbox).toBeHidden();
+
+    // Verify View Details -> smaller MRP than Price -> Pay with GPay opens Order Valuation -> Open Full Page scrolls
     await card.getByRole("button", { name: /View Details/i }).click();
     const detailDialog = page.getByRole("dialog", { name: testDressName });
     await expect(detailDialog).toBeVisible();
     await expect(detailDialog).toContainText("MRP ₹64,000");
+    await expect(detailDialog).toContainText("16% OFF");
+    const fontCheck = await detailDialog.evaluate((dialog) => {
+      const els = Array.from(dialog.querySelectorAll("p, span"));
+      const priceEl = els.find((el) => el.textContent?.trim() === "₹54,000");
+      const mrpEl = els.find((el) => el.textContent?.trim() === "MRP ₹64,000");
+      if (!priceEl || !mrpEl) return null;
+      return {
+        priceSize: parseFloat(window.getComputedStyle(priceEl).fontSize),
+        mrpSize: parseFloat(window.getComputedStyle(mrpEl).fontSize),
+      };
+    });
+    expect(fontCheck).not.toBeNull();
+    expect(fontCheck!.mrpSize).toBeLessThan(fontCheck!.priceSize);
 
     await detailDialog.getByRole("button", { name: /Pay with GPay.*₹54,000/i }).click();
     const gpaySheet = page.getByRole("dialog", { name: /Google Pay Direct Payment/i });
     await expect(gpaySheet).toBeVisible();
     await expect(gpaySheet).toContainText("Order Valuation");
     await expect(gpaySheet).toContainText("8805084949");
+    await expect(gpaySheet).toContainText("16% OFF");
     await gpaySheet.getByRole("button", { name: /Close payment window/i }).click();
 
     await detailDialog.getByRole("link", { name: /Open Full Page/i }).click();
@@ -367,6 +396,31 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
     await page.setViewportSize({ width: 1280, height: 720 });
+
+    // Edit dress to leave only 1 photo and confirm storefront hides carousel dots (0 dots for 1 image)
+    await page.goto("/admin", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /Manage Products/i }).click();
+    await page
+      .locator("article")
+      .filter({ hasText: testDressName })
+      .first()
+      .getByRole("button", { name: /^Edit$/i })
+      .click();
+    await page.getByRole("button", { name: /Sequence 2/i }).click();
+    await page.getByRole("button", { name: /Remove selected photograph/i }).click();
+    await expect(page.getByText(/1\/4 Sequence/i)).toBeVisible();
+    await page.getByRole("button", { name: /Update Dress/i }).click();
+    await expect(page.getByRole("heading", { name: /Manage Products/i })).toBeVisible({
+      timeout: 15_000,
+    });
+    await expect(
+      page.locator("article").filter({ hasText: testDressName }).getByText(/2 Photos/i),
+    ).toHaveCount(0);
+
+    await page.goto("/", { waitUntil: "networkidle" });
+    const singlePhotoCard = page.getByTestId("product-card").filter({ hasText: testDressName }).first();
+    await expect(singlePhotoCard).toBeVisible();
+    await expect(singlePhotoCard.getByTestId("carousel-dots")).toHaveCount(0);
 
     // Clean up test dress from Manage Products & sign out
     await page.goto("/admin", { waitUntil: "networkidle" });

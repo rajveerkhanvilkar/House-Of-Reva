@@ -19,7 +19,7 @@ import {
 import type { Product } from "@/types/product";
 import type { SiteMediaState, StaticPhotoItem } from "@/lib/site-media-config";
 import type { SiteCopyState } from "@/lib/site-copy-config";
-import { formatInr } from "@/lib/format";
+import { formatInr, getDiscountPercent, getProductImages } from "@/lib/format";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
@@ -346,32 +346,51 @@ export function AdminDashboardClient({
                   </p>
                 ) : (
                   <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {products.slice(0, 4).map((p) => (
-                      <div
-                        key={p.id}
-                        className="rounded-2xl border border-[#491012]/12 bg-[#FAF5F0]/70 p-3 space-y-2.5"
-                      >
-                        <ProductImageFrame src={p.image_url} alt={p.name} />
-                        <div>
-                          <p className="text-[10px] uppercase tracking-[0.18em] text-[#7A3B3A]">
-                            {p.is_published ? "Published" : "Draft"} &middot; {p.category}
-                          </p>
-                          <p className="font-serif text-lg font-bold text-[#3A0706] truncate">
-                            {p.name}
-                          </p>
-                          <div className="flex flex-wrap items-baseline gap-1.5">
-                            <p className="font-serif text-base font-bold tabular-nums text-[#491012]">
-                              {formatInr(p.price)}
-                            </p>
-                            {typeof p.mrp === "number" && p.mrp > p.price && (
-                              <span className="font-serif text-xs font-bold tabular-nums text-[#7A3B3A] line-through">
-                                {formatInr(p.mrp)}
+                    {products.slice(0, 4).map((p) => {
+                      const gallery = getProductImages(p);
+                      const discountPct = getDiscountPercent(
+                        p.price,
+                        p.mrp,
+                        p.discount_percent,
+                      );
+                      return (
+                        <div
+                          key={p.id}
+                          className="rounded-2xl border border-[#491012]/12 bg-[#FAF5F0]/70 p-3 space-y-2.5"
+                        >
+                          <ProductImageFrame src={gallery[0]?.url || p.image_url} alt={p.name}>
+                            {gallery.length > 1 && (
+                              <span className="absolute top-2 right-2 rounded-full border border-[#491012]/25 bg-[#FAF5F0]/90 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#491012]">
+                                {gallery.length} Photos
                               </span>
                             )}
+                          </ProductImageFrame>
+                          <div>
+                            <p className="text-[10px] uppercase tracking-[0.18em] text-[#7A3B3A]">
+                              {p.is_published ? "Published" : "Draft"} &middot; {p.category}
+                            </p>
+                            <p className="font-serif text-lg font-bold text-[#3A0706] truncate">
+                              {p.name}
+                            </p>
+                            <div className="flex flex-wrap items-baseline gap-1.5">
+                              <p className="font-serif text-base font-bold tabular-nums text-[#491012]">
+                                {formatInr(p.price)}
+                              </p>
+                              {discountPct && (
+                                <span className="rounded-full bg-[#491012] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#FAF5F0]">
+                                  {discountPct}% OFF
+                                </span>
+                              )}
+                              {typeof p.mrp === "number" && p.mrp > p.price && (
+                                <span className="font-serif text-[11px] font-bold tabular-nums text-[#7A3B3A] line-through">
+                                  MRP {formatInr(p.mrp)}
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
