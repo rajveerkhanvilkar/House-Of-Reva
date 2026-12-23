@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, Copy, ExternalLink, MessageCircle, Smartphone, Wallet, X } from "lucide-react";
 import { buildGPayLinks } from "@/lib/payments";
-import { formatInr } from "@/lib/format";
+import { formatInr, getDiscountPercent } from "@/lib/format";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 
 interface GPayModalButtonProps {
@@ -12,6 +12,7 @@ interface GPayModalButtonProps {
   paymentUpiId?: string;
   payeeName: string;
   amount?: number;
+  mrp?: number | null;
   note?: string;
   label?: string;
   whatsappDigits?: string;
@@ -25,6 +26,7 @@ export function GPayModalButton({
   paymentUpiId,
   payeeName,
   amount,
+  mrp,
   note,
   label = "Pay with GPay",
   whatsappDigits = "919422886494",
@@ -47,39 +49,17 @@ export function GPayModalButton({
     [paymentNumber, paymentUpiId, payeeName, amount, note],
   );
 
-  const detectPlatform = () => {
-    if (typeof navigator === "undefined") return "desktop";
-    const ua = navigator.userAgent || "";
-    if (/android/i.test(ua)) return "android";
-    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
-    return "desktop";
+  // Always open the Order Valuation sheet first on every device so customers can
+  // review the payable amount, copy the number/UPI ID, and choose their UPI app.
+  const handlePayClick = () => {
+    setOpen(true);
   };
 
-  const handlePayClick = () => {
-    const platform = detectPlatform();
-
-    if (platform === "android") {
-      // Launch Google Pay directly on Android while also offering fallback modal if still in browser
+  const handleOpenGPayApp = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof navigator !== "undefined" && /android/i.test(navigator.userAgent || "")) {
+      e.preventDefault();
       window.location.href = links.androidIntentUri;
-      window.setTimeout(() => {
-        if (document.visibilityState === "visible") {
-          setOpen(true);
-        }
-      }, 950);
-      return;
     }
-
-    if (platform === "ios") {
-      window.location.href = links.gpayIosUri;
-      window.setTimeout(() => {
-        if (document.visibilityState === "visible") {
-          setOpen(true);
-        }
-      }, 950);
-      return;
-    }
-
-    setOpen(true);
   };
 
   const copyPaymentTarget = async () => {
@@ -88,9 +68,11 @@ export function GPayModalButton({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Ignore clipboard failures
+      // Fallback ignored
     }
   };
+
+  const discountPct = typeof amount === "number" ? getDiscountPercent(amount, mrp) : null;
 
   const whatsappConfirmUrl = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
@@ -125,7 +107,7 @@ export function GPayModalButton({
             onClick={() => setOpen(false)}
           >
             <div
-              className="liquid-glass-menu liquid-glass-refract relative w-full max-w-md rounded-[2.25rem] p-6 sm:p-8 text-[#3A0706]"
+              className="liquid-glass-menu liquid-glass-refract relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[2.25rem] p-6 sm:p-8 text-[#3A0706]"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -140,23 +122,34 @@ export function GPayModalButton({
               <div className="relative z-10 space-y-5">
                 <div>
                   <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#7A3B3A]">
-                    Direct UPI &amp; Google Pay
+                    Order Valuation &amp; Direct UPI
                   </p>
-                  <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#3A0706]">
+                  <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#3A0706]">
                     {label}
                   </h3>
-                  <p className="mt-1 text-xs text-[#7A3B3A]">
+                  <p className="mt-1 text-xs font-medium text-[#7A3B3A]">
                     Pay directly to <strong className="text-[#3A0706]">{payeeName}</strong> (HOUSE
                     OF REVA)
                   </p>
                 </div>
 
                 {typeof amount === "number" && amount > 0 && (
-                  <div className="liquid-glass-subtle rounded-2xl p-4 flex items-center justify-between">
-                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#7A3B3A]">
-                      Order Valuation
-                    </span>
-                    <span className="font-serif text-2xl font-semibold tabular-nums text-[#491012]">
+                  <div className="liquid-glass-subtle rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7A3B3A]">
+                        Order Valuation
+                      </span>
+                      {discountPct && typeof mrp === "number" && (
+                        <p className="mt-0.5 text-[11px] font-bold text-[#491012]">
+                          MRP{" "}
+                          <span className="line-through text-[#7A3B3A]">
+                            {formatInr(mrp)}
+                          </span>{" "}
+                          &middot; Save {formatInr(mrp - amount)} ({discountPct}% OFF)
+                        </p>
+                      )}
+                    </div>
+                    <span className="font-serif text-2xl font-bold tabular-nums text-[#491012]">
                       {formatInr(amount)}
                     </span>
                   </div>
@@ -168,14 +161,14 @@ export function GPayModalButton({
                       <p className="text-[10px] uppercase tracking-[0.2em] text-[#7A3B3A]">
                         {links.hasExplicitUpiId ? "Verified UPI ID" : "GPay Phone Number"}
                       </p>
-                      <p className="font-serif text-xl font-semibold tracking-wide text-[#3A0706]">
+                      <p className="font-serif text-xl font-bold tracking-wide text-[#3A0706]">
                         {links.primaryPayeeTarget}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={copyPaymentTarget}
-                      className="liquid-glass-dark liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.15em] text-[#FAF5F0] cursor-pointer"
+                      className="liquid-glass-dark liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#FAF5F0] cursor-pointer"
                     >
                       {copied ? (
                         <>
@@ -188,9 +181,13 @@ export function GPayModalButton({
                       )}
                     </button>
                   </div>
+                  <p className="text-[11px] font-medium text-[#7A3B3A]">
+                    Step 1: Copy {links.hasExplicitUpiId ? "UPI ID" : "number"} above &middot; Step
+                    2: Open Google Pay or Any UPI App and paste to pay.
+                  </p>
                   {links.hasExplicitUpiId && (
                     <p className="text-[11px] text-[#7A3B3A]">
-                      GPay Number: <span className="font-medium">{links.formattedNumber}</span>
+                      GPay Number: <span className="font-bold">{links.formattedNumber}</span>
                     </p>
                   )}
                 </div>
@@ -198,6 +195,7 @@ export function GPayModalButton({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <a
                     href={links.gpayIosUri}
+                    onClick={handleOpenGPayApp}
                     data-testid="gpay-direct-link"
                     className="liquid-glass-dark liquid-jelly inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF5F0]"
                   >

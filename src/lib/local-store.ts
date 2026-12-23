@@ -42,6 +42,7 @@ export function createLocalProduct(input: ProductInput): Product {
     id: crypto.randomUUID(),
     name: input.name,
     price: input.price,
+    mrp: input.mrp ?? null,
     description: input.description,
     image_url: input.image_url,
     image_path: input.image_path ?? null,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatInr } from "@/lib/format";
+import { formatInr, getDiscountPercent, parseOptionalMrp } from "@/lib/format";
 import { checkRateLimit, resetRateLimit } from "@/lib/rate-limit";
 import {
   evaluatePasswordStrength,
@@ -52,14 +52,24 @@ describe("validateProductInput", () => {
     const kurtiRes = validateProductInput({
       name: "Chanderi Velvet Kurti Set",
       price: "12500",
+      mrp: "16000",
       image_url: "/images/collection-anarkali.jpg",
       category: "Co-ord Sets",
       is_published: true,
     });
     expect(kurtiRes.ok).toBe(true);
+    if (kurtiRes.ok) {
+      expect(kurtiRes.data.price).toBe(12500);
+      expect(kurtiRes.data.mrp).toBe(16000);
+    }
+
+    expect(parseOptionalMrp("18,500")).toBe(18500);
+    expect(parseOptionalMrp("")).toBeNull();
+    expect(getDiscountPercent(12000, 16000)).toBe(25);
+    expect(getDiscountPercent(16000, 16000)).toBeNull();
   });
 
-  it("rejects zero or negative prices and missing photos", () => {
+  it("rejects zero or negative prices, invalid MRP, and missing photos", () => {
     const badPrice = validateProductInput({
       name: "Test Dress",
       price: -100,
@@ -67,6 +77,15 @@ describe("validateProductInput", () => {
       category: "Sarees",
     });
     expect(badPrice.ok).toBe(false);
+
+    const lowerMrp = validateProductInput({
+      name: "Test Dress",
+      price: 15000,
+      mrp: 12000,
+      image_url: "https://example.com/a.jpg",
+      category: "Sarees",
+    });
+    expect(lowerMrp.ok).toBe(false);
 
     const missingImg = validateProductInput({
       name: "Test Dress",

@@ -204,13 +204,20 @@ export function ProductManager({
                       <span>{product.category}</span>
                       <span>{formatEditorialDate(product.updated_at)}</span>
                     </div>
-                    <h3 className="font-serif text-xl font-semibold text-[#3A0706] line-clamp-1">
+                    <h3 className="font-serif text-xl font-bold text-[#3A0706] line-clamp-1">
                       {product.name}
                     </h3>
-                    <p className="font-serif text-xl font-semibold tabular-nums text-[#491012]">
-                      {formatInr(product.price)}
-                    </p>
-                    <p className="text-xs text-[#491012]/75 line-clamp-2">
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <p className="font-serif text-xl font-bold tabular-nums text-[#491012]">
+                        {formatInr(product.price)}
+                      </p>
+                      {typeof product.mrp === "number" && product.mrp > product.price && (
+                        <span className="font-serif text-sm font-bold tabular-nums text-[#7A3B3A] line-through">
+                          MRP {formatInr(product.mrp)}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs font-medium text-[#491012]/80 line-clamp-2">
                       {product.description || "No description provided."}
                     </p>
                   </div>

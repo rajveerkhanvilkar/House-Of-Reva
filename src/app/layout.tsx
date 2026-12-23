@@ -39,7 +39,7 @@ const INTRO_PREHYDRATION_SCRIPT = `
 (function() {
   try {
     var path = window.location.pathname || '/';
-    if (path.indexOf('/admin') === 0) return;
+    if (path !== '/' && path !== '') return;
     var params = new URLSearchParams(window.location.search);
     var forceIntro = params.get('intro') === '1';
     var seen = window.sessionStorage.getItem('hor_intro_seen') === '1';

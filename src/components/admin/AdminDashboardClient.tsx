@@ -356,12 +356,19 @@ export function AdminDashboardClient({
                           <p className="text-[10px] uppercase tracking-[0.18em] text-[#7A3B3A]">
                             {p.is_published ? "Published" : "Draft"} &middot; {p.category}
                           </p>
-                          <p className="font-serif text-lg font-semibold text-[#3A0706] truncate">
+                          <p className="font-serif text-lg font-bold text-[#3A0706] truncate">
                             {p.name}
                           </p>
-                          <p className="font-serif text-base font-semibold tabular-nums text-[#491012]">
-                            {formatInr(p.price)}
-                          </p>
+                          <div className="flex flex-wrap items-baseline gap-1.5">
+                            <p className="font-serif text-base font-bold tabular-nums text-[#491012]">
+                              {formatInr(p.price)}
+                            </p>
+                            {typeof p.mrp === "number" && p.mrp > p.price && (
+                              <span className="font-serif text-xs font-bold tabular-nums text-[#7A3B3A] line-through">
+                                {formatInr(p.mrp)}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ))}

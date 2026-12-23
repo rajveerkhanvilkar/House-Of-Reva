@@ -1,5 +1,6 @@
 import { getFirebaseAdminDb } from "@/lib/firebase/server";
 import { PRODUCTS_COLLECTION, getFirebasePublicConfig } from "@/lib/firebase/config";
+import { parseOptionalMrp } from "@/lib/format";
 import { getLocalProductById, listLocalProducts } from "@/lib/local-store";
 import type { Product } from "@/types/product";
 
@@ -10,6 +11,7 @@ function normalizeProduct(id: string, row: Record<string, unknown>): Product {
     id,
     name: String(row.name ?? ""),
     price: Number(row.price ?? 0),
+    mrp: parseOptionalMrp(row.mrp),
     description: String(row.description ?? ""),
     image_url: String(row.image_url ?? ""),
     image_path: typeof row.image_path === "string" ? row.image_path : null,

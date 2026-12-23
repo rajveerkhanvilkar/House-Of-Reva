@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { Product } from "@/types/product";
 import { PRODUCT_CATEGORIES } from "@/lib/theme";
-import { formatInr } from "@/lib/format";
+import { formatInr, getDiscountPercent } from "@/lib/format";
 import { validateImageFile, validateProductInput } from "@/lib/validation";
 import { optimizeImageForUpload } from "@/lib/client-image";
 import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
@@ -37,6 +37,9 @@ export function ProductForm({
   const [price, setPrice] = useState(
     editingProduct ? String(editingProduct.price) : "",
   );
+  const [mrp, setMrp] = useState(
+    editingProduct?.mrp ? String(editingProduct.mrp) : "",
+  );
   const [description, setDescription] = useState(editingProduct?.description ?? "");
   const [category, setCategory] = useState(
     editingProduct?.category ?? PRODUCT_CATEGORIES[0],
@@ -60,6 +63,13 @@ export function ProductForm({
     Number.isFinite(numericPricePreview) && numericPricePreview > 0
       ? formatInr(numericPricePreview)
       : null;
+
+  const numericMrpPreview = Number(mrp.replace(/,/g, ""));
+  const formattedMrpPreview =
+    Number.isFinite(numericMrpPreview) && numericMrpPreview > 0
+      ? formatInr(numericMrpPreview)
+      : null;
+  const discountPctPreview = getDiscountPercent(numericPricePreview, numericMrpPreview);
 
   const uploadFileWithProgress = async (file: File) => {
     setError(null);
@@ -132,6 +142,7 @@ export function ProductForm({
     const validation = validateProductInput({
       name,
       price,
+      mrp: mrp.trim() === "" ? null : mrp,
       description,
       category,
       image_url: imageUrl,
@@ -172,6 +183,7 @@ export function ProductForm({
       if (!isEdit) {
         setName("");
         setPrice("");
+        setMrp("");
         setDescription("");
         setImageUrl("");
         setImagePath(null);
@@ -368,24 +380,24 @@ export function ProductForm({
             />
           </div>
 
-          {/* PRICE TAG (PROMINENT ₹) + CATEGORY */}
+          {/* SELLING PRICE (AFTER DISCOUNT) + ORIGINAL MRP (OG PRICE) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between gap-2 mb-2">
                 <label
                   htmlFor="dress-price"
-                  className="text-xs font-semibold uppercase tracking-[0.2em] text-[#491012]"
+                  className="text-xs font-semibold uppercase tracking-[0.18em] text-[#491012]"
                 >
-                  Price Tag (INR)
+                  Price Tag (After Discount · ₹)
                 </label>
                 {formattedPricePreview && (
-                  <span className="text-xs font-semibold tabular-nums text-[#491012]">
+                  <span className="text-xs font-bold tabular-nums text-[#491012]">
                     {formattedPricePreview}
                   </span>
                 )}
               </div>
               <div className="relative">
-                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-serif text-2xl font-semibold text-[#491012]">
+                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-serif text-2xl font-bold text-[#491012]">
                   ₹
                 </span>
                 <input
@@ -397,28 +409,69 @@ export function ProductForm({
                   required
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
-                  placeholder="48500"
-                  className="w-full rounded-2xl border border-[#491012]/20 bg-[#FAF5F0]/90 pl-10 pr-4 py-3.5 font-serif text-2xl font-semibold tabular-nums text-[#3A0706] placeholder:text-[#9E8978]/80 focus:border-[#491012] focus:outline-none"
+                  placeholder="42500"
+                  className="w-full rounded-2xl border border-[#491012]/20 bg-[#FAF5F0]/90 pl-10 pr-4 py-3.5 font-serif text-2xl font-bold tabular-nums text-[#3A0706] placeholder:text-[#9E8978]/80 focus:border-[#491012] focus:outline-none"
                 />
               </div>
+              <p className="mt-1 text-[11px] text-[#7A3B3A]">
+                Customer payable price after discount.
+              </p>
             </div>
 
-            <div className="relative z-20">
-              <label
-                id="dress-category-label"
-                className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#491012] mb-2"
-              >
-                Category
-              </label>
-              <LiquidGlassSelect
-                value={category}
-                onChange={setCategory}
-                options={PRODUCT_CATEGORIES.map((cat) => ({ value: cat, label: cat }))}
-                ariaLabel="Dress Category"
-                rounded="2xl"
-                className="w-full"
-              />
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <label
+                  htmlFor="dress-mrp"
+                  className="text-xs font-semibold uppercase tracking-[0.18em] text-[#491012]"
+                >
+                  MRP · Original Price (Optional)
+                </label>
+                {formattedMrpPreview && (
+                  <span className="text-xs font-bold tabular-nums text-[#7A3B3A] line-through">
+                    {formattedMrpPreview}
+                  </span>
+                )}
+              </div>
+              <div className="relative">
+                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-serif text-2xl font-bold text-[#7A3B3A]">
+                  ₹
+                </span>
+                <input
+                  id="dress-mrp"
+                  type="number"
+                  inputMode="decimal"
+                  min="1"
+                  step="1"
+                  value={mrp}
+                  onChange={(e) => setMrp(e.target.value)}
+                  placeholder="48500"
+                  className="w-full rounded-2xl border border-[#491012]/20 bg-[#FAF5F0]/90 pl-10 pr-4 py-3.5 font-serif text-2xl font-bold tabular-nums text-[#3A0706] placeholder:text-[#9E8978]/80 focus:border-[#491012] focus:outline-none"
+                />
+              </div>
+              <p className="mt-1 text-[11px] text-[#7A3B3A]">
+                {discountPctPreview
+                  ? `Showing OG MRP with ${discountPctPreview}% off.`
+                  : "OG price before discount (shown crossed out)."}
+              </p>
             </div>
+          </div>
+
+          {/* CATEGORY */}
+          <div className="relative z-20">
+            <label
+              id="dress-category-label"
+              className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#491012] mb-2"
+            >
+              Category
+            </label>
+            <LiquidGlassSelect
+              value={category}
+              onChange={setCategory}
+              options={PRODUCT_CATEGORIES.map((cat) => ({ value: cat, label: cat }))}
+              ariaLabel="Dress Category"
+              rounded="2xl"
+              className="w-full"
+            />
           </div>
 
           {/* DESCRIPTION */}

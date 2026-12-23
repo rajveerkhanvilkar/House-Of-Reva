@@ -31,9 +31,34 @@ export function validateProductInput(raw: Record<string, unknown>): ValidationRe
         : Number.NaN;
 
   if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
-    fieldErrors.price = "Please enter a valid positive price in ₹.";
+    fieldErrors.price = "Please enter a valid positive selling price in ₹.";
   } else if (parsedPrice > 100000000) {
     fieldErrors.price = "Price exceeds maximum supported valuation.";
+  }
+
+  let parsedMrp: number | null = null;
+  const rawMrpMissing =
+    raw.mrp === undefined ||
+    raw.mrp === null ||
+    (typeof raw.mrp === "string" && raw.mrp.trim() === "");
+
+  if (!rawMrpMissing) {
+    const candidateMrp =
+      typeof raw.mrp === "number"
+        ? raw.mrp
+        : typeof raw.mrp === "string"
+          ? Number(raw.mrp.replace(/,/g, "").trim())
+          : Number.NaN;
+
+    if (!Number.isFinite(candidateMrp) || candidateMrp <= 0) {
+      fieldErrors.mrp = "Please enter a valid positive MRP in ₹.";
+    } else if (candidateMrp > 100000000) {
+      fieldErrors.mrp = "MRP exceeds maximum supported valuation.";
+    } else if (Number.isFinite(parsedPrice) && candidateMrp < parsedPrice) {
+      fieldErrors.mrp = "MRP (original price) must be greater than or equal to the discounted price.";
+    } else {
+      parsedMrp = Math.round(candidateMrp * 100) / 100;
+    }
   }
 
   const description = typeof raw.description === "string" ? raw.description.trim() : "";
@@ -83,6 +108,7 @@ export function validateProductInput(raw: Record<string, unknown>): ValidationRe
     data: {
       name,
       price: Math.round(parsedPrice * 100) / 100,
+      mrp: parsedMrp,
       description,
       image_url: imageUrl,
       image_path: imagePath,

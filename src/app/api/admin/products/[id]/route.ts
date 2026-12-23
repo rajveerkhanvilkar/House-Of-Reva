@@ -60,6 +60,7 @@ export async function PATCH(
     const validation = validateProductInput({
       name: body.name ?? existing.name,
       price: body.price ?? existing.price,
+      mrp: body.mrp !== undefined ? body.mrp : existing.mrp ?? null,
       description: body.description ?? existing.description,
       image_url: body.image_url ?? existing.image_url,
       image_path: body.image_path !== undefined ? body.image_path : existing.image_path,
@@ -78,6 +79,7 @@ export async function PATCH(
       id,
       name: validation.data.name,
       price: validation.data.price,
+      mrp: validation.data.mrp ?? null,
       description: validation.data.description,
       image_url: validation.data.image_url,
       image_path: validation.data.image_path ?? null,
@@ -118,6 +120,7 @@ export async function PATCH(
   const validation = validateProductInput({
     name: body.name ?? localExisting.name,
     price: body.price ?? localExisting.price,
+    mrp: body.mrp !== undefined ? body.mrp : localExisting.mrp ?? null,
     description: body.description ?? localExisting.description,
     image_url: body.image_url ?? localExisting.image_url,
     image_path: body.image_path !== undefined ? body.image_path : localExisting.image_path,

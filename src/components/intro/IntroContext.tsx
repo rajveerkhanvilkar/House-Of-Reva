@@ -37,7 +37,7 @@ function notifyIntroStore() {
 
 function getClientIntroSnapshot(): boolean {
   if (typeof window === "undefined") return false;
-  if (window.location.pathname.startsWith("/admin")) return false;
+  if (window.location.pathname !== "/") return false;
   if (clientOverride === "active") return true;
   if (clientOverride === "completed") return false;
 
@@ -56,14 +56,14 @@ function getServerIntroSnapshot(): boolean {
 
 export function IntroProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdminRoute = pathname?.startsWith("/admin") ?? false;
+  const isHomeRoute = pathname === "/";
   const storeIntroActive = useSyncExternalStore(
     subscribeIntroStore,
     getClientIntroSnapshot,
     getServerIntroSnapshot,
   );
 
-  const isIntroActive = !isAdminRoute && storeIntroActive;
+  const isIntroActive = isHomeRoute && storeIntroActive;
   const hasRevealedHomepage = !isIntroActive;
   const [replayNonce, setReplayNonce] = useState<number>(0);
 
@@ -72,6 +72,10 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.setAttribute("data-intro-active", "true");
     } else {
       document.documentElement.removeAttribute("data-intro-active");
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      document.documentElement.style.touchAction = "";
+      document.body.style.touchAction = "";
     }
   }, [isIntroActive]);
 

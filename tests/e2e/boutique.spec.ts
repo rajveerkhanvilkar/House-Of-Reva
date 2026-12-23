@@ -316,16 +316,18 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
 
     await page.getByLabel(/Dress Name/i).fill(testDressName);
     await page.getByLabel(/Price Tag/i).fill("54000");
+    await page.getByLabel(/MRP/i).fill("64000");
     await page.getByLabel(/Description/i).fill("Handwoven Banarasi pure silk saree verified in QA.");
 
     await page.getByRole("button", { name: /Save Product/i }).click();
     await expect(page.getByText(new RegExp(`"${testDressName}" saved`, "i"))).toBeVisible();
 
-    // Verify published dress appears on public storefront with uncropped 4:5 object-fit: contain
+    // Verify published dress appears on public storefront with uncropped 4:5 object-fit: contain & MRP
     await page.goto("/", { waitUntil: "networkidle" });
     const card = page.getByTestId("product-card").filter({ hasText: testDressName }).first();
     await expect(card).toBeVisible();
     await expect(card).toContainText("₹54,000");
+    await expect(card).toContainText("₹64,000");
 
     const fitStyle = await card.locator("img").evaluate((img) => {
       const cs = window.getComputedStyle(img);
@@ -333,6 +335,38 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     });
     expect(fitStyle.objectFit).toBe("contain");
     expect(fitStyle.objectPosition).toBe("50% 50%");
+
+    // Verify View Details -> Pay with GPay opens Order Valuation directly -> Open Full Page scrolls freely
+    await card.getByRole("button", { name: /View Details/i }).click();
+    const detailDialog = page.getByRole("dialog", { name: testDressName });
+    await expect(detailDialog).toBeVisible();
+    await expect(detailDialog).toContainText("MRP ₹64,000");
+
+    await detailDialog.getByRole("button", { name: /Pay with GPay.*₹54,000/i }).click();
+    const gpaySheet = page.getByRole("dialog", { name: /Google Pay Direct Payment/i });
+    await expect(gpaySheet).toBeVisible();
+    await expect(gpaySheet).toContainText("Order Valuation");
+    await expect(gpaySheet).toContainText("8805084949");
+    await gpaySheet.getByRole("button", { name: /Close payment window/i }).click();
+
+    await detailDialog.getByRole("link", { name: /Open Full Page/i }).click();
+    await expect(page).toHaveURL(/\/products\//);
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.getAttribute("data-intro-active")))
+      .toBeNull();
+    await page.setViewportSize({ width: 390, height: 640 });
+    await page.evaluate(() => window.scrollTo({ top: 240, behavior: "instant" }));
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
+
+    // Direct fresh load of /products/[id] without sessionStorage intro key must remain scrollable
+    await page.evaluate(() => window.sessionStorage.removeItem("hor_intro_seen"));
+    await page.reload({ waitUntil: "networkidle" });
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.getAttribute("data-intro-active")))
+      .toBeNull();
+    await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
+    await page.setViewportSize({ width: 1280, height: 720 });
 
     // Clean up test dress from Manage Products & sign out
     await page.goto("/admin", { waitUntil: "networkidle" });

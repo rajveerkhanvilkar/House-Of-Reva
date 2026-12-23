@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Check, ExternalLink, Mail, MessageCircle, Phone, Share2, X } from "lucide-react";
 import type { Product } from "@/types/product";
-import { formatEditorialDate, formatInr } from "@/lib/format";
+import { formatEditorialDate, formatInr, getDiscountPercent } from "@/lib/format";
 import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
 import { GPayModalButton } from "@/components/ui/GPayModalButton";
@@ -44,6 +44,7 @@ export function ProductDetailModal({
   if (!product) return null;
 
   const formattedPrice = formatInr(product.price);
+  const discountPct = getDiscountPercent(product.price, product.mrp);
   const shareUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/products/${product.id}`
@@ -110,17 +111,31 @@ export function ProductDetailModal({
                 )}
               </div>
 
-              <h2 className="mt-1.5 sm:mt-3 font-serif text-xl sm:text-3xl lg:text-4xl font-semibold leading-snug sm:leading-tight text-[#3A0706]">
+              <h2 className="mt-1.5 sm:mt-3 font-serif text-xl sm:text-3xl lg:text-4xl font-bold leading-snug sm:leading-tight text-[#3A0706]">
                 {product.name}
               </h2>
 
-              <p className="mt-1 sm:mt-2.5 font-serif text-lg sm:text-2xl lg:text-3xl font-semibold tabular-nums text-[#491012]">
-                {formattedPrice}
-              </p>
+              <div className="mt-1 sm:mt-2.5 flex flex-wrap items-baseline gap-2 sm:gap-3">
+                <p className="font-serif text-lg sm:text-2xl lg:text-3xl font-bold tabular-nums text-[#491012]">
+                  {formattedPrice}
+                </p>
+                {typeof product.mrp === "number" && product.mrp > product.price && (
+                  <>
+                    <span className="font-serif text-sm sm:text-lg lg:text-xl font-bold tabular-nums text-[#7A3B3A] line-through">
+                      MRP {formatInr(product.mrp)}
+                    </span>
+                    {discountPct && (
+                      <span className="rounded-full bg-[#491012]/10 px-2.5 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#491012]">
+                        {discountPct}% OFF
+                      </span>
+                    )}
+                  </>
+                )}
+              </div>
 
               <div className="my-2.5 sm:my-4 lg:my-5 h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
 
-              <p className="text-xs sm:text-sm lg:text-base leading-snug sm:leading-relaxed text-[#491012]/85 whitespace-pre-line">
+              <p className="text-xs sm:text-sm lg:text-base font-medium leading-snug sm:leading-relaxed text-[#491012]/90 whitespace-pre-line">
                 {product.description || "Handcrafted creation from the HOUSE OF REVA atelier."}
               </p>
             </div>
@@ -131,6 +146,7 @@ export function ProductDetailModal({
                 paymentUpiId={paymentUpiId}
                 payeeName={boutiqueContactName}
                 amount={product.price}
+                mrp={product.mrp}
                 note={`HOUSE OF REVA - ${product.name}`}
                 label={`${paymentLabel} · ${formattedPrice}`}
                 whatsappDigits={whatsappDigits}
@@ -182,6 +198,7 @@ export function ProductDetailModal({
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[9.5px] sm:text-xs text-[#7A3B3A]">
                 <Link
                   href={`/products/${product.id}`}
+                  onClick={onClose}
                   className="liquid-jelly inline-flex items-center gap-1 rounded-full px-2 py-1 sm:px-3 sm:py-1.5 font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#FAF5F0]/45"
                 >
                   Open Full Page <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5" />

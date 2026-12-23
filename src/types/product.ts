@@ -2,6 +2,7 @@ export interface Product {
   id: string;
   name: string;
   price: number;
+  mrp?: number | null;
   description: string;
   image_url: string;
   image_path?: string | null;
@@ -14,6 +15,7 @@ export interface Product {
 export interface ProductInput {
   name: string;
   price: number;
+  mrp?: number | null;
   description: string;
   image_url: string;
   image_path?: string | null;

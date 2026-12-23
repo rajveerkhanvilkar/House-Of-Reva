@@ -4,7 +4,7 @@ import { ArrowLeft, Mail, MessageCircle, Phone } from "lucide-react";
 import { fetchPublishedProductById } from "@/lib/products";
 import { getDefaultSiteMedia, getSiteMediaState } from "@/lib/site-media";
 import { getDefaultSiteCopy, getSiteCopyState } from "@/lib/site-copy";
-import { formatEditorialDate, formatInr } from "@/lib/format";
+import { formatEditorialDate, formatInr, getDiscountPercent } from "@/lib/format";
 import { Navbar } from "@/components/storefront/Navbar";
 import { ProductImageFrame } from "@/components/ui/ProductImageFrame";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
@@ -39,6 +39,7 @@ export default async function ProductDetailPage({
 
   const whatsappDigits = boutiqueWhatsapp.replace(/[^0-9]/g, "");
   const formattedPrice = formatInr(product.price);
+  const discountPct = getDiscountPercent(product.price, product.mrp);
   const enquiryText = encodeURIComponent(
     `Namaste ${boutiqueContactName} (${copy.brand_name}, ${boutiqueCity}), I would like to enquire about "${product.name}" (${formattedPrice}).`,
   );
@@ -56,7 +57,7 @@ export default async function ProductDetailPage({
         exploreLabel={copy.nav_explore_label}
       />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 lg:pt-36 pb-20">
         <Link
           href="/#catalogue"
           className="liquid-jelly inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-[#491012] hover:bg-[#FAF5F0]/45 mb-6"
@@ -80,17 +81,31 @@ export default async function ProductDetailPage({
                 </span>
               </div>
 
-              <h1 className="font-serif text-2xl sm:text-5xl font-semibold leading-tight text-[#3A0706]">
+              <h1 className="font-serif text-2xl sm:text-5xl font-bold leading-tight text-[#3A0706]">
                 {product.name}
               </h1>
 
-              <p className="font-serif text-2xl sm:text-4xl font-semibold tabular-nums text-[#491012]">
-                {formattedPrice}
-              </p>
+              <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-4">
+                <p className="font-serif text-2xl sm:text-4xl font-bold tabular-nums text-[#491012]">
+                  {formattedPrice}
+                </p>
+                {typeof product.mrp === "number" && product.mrp > product.price && (
+                  <>
+                    <span className="font-serif text-lg sm:text-2xl font-bold tabular-nums text-[#7A3B3A] line-through">
+                      MRP {formatInr(product.mrp)}
+                    </span>
+                    {discountPct && (
+                      <span className="rounded-full bg-[#491012]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#491012]">
+                        {discountPct}% OFF
+                      </span>
+                    )}
+                  </>
+                )}
+              </div>
 
               <div className="h-px w-full bg-gradient-to-r from-[#491012]/20 via-[#491012]/10 to-transparent" />
 
-              <p className="text-xs sm:text-base leading-relaxed text-[#491012]/85 whitespace-pre-line">
+              <p className="text-xs sm:text-base font-medium leading-relaxed text-[#491012]/90 whitespace-pre-line">
                 {product.description || `Handcrafted creation from the ${copy.brand_name} atelier.`}
               </p>
 
@@ -105,6 +120,7 @@ export default async function ProductDetailPage({
                   paymentUpiId={copy.payment_upi_id}
                   payeeName={boutiqueContactName}
                   amount={product.price}
+                  mrp={product.mrp}
                   note={`${copy.brand_name} - ${product.name}`}
                   label={`${copy.payment_button_label} · ${formattedPrice}`}
                   whatsappDigits={whatsappDigits}
