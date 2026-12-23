@@ -548,7 +548,7 @@ export function BoutiqueExperience({
           </div>
 
           {newArrivals.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 md:gap-5 lg:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5 lg:gap-6">
               {newArrivals.map((product) => {
                 const gallery = getProductImages(product);
                 const discountPct = getDiscountPercent(
@@ -560,7 +560,7 @@ export function BoutiqueExperience({
                   <article
                     key={product.id}
                     onClick={() => setActiveProduct(product)}
-                    className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2rem] p-1.5 sm:p-2 lg:p-3 flex flex-col cursor-pointer"
+                    className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2rem] p-2 sm:p-2.5 lg:p-3.5 flex flex-col cursor-pointer"
                   >
                     <ProductImageCarousel
                       images={gallery}
@@ -757,7 +757,7 @@ export function BoutiqueExperience({
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-4 md:gap-5 lg:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5 lg:gap-7">
               {filteredProducts.map((product) => {
                 const gallery = getProductImages(product);
                 const discountPct = getDiscountPercent(
@@ -770,7 +770,7 @@ export function BoutiqueExperience({
                     key={product.id}
                     data-testid="product-card"
                     onClick={() => setActiveProduct(product)}
-                    className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-1.5 sm:p-2.5 lg:p-3 flex flex-col cursor-pointer"
+                    className="liquid-glass liquid-glass-refract group min-w-0 rounded-2xl sm:rounded-3xl lg:rounded-[2.25rem] p-2 sm:p-3 lg:p-4 flex flex-col cursor-pointer"
                   >
                     <ProductImageCarousel
                       images={gallery}

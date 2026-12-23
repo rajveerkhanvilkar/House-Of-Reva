@@ -118,7 +118,7 @@ function ProductDetailModalInner({
       onClick={onClose}
     >
       <div
-        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-[356px] sm:max-w-[540px] md:max-w-4xl lg:max-w-5xl max-h-[88dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
+        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-[336px] sm:max-w-[520px] md:max-w-3xl lg:max-w-4xl max-h-[86dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -130,8 +130,8 @@ function ProductDetailModalInner({
           <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
         </button>
 
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start clear-both md:clear-none pt-0.5">
-          <div className="md:col-span-7 w-full max-w-[245px] sm:max-w-[310px] md:max-w-none mx-auto">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-start clear-both md:clear-none pt-0.5">
+          <div className="md:col-span-6 w-full max-w-[168px] sm:max-w-[215px] md:max-w-none mx-auto">
             <ProductImageCarousel
               images={galleryImages}
               alt={product.name}
@@ -141,7 +141,7 @@ function ProductDetailModalInner({
             />
           </div>
 
-          <div className="md:col-span-5 flex flex-col justify-between space-y-3 sm:space-y-4 lg:space-y-5 pt-0.5 min-w-0">
+          <div className="md:col-span-6 flex flex-col justify-between space-y-3 sm:space-y-4 lg:space-y-5 pt-0.5 min-w-0">
             <div>
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="inline-flex items-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/75 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#491012]">

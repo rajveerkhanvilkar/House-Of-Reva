@@ -72,14 +72,14 @@ export default async function ProductDetailPage({
 
         <div className="liquid-glass rounded-3xl sm:rounded-[2.25rem] p-4 sm:p-8 lg:p-10">
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
-            <div className="md:col-span-7 w-full max-w-[300px] sm:max-w-[390px] md:max-w-none mx-auto">
+            <div className="md:col-span-6 w-full max-w-[235px] sm:max-w-[300px] md:max-w-none mx-auto">
               <ProductFullPageGallery
                 images={galleryImages}
                 productName={product.name}
               />
             </div>
 
-            <div className="md:col-span-5 space-y-4 sm:space-y-6 min-w-0">
+            <div className="md:col-span-6 space-y-4 sm:space-y-6 min-w-0">
               <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span className="liquid-glass-subtle inline-flex items-center rounded-full px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#491012]">
                   {product.category}

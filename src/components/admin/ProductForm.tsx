@@ -391,8 +391,8 @@ export function ProductForm({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-        {/* LEFT COLUMN: LARGE PHOTO SHOWCASE + 1..4 SEQUENTIAL UPLOAD SLOTS */}
-        <div className="lg:col-span-6 space-y-4">
+        {/* LEFT COLUMN: COMPACT 4:5 PHOTO SHOWCASE + 1..4 SEQUENTIAL UPLOAD SLOTS */}
+        <div className="lg:col-span-5 space-y-4">
           <div className="flex items-center justify-between">
             <label className="text-xs font-semibold uppercase tracking-[0.2em] text-[#491012]">
               Dress Photographs ({images.length}/{MAX_DRESS_IMAGES} Sequence)
@@ -563,7 +563,7 @@ export function ProductForm({
                   openPickerForSlot(null);
                 }
               }}
-              className={`reva-product-frame rounded-[1.75rem] flex flex-col items-center justify-center p-6 text-center cursor-pointer transition-all min-h-[340px] ${
+              className={`reva-product-frame rounded-[1.75rem] flex flex-col items-center justify-center p-6 text-center cursor-pointer transition-all ${
                 isDragging
                   ? "ring-2 ring-[#491012] bg-[#E4D4C7]"
                   : "hover:border-[#491012]/40"
@@ -604,7 +604,7 @@ export function ProductForm({
         </div>
 
         {/* RIGHT COLUMN: BOLD NAME, SYNCED PRICE / DISCOUNT % / SMALLER MRP, DESCRIPTION, CATEGORY */}
-        <div className="lg:col-span-6 liquid-glass-subtle rounded-[1.75rem] p-5 sm:p-7 space-y-5">
+        <div className="lg:col-span-7 liquid-glass-subtle rounded-[1.75rem] p-5 sm:p-7 space-y-5">
           {/* DRESS NAME */}
           <div>
             <label
