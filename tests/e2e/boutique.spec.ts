@@ -161,9 +161,14 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
 
     const gpayDialog = page.getByRole("dialog", { name: /Google Pay Direct Payment/i });
     await expect(gpayDialog).toBeVisible({ timeout: 3000 });
-    await expect(gpayDialog).toContainText("8805084949");
-    await expect(gpayDialog.locator('a[href^="tez:"], a[href^="upi:"], a[href^="intent:"]')).toHaveCount(0);
-    await expect(gpayDialog.getByRole("button", { name: /Copy GPay Number/i })).toBeVisible();
+    await expect(gpayDialog.getByTestId("gpay-direct-link")).toHaveAttribute(
+      "href",
+      /tez:\/\/upi\/pay\?pa=8805084949/,
+    );
+    await expect(gpayDialog.getByTestId("upi-fallback-link")).toHaveAttribute(
+      "href",
+      /upi:\/\/pay\?pa=8805084949/,
+    );
     await gpayDialog.getByRole("button", { name: /Close payment window/i }).click();
     await expect(gpayDialog).toBeHidden();
 
@@ -356,16 +361,26 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     const lightbox = page.getByTestId("photo-gallery-lightbox");
     await expect(lightbox).toBeVisible();
     await expect(lightbox.getByRole("button", { name: /View gallery photo/i })).toHaveCount(2);
+    // Ensure zero instructional zoom hint text and tap on photo does NOT toggle tap-zoom
+    await expect(lightbox).not.toContainText(/Tap image to zoom|pinch/i);
+    await lightbox.locator("img").first().click();
+    await expect(lightbox.getByRole("button", { name: /Zoom in/i })).toBeVisible();
+    await lightbox.getByRole("button", { name: /Zoom in/i }).click();
+    await expect(lightbox.getByRole("button", { name: /Zoom out/i })).toBeVisible();
     await lightbox.getByRole("button", { name: /Close photo gallery/i }).click();
     await expect(lightbox).toBeHidden();
     await page.setViewportSize({ width: 1280, height: 720 });
 
-    // Verify View Details -> smaller MRP than Price -> Pay with GPay opens Order Valuation -> Open Full Page scrolls
+    // Verify View Details -> smaller MRP than Price -> WhatsApp template includes Dress Link -> Pay with GPay -> Order Valuation
     await card.getByRole("button", { name: /View Details/i }).click();
     const detailDialog = page.getByRole("dialog", { name: testDressName });
     await expect(detailDialog).toBeVisible();
     await expect(detailDialog).toContainText("MRP ₹64,000");
     await expect(detailDialog).toContainText("16% OFF");
+    await expect(detailDialog.getByRole("link", { name: /WhatsApp/i })).toHaveAttribute(
+      "href",
+      /Dress%20Link.*products%2F/i,
+    );
     const fontCheck = await detailDialog.evaluate((dialog) => {
       const els = Array.from(dialog.querySelectorAll("p, span"));
       const priceEl = els.find((el) => el.textContent?.trim() === "₹54,000");
@@ -385,7 +400,18 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     await expect(gpaySheet).toContainText("Order Valuation");
     await expect(gpaySheet).toContainText("8805084949");
     await expect(gpaySheet).toContainText("16% OFF");
-    await expect(gpaySheet.locator('a[href^="tez:"], a[href^="upi:"], a[href^="intent:"]')).toHaveCount(0);
+    await expect(gpaySheet.getByTestId("gpay-direct-link")).toHaveAttribute(
+      "href",
+      /tez:\/\/upi\/pay\?pa=8805084949/,
+    );
+    await expect(gpaySheet.getByTestId("upi-fallback-link")).toHaveAttribute(
+      "href",
+      /upi:\/\/pay\?pa=8805084949/,
+    );
+    await expect(gpaySheet.getByRole("link", { name: /Send Screenshot on WhatsApp/i })).toHaveAttribute(
+      "href",
+      /Dress%20Link.*products%2F/i,
+    );
     await gpaySheet.getByRole("button", { name: /Close payment window/i }).click();
 
     await detailDialog.getByRole("link", { name: /Open Full Page/i }).click();

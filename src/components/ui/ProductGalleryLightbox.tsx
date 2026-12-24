@@ -14,8 +14,8 @@ interface ProductGalleryLightboxProps {
 }
 
 /**
- * Full-screen phone-gallery-style photo viewer with swipeable slides,
- * conditional pagination dots (only when >1 photo), arrow keys, and tap-to-zoom.
+ * Full-screen gallery photo viewer with swipeable slides,
+ * conditional pagination dots (only when >1 photo), zoom button, and 2-finger pinch zoom.
  */
 export function ProductGalleryLightbox({
   open,
@@ -52,14 +52,16 @@ function ProductGalleryLightboxInner({
   onClose: () => void;
 }) {
   const [activeIndex, setActiveIndex] = useState(safeInitial);
-  const [zoomed, setZoomed] = useState(false);
+  const [zoomScale, setZoomScale] = useState(1);
   const trackRef = useRef<HTMLDivElement>(null);
+  const pinchRef = useRef<{ startDist: number; startScale: number } | null>(null);
+  const zoomed = zoomScale > 1.04;
 
   const goToSlide = useCallback(
     (idx: number) => {
       const clamped = Math.max(0, Math.min(idx, images.length - 1));
       setActiveIndex(clamped);
-      setZoomed(false);
+      setZoomScale(1);
       const track = trackRef.current;
       if (track) {
         track.scrollTo({ left: track.clientWidth * clamped, behavior: "smooth" });
@@ -102,7 +104,41 @@ function ProductGalleryLightboxInner({
     const nextIdx = Math.round(track.scrollLeft / track.clientWidth);
     if (nextIdx !== activeIndex && nextIdx >= 0 && nextIdx < images.length) {
       setActiveIndex(nextIdx);
-      setZoomed(false);
+      setZoomScale(1);
+    }
+  };
+
+  const getTouchDistance = (t1: React.Touch, t2: React.Touch) =>
+    Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length === 2) {
+      pinchRef.current = {
+        startDist: getTouchDistance(e.touches[0], e.touches[1]),
+        startScale: zoomScale,
+      };
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 2 && pinchRef.current) {
+      const dist = getTouchDistance(e.touches[0], e.touches[1]);
+      if (pinchRef.current.startDist > 10) {
+        const nextScale = Math.max(
+          1,
+          Math.min(3.5, pinchRef.current.startScale * (dist / pinchRef.current.startDist)),
+        );
+        setZoomScale(nextScale);
+      }
+    }
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (e.touches.length < 2) {
+      pinchRef.current = null;
+      if (zoomScale < 1.06) {
+        setZoomScale(1);
+      }
     }
   };
 
@@ -124,17 +160,17 @@ function ProductGalleryLightboxInner({
           <p className="font-serif text-base sm:text-xl font-bold truncate text-[#FAF5F0]">
             {title}
           </p>
-          <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E4D4C7]/85">
-            {images.length > 1
-              ? `Photo ${activeIndex + 1} of ${images.length} · Tap image to zoom`
-              : "Tap image to zoom"}
-          </p>
+          {images.length > 1 && (
+            <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#E4D4C7]/85">
+              Photo {activeIndex + 1} of {images.length}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setZoomed((z) => !z)}
+            onClick={() => setZoomScale((s) => (s > 1.04 ? 1 : 1.85))}
             aria-label={zoomed ? "Zoom out" : "Zoom in"}
             className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF5F0] hover:bg-white/20 cursor-pointer"
           >
@@ -153,44 +189,37 @@ function ProductGalleryLightboxInner({
         </div>
       </div>
 
-      {/* Main Swipeable Gallery Viewport */}
+      {/* Main Swipeable + 2-Finger Pinch-Zoom Gallery Viewport (NO tap zoom, NO guide copy) */}
       <div
         className="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden"
         onClick={(e) => e.stopPropagation()}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
         <div
           ref={trackRef}
           onScroll={handleTrackScroll}
           className={`flex h-full w-full items-center ${
             zoomed
-              ? "overflow-auto cursor-pointer"
-              : "overflow-x-auto overflow-y-hidden snap-x snap-mandatory cursor-pointer"
+              ? "overflow-auto"
+              : "overflow-x-auto overflow-y-hidden snap-x snap-mandatory"
           } [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
           style={{
             WebkitOverflowScrolling: "touch",
-            touchAction: zoomed ? "pan-x pan-y pinch-zoom" : "pan-x",
+            touchAction: zoomed ? "pan-x pan-y pinch-zoom" : "pan-x pinch-zoom",
           }}
         >
           {images.map((img, idx) => (
             <div
               key={`${img.url}-${idx}`}
-              role="button"
-              tabIndex={0}
-              aria-label={zoomed ? "Reset photo zoom" : "Zoom into dress photo"}
-              onClick={() => setZoomed((z) => !z)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setZoomed((z) => !z);
-                }
-              }}
-              className="w-full h-full shrink-0 snap-center flex items-center justify-center p-2 sm:p-8 overflow-auto cursor-pointer"
+              className="w-full h-full shrink-0 snap-center flex items-center justify-center p-2 sm:p-8 overflow-auto"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={img.url}
                 alt={`${title} view ${idx + 1}`}
-                className="transition-transform duration-200 ease-out"
+                className="transition-transform duration-150 ease-out"
                 style={{
                   objectFit: "contain",
                   objectPosition: "center",
@@ -198,7 +227,10 @@ function ProductGalleryLightboxInner({
                   maxHeight: zoomed ? "none" : "78dvh",
                   width: zoomed ? "auto" : "100%",
                   height: zoomed ? "auto" : "100%",
-                  transform: zoomed && idx === activeIndex ? "scale(1.65)" : "scale(1)",
+                  transform:
+                    idx === activeIndex && zoomScale > 1.01
+                      ? `scale(${zoomScale.toFixed(3)})`
+                      : "scale(1)",
                   transformOrigin: "center",
                 }}
               />

@@ -17,7 +17,7 @@ export function ProductFullPageGallery({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
-    <div className="w-full space-y-2">
+    <div className="w-full">
       <ProductImageCarousel
         images={images}
         alt={productName}
@@ -25,11 +25,6 @@ export function ProductFullPageGallery({
         showExpandButton
         onImageTap={(idx) => setLightboxIndex(idx)}
       />
-      <p className="text-center text-[10.5px] font-medium tracking-[0.14em] uppercase text-[#7A3B3A]">
-        {images.length > 1
-          ? "Swipe photos or tap image for full gallery"
-          : "Tap dress photo for full gallery"}
-      </p>
 
       <ProductGalleryLightbox
         open={lightboxIndex !== null}

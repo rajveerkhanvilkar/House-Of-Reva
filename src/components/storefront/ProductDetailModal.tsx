@@ -89,7 +89,7 @@ function ProductDetailModalInner({
 
   const whatsappDigits = boutiqueWhatsapp.replace(/[^0-9]/g, "");
   const enquiryText = encodeURIComponent(
-    `Namaste ${boutiqueContactName} (HOUSE OF REVA), I would love to enquire about "${product.name}" (${formattedPrice}). Reference: ${shareUrl}`,
+    `Namaste ${boutiqueContactName} (HOUSE OF REVA), I would love to enquire about "${product.name}" (${formattedPrice}).\nDress Link: ${shareUrl}`,
   );
   const whatsappUrl = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${enquiryText}`
@@ -190,6 +190,7 @@ function ProductDetailModalInner({
                 mrp={product.mrp}
                 discountPercent={discountPct}
                 note={`HOUSE OF REVA - ${product.name}`}
+                productUrl={shareUrl}
                 label={`${paymentLabel} · ${formattedPrice}`}
                 whatsappDigits={whatsappDigits}
                 variant="primary"

@@ -1,12 +1,77 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { LENS_CARD_DATA_URI, LENS_PILL_DATA_URI } from "@/lib/lens-maps";
 
+const GLASS_SELECTOR =
+  ".liquid-glass, .liquid-glass-nav, .liquid-glass-nav-menu, .liquid-glass-nav-pill, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark, .liquid-glass-on-dark";
+
 /**
- * Static SVG optical lens definitions kept lightweight in DOM with zero continuous pointer-move repaints.
+ * Global SVG optical refraction filters + laptop/desktop-only mouse specular glint tracker.
+ * Completely skips touch/mobile pointer events so Android and iOS scroll smoothly at 60fps.
  */
 export function OpticalGlassDefs() {
+  useEffect(() => {
+    const canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!canHoverFine.matches || reducedMotion.matches) {
+      return;
+    }
+
+    let rafId = 0;
+    let activeEl: HTMLElement | null = null;
+    let pendingX = 0;
+    let pendingY = 0;
+    let lastAppliedX = -999;
+    let lastAppliedY = -999;
+
+    const applyPointerLight = () => {
+      rafId = 0;
+      const targetEl = activeEl;
+      if (!targetEl) return;
+      if (Math.abs(pendingX - lastAppliedX) < 6 && Math.abs(pendingY - lastAppliedY) < 6) return;
+      lastAppliedX = pendingX;
+      lastAppliedY = pendingY;
+
+      const rect = targetEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const px = ((pendingX - rect.left) / rect.width) * 100;
+      const py = ((pendingY - rect.top) / rect.height) * 100;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const angleDeg = (Math.atan2(pendingY - cy, pendingX - cx) * 180) / Math.PI + 90;
+
+      targetEl.style.setProperty("--mx", `${px.toFixed(1)}%`);
+      targetEl.style.setProperty("--my", `${py.toFixed(1)}%`);
+      targetEl.style.setProperty("--glass-angle", `${angleDeg.toFixed(1)}deg`);
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const target = e.target as HTMLElement | null;
+      const glass = target?.closest(GLASS_SELECTOR) as HTMLElement | null;
+      if (activeEl !== glass) {
+        lastAppliedX = -999;
+        lastAppliedY = -999;
+      }
+      activeEl = glass;
+      if (!glass) return;
+
+      pendingX = e.clientX;
+      pendingY = e.clientY;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(applyPointerLight);
+      }
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", handlePointerMove);
+    };
+  }, []);
+
   return (
     <svg
       aria-hidden="true"

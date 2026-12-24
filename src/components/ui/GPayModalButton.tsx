@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Copy, MessageCircle, Wallet, X } from "lucide-react";
+import { Check, Copy, ExternalLink, MessageCircle, Smartphone, Wallet, X } from "lucide-react";
 import { buildGPayLinks } from "@/lib/payments";
 import { formatInr, getDiscountPercent } from "@/lib/format";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
@@ -15,6 +15,7 @@ interface GPayModalButtonProps {
   mrp?: number | null;
   discountPercent?: number | null;
   note?: string;
+  productUrl?: string;
   label?: string;
   whatsappDigits?: string;
   variant?: "primary" | "glass" | "outline" | "dark-glass";
@@ -30,6 +31,7 @@ export function GPayModalButton({
   mrp,
   discountPercent,
   note,
+  productUrl,
   label = "Pay with GPay",
   whatsappDigits = "919422886494",
   variant = "glass",
@@ -51,9 +53,16 @@ export function GPayModalButton({
     [paymentNumber, paymentUpiId, payeeName, amount, note],
   );
 
-  // Always open the Order Valuation sheet directly with zero external GPay deep links
+  // Always open the Order Valuation sheet first so users review valuation, copy number, or tap GPay/UPI
   const handlePayClick = () => {
     setOpen(true);
+  };
+
+  const handleOpenGPayApp = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof navigator !== "undefined" && /android/i.test(navigator.userAgent || "")) {
+      e.preventDefault();
+      window.location.href = links.androidIntentUri;
+    }
   };
 
   const copyPaymentTarget = async () => {
@@ -69,11 +78,16 @@ export function GPayModalButton({
   const discountPct =
     typeof amount === "number" ? getDiscountPercent(amount, mrp, discountPercent) : null;
 
+  const resolvedProductUrl =
+    productUrl || (typeof window !== "undefined" ? window.location.href : "");
+
   const whatsappConfirmUrl = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
         `Namaste ${payeeName}, I have sent a GPay payment${
           amount ? ` of ${formatInr(amount)}` : ""
-        }${note ? ` for ${note}` : ""} to ${links.formattedNumber}. Please find confirmation attached.`,
+        }${note ? ` for ${note}` : ""} to ${links.formattedNumber}.${
+          resolvedProductUrl ? `\nDress Link: ${resolvedProductUrl}` : ""
+        }\nPlease find confirmation attached.`,
       )}`
     : undefined;
 
@@ -192,22 +206,22 @@ export function GPayModalButton({
                   )}
                 </div>
 
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={copyPaymentTarget}
-                    className="liquid-glass-dark liquid-jelly inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF5F0] cursor-pointer whitespace-nowrap"
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={links.gpayIosUri}
+                    onClick={handleOpenGPayApp}
+                    data-testid="gpay-direct-link"
+                    className="liquid-glass-dark liquid-jelly inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-2.5 sm:px-3 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#FAF5F0] whitespace-nowrap"
                   >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4 shrink-0" /> Number Copied ({links.primaryPayeeTarget})
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4 shrink-0" /> Copy GPay Number ({links.primaryPayeeTarget})
-                      </>
-                    )}
-                  </button>
+                    <Smartphone className="h-3.5 w-3.5 shrink-0" /> Open Google Pay
+                  </a>
+                  <a
+                    href={links.upiPayUri}
+                    data-testid="upi-fallback-link"
+                    className="liquid-glass-subtle liquid-jelly inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-2.5 sm:px-3 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#491012] whitespace-nowrap"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" /> Any UPI App
+                  </a>
                 </div>
 
                 {whatsappConfirmUrl && (

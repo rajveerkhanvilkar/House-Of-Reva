@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, MessageCircle, Phone } from "lucide-react";
 import { fetchPublishedProductById } from "@/lib/products";
@@ -37,6 +38,12 @@ export default async function ProductDetailPage({
   const boutiqueContactName = copy.contact_name;
   const boutiqueCity = copy.contact_city;
 
+  const reqHeaders = await headers();
+  const host = reqHeaders.get("x-forwarded-host") || reqHeaders.get("host");
+  const proto = reqHeaders.get("x-forwarded-proto") || "https";
+  const origin = host ? `${proto}://${host}` : "https://house-of-reva-filp.vercel.app";
+  const productUrl = `${origin}/products/${product.id}`;
+
   const whatsappDigits = boutiqueWhatsapp.replace(/[^0-9]/g, "");
   const formattedPrice = formatInr(product.price);
   const discountPct = getDiscountPercent(
@@ -46,7 +53,7 @@ export default async function ProductDetailPage({
   );
   const galleryImages = getProductImages(product);
   const enquiryText = encodeURIComponent(
-    `Namaste ${boutiqueContactName} (${copy.brand_name}, ${boutiqueCity}), I would like to enquire about "${product.name}" (${formattedPrice}).`,
+    `Namaste ${boutiqueContactName} (${copy.brand_name}, ${boutiqueCity}), I would like to enquire about "${product.name}" (${formattedPrice}).\nDress Link: ${productUrl}`,
   );
   const whatsappUrl = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${enquiryText}`
@@ -129,6 +136,7 @@ export default async function ProductDetailPage({
                   mrp={product.mrp}
                   discountPercent={discountPct}
                   note={`${copy.brand_name} - ${product.name}`}
+                  productUrl={productUrl}
                   label={`${copy.payment_button_label} · ${formattedPrice}`}
                   whatsappDigits={whatsappDigits}
                   variant="primary"
