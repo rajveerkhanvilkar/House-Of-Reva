@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Search, X } from "lucide-react";
@@ -30,41 +30,10 @@ export function Navbar({
   exploreLabel = "Explore",
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-
-  // Scroll-driven specular reflection sweep for iOS / touch viewports without pointer hover
-  useEffect(() => {
-    const canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (canHoverFine || reducedMotion) return;
-
-    let rafId = 0;
-    const updateNavGlint = () => {
-      rafId = 0;
-      const el = navRef.current;
-      if (!el) return;
-      const pct = 22 + ((window.scrollY * 0.14) % 56);
-      el.style.setProperty("--mx", `${pct.toFixed(1)}%`);
-      el.style.setProperty("--my", "22%");
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateNavGlint);
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
 
   return (
     <header className="fixed top-2 sm:top-3.5 lg:top-5 inset-x-0 z-40 px-2.5 sm:px-5 lg:px-6 pointer-events-none">
       <nav
-        ref={navRef}
         aria-label="Primary Navigation"
         className="liquid-glass-nav pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 py-1.5 sm:px-5 sm:py-2 lg:px-6 lg:py-2.5 overflow-clip"
       >

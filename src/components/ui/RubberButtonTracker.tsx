@@ -19,10 +19,6 @@ interface SpringBody {
   vskx: number;
   sky: number;
   vsky: number;
-  rx: number;
-  vrx: number;
-  ry: number;
-  vry: number;
   // Target state while pressed/dragged
   targetX: number;
   targetY: number;
@@ -30,13 +26,9 @@ interface SpringBody {
   targetSy: number;
   targetSkx: number;
   targetSky: number;
-  targetRx: number;
-  targetRy: number;
   // Lifecycle
   held: boolean;
   minImpulseUntil: number;
-  originX: number;
-  originY: number;
 }
 
 function clamp(val: number, min: number, max: number): number {
@@ -44,24 +36,17 @@ function clamp(val: number, min: number, max: number): number {
 }
 
 function applyBodyStyles(body: SpringBody) {
-  const { el, x, y, sx, sy, skx, sky, rx, ry, originX, originY, held } = body;
+  const { el, x, y, sx, sy, skx, sky } = body;
   el.style.transition = "none";
-  el.style.transformOrigin = `${originX.toFixed(1)}% ${originY.toFixed(1)}%`;
   el.style.transform =
-    `perspective(540px) ` +
     `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) ` +
-    `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) ` +
     `skew(${skx.toFixed(2)}deg, ${sky.toFixed(2)}deg) ` +
     `scale3d(${sx.toFixed(4)}, ${sy.toFixed(4)}, 1)`;
-  el.style.filter = held ? "brightness(1.09)" : "";
 }
 
 function clearBodyStyles(el: HTMLElement) {
   el.style.transition = "";
-  el.style.transformOrigin = "";
   el.style.transform = "";
-  el.style.filter = "";
-  el.style.removeProperty("--glass-glow");
 }
 
 /**
@@ -78,8 +63,6 @@ export function RubberButtonTracker() {
     let activeEl: HTMLElement | null = null;
     let startX = 0;
     let startY = 0;
-    let startOriginX = 50;
-    let startOriginY = 50;
     let lastClientX = 0;
     let lastClientY = 0;
     let rafId = 0;
@@ -102,22 +85,14 @@ export function RubberButtonTracker() {
         vskx: 0,
         sky: 0,
         vsky: 0,
-        rx: 0,
-        vrx: 0,
-        ry: 0,
-        vry: 0,
         targetX: 0,
         targetY: 0,
         targetSx: 1,
         targetSy: 1,
         targetSkx: 0,
         targetSky: 0,
-        targetRx: 0,
-        targetRy: 0,
         held: false,
         minImpulseUntil: 0,
-        originX: 50,
-        originY: 50,
       };
       bodies.set(el, created);
       return created;
@@ -135,23 +110,20 @@ export function RubberButtonTracker() {
         }
 
         if (b.held || now < b.minImpulseUntil) {
-          // Fast responsive viscoelastic tracking while finger/mouse pulls the droplet
-          const follow = 1 - Math.exp(-34 * dt);
+          const follow = 1 - Math.exp(-36 * dt);
           b.x += (b.targetX - b.x) * follow;
           b.y += (b.targetY - b.y) * follow;
           b.sx += (b.targetSx - b.sx) * follow;
           b.sy += (b.targetSy - b.sy) * follow;
           b.skx += (b.targetSkx - b.skx) * follow;
           b.sky += (b.targetSky - b.sky) * follow;
-          b.rx += (b.targetRx - b.rx) * follow;
-          b.ry += (b.targetRy - b.ry) * follow;
           applyBodyStyles(b);
           return;
         }
 
-        // Under-damped multi-bounce gelatinous / slime spring return (zeta ~ 0.36)
-        const k = 290;
-        const c = 12.5;
+        // Smooth 60fps gelatinous elastic rebound without frame drops
+        const k = 360;
+        const c = 17.5;
 
         const stepSpring = (pos: number, vel: number, rest: number): [number, number] => {
           const acc = -k * (pos - rest) - c * vel;
@@ -166,8 +138,6 @@ export function RubberButtonTracker() {
         [b.sy, b.vsy] = stepSpring(b.sy, b.vsy, 1);
         [b.skx, b.vskx] = stepSpring(b.skx, b.vskx, 0);
         [b.sky, b.vsky] = stepSpring(b.sky, b.vsky, 0);
-        [b.rx, b.vrx] = stepSpring(b.rx, b.vrx, 0);
-        [b.ry, b.vry] = stepSpring(b.ry, b.vry, 0);
 
         const maxErr = Math.max(
           Math.abs(b.x),
@@ -176,8 +146,6 @@ export function RubberButtonTracker() {
           Math.abs(b.sy - 1) * 180,
           Math.abs(b.skx),
           Math.abs(b.sky),
-          Math.abs(b.rx),
-          Math.abs(b.ry),
           Math.abs(b.vx) * 0.04,
           Math.abs(b.vy) * 0.04,
           Math.abs(b.vsx) * 4,
@@ -207,32 +175,17 @@ export function RubberButtonTracker() {
       }
     };
 
-    const updateSpecularLight = (el: HTMLElement, rect: DOMRect, clientX: number, clientY: number) => {
-      const mx = clamp(((clientX - rect.left) / Math.max(1, rect.width)) * 100, 0, 100);
-      const my = clamp(((clientY - rect.top) / Math.max(1, rect.height)) * 100, 0, 100);
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const angleDeg = (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI + 90;
-      el.style.setProperty("--mx", `${mx.toFixed(1)}%`);
-      el.style.setProperty("--my", `${my.toFixed(1)}%`);
-      el.style.setProperty("--glass-angle", `${angleDeg.toFixed(1)}deg`);
-      el.style.setProperty("--glass-glow", "1");
-    };
-
     const updateDragTarget = (body: SpringBody, clientX: number, clientY: number) => {
       const dx = clientX - startX;
       const dy = clientY - startY;
-      const rect = body.el.getBoundingClientRect();
 
-      // Smooth asymptotic rubber-band resistance (pulls effortlessly then gently tightens)
+      // Smooth asymptotic rubber-band resistance with pure GPU 2D slime-jelly stretch
       const pullX = Math.sign(dx) * 20 * Math.tanh(Math.abs(dx) / 52);
       const pullY = Math.sign(dy) * 16 * Math.tanh(Math.abs(dy) / 46);
 
       const pullMag = Math.hypot(dx, dy);
       const tension = Math.tanh(pullMag / 58);
 
-      // Weight horizontal vs vertical dominance so pulling up/down stretches vertically
-      // and pulling left/right stretches horizontally, conserving 2D droplet volume
       const horizWeight = (Math.abs(dx) + 6) / (Math.abs(dx) + Math.abs(dy) + 12);
       const vertWeight = 1 - horizWeight;
 
@@ -244,23 +197,12 @@ export function RubberButtonTracker() {
       const stretchY =
         basePressSy * (1 - horizWeight * 0.09 * tension) + vertWeight * 0.34 * tension;
 
-      // Anchor transform-origin slightly opposite pull direction like slime clinging to glass
-      body.originX = clamp(startOriginX - pullX * 1.4, 15, 85);
-      body.originY = clamp(startOriginY - pullY * 1.5, 15, 85);
-
       body.targetX = pullX;
       body.targetY = pullY;
       body.targetSx = stretchX;
       body.targetSy = stretchY;
-      body.targetSkx = clamp((dx * Math.sign(dy || 1)) * 0.075, -5.2, 5.2);
+      body.targetSkx = clamp(dx * Math.sign(dy || 1) * 0.075, -5.2, 5.2);
       body.targetSky = clamp(dy * 0.045, -3.4, 3.4);
-
-      const nx = clamp((clientX - rect.left) / Math.max(1, rect.width) - 0.5, -0.5, 0.5);
-      const ny = clamp((clientY - rect.top) / Math.max(1, rect.height) - 0.5, -0.5, 0.5);
-      body.targetRy = nx * 9;
-      body.targetRx = -ny * 8;
-
-      updateSpecularLight(body.el, rect, clientX, clientY);
     };
 
     const releaseElement = (el: HTMLElement | null) => {
@@ -268,13 +210,10 @@ export function RubberButtonTracker() {
       const body = bodies.get(el);
       if (!body) return;
       body.held = false;
-      // Add subtle elastic snap-back impulse velocity so even zero-drag taps wobble cleanly
       const signX = body.targetSx >= 1 ? 1 : -1;
       const signY = body.targetSy >= 1 ? 1 : -1;
-      body.vsx += signX * 0.45;
-      body.vsy += signY * 0.45;
-      el.style.filter = "";
-      el.style.removeProperty("--glass-glow");
+      body.vsx += signX * 0.35;
+      body.vsy += signY * 0.35;
       ensureLoop();
     };
 
@@ -282,29 +221,27 @@ export function RubberButtonTracker() {
       const target = e.target as HTMLElement | null;
       const el = target?.closest(RUBBER_SELECTOR) as HTMLElement | null;
       if (!el || (el as HTMLButtonElement).disabled) return;
+      // Skip passive containers so page scroll never catches on static info boxes
+      const tag = el.tagName;
+      if (tag !== "BUTTON" && tag !== "A" && el.getAttribute("role") !== "button") {
+        return;
+      }
 
       if (activeEl && activeEl !== el) {
         releaseElement(activeEl);
       }
 
-      const rect = el.getBoundingClientRect();
       startX = e.clientX;
       startY = e.clientY;
       lastClientX = e.clientX;
       lastClientY = e.clientY;
 
-      const relX = clamp((e.clientX - rect.left) / Math.max(1, rect.width), 0, 1);
-      const relY = clamp((e.clientY - rect.top) / Math.max(1, rect.height), 0, 1);
-      startOriginX = 25 + relX * 50;
-      startOriginY = 25 + relY * 50;
-
       activeEl = el;
       const body = ensureBody(el);
       body.held = true;
-      body.minImpulseUntil = performance.now() + 68;
+      body.minImpulseUntil = performance.now() + 55;
 
       updateDragTarget(body, e.clientX, e.clientY);
-      // Immediate tactile dip on first frame so tap feedback never feels delayed
       body.sx = body.sx * 0.45 + body.targetSx * 0.55;
       body.sy = body.sy * 0.45 + body.targetSy * 0.55;
       applyBodyStyles(body);
@@ -319,8 +256,8 @@ export function RubberButtonTracker() {
       const dx = lastClientX - startX;
       const dy = lastClientY - startY;
 
-      // On touch screens, if the user is scrolling vertically, release cleanly to avoid fighting scroll
-      if (e.pointerType === "touch" && Math.abs(dy) > 46 && Math.abs(dy) > Math.abs(dx) * 1.45) {
+      // On touch screens, yield immediately to vertical scrolling
+      if (e.pointerType === "touch" && Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx) * 1.1) {
         releaseElement(activeEl);
         activeEl = null;
         return;

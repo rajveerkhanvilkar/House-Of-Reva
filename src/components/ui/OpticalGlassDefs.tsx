@@ -1,74 +1,12 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { LENS_CARD_DATA_URI, LENS_PILL_DATA_URI } from "@/lib/lens-maps";
 
-const GLASS_SELECTOR =
-  ".liquid-glass, .liquid-glass-nav, .liquid-glass-nav-menu, .liquid-glass-nav-pill, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark, .liquid-glass-on-dark";
-
 /**
- * Global SVG optical refraction filters + laptop/desktop-only mouse pointer tracker.
- * Completely skips touch/mobile pointer tracking so Android and iOS stay 60fps smooth.
+ * Static SVG optical lens definitions kept lightweight in DOM with zero continuous pointer-move repaints.
  */
 export function OpticalGlassDefs() {
-  useEffect(() => {
-    const canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!canHoverFine.matches || reducedMotion.matches) {
-      return;
-    }
-
-    let rafId = 0;
-    let activeEl: HTMLElement | null = null;
-    let pendingEvent: PointerEvent | null = null;
-
-    const applyPointerLight = () => {
-      rafId = 0;
-      const e = pendingEvent;
-      const targetEl = activeEl;
-      if (!e || !targetEl) return;
-
-      const rect = targetEl.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-
-      const px = ((e.clientX - rect.left) / rect.width) * 100;
-      const py = ((e.clientY - rect.top) / rect.height) * 100;
-
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const angleDeg = (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI + 90;
-
-      targetEl.style.setProperty("--mx", `${px.toFixed(1)}%`);
-      targetEl.style.setProperty("--my", `${py.toFixed(1)}%`);
-      targetEl.style.setProperty("--glass-angle", `${angleDeg.toFixed(1)}deg`);
-      targetEl.style.setProperty("--glass-glow", "1");
-    };
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const target = e.target as HTMLElement | null;
-      const glass = target?.closest(GLASS_SELECTOR) as HTMLElement | null;
-
-      if (activeEl && activeEl !== glass) {
-        activeEl.style.setProperty("--glass-glow", "0");
-      }
-      activeEl = glass;
-      if (!glass) return;
-
-      pendingEvent = e;
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(applyPointerLight);
-      }
-    };
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("pointermove", handlePointerMove);
-    };
-  }, []);
-
   return (
     <svg
       aria-hidden="true"

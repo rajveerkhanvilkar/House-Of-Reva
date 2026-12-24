@@ -235,6 +235,11 @@ export function ProductManager({
                                 MRP {formatInr(product.mrp)}
                               </span>
                             )}
+                            {!discountPct && !(typeof product.mrp === "number" && product.mrp > product.price) && (
+                              <span className="text-[10px] font-medium text-[#7A3B3A]">
+                                Tap Edit to add MRP / Discount %
+                              </span>
+                            )}
                           </div>
                           <p className="text-xs font-medium text-[#491012]/80 line-clamp-2">
                             {product.description || "No description provided."}

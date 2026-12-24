@@ -34,7 +34,7 @@ export function ProductImageCarousel({
 }: ProductImageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
-  const startPointRef = useRef<{ x: number; y: number } | null>(null);
+  const startPointRef = useRef<{ x: number; y: number; scrollLeft: number } | null>(null);
   const draggedRef = useRef(false);
 
   const safeImages = images.length > 0 ? images : [{ url: "/images/collection-silk.jpg" }];
@@ -61,26 +61,37 @@ export function ProductImageCarousel({
   };
 
   const handlePointerDown = (e: React.PointerEvent) => {
-    startPointRef.current = { x: e.clientX, y: e.clientY };
+    startPointRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      scrollLeft: trackRef.current?.scrollLeft ?? 0,
+    };
     draggedRef.current = false;
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!startPointRef.current) return;
-    if (
-      Math.abs(e.clientX - startPointRef.current.x) > 10 ||
-      Math.abs(e.clientY - startPointRef.current.y) > 10
-    ) {
+    const dx = Math.abs(e.clientX - startPointRef.current.x);
+    const dy = Math.abs(e.clientY - startPointRef.current.y);
+    const trackMoved = Math.abs((trackRef.current?.scrollLeft ?? 0) - startPointRef.current.scrollLeft);
+    if (dx > 16 || dy > 16 || trackMoved > 10) {
       draggedRef.current = true;
     }
+  };
+
+  const handlePointerCancel = () => {
+    startPointRef.current = null;
+    draggedRef.current = false;
   };
 
   const handleSlideClick = (e: React.MouseEvent, idx: number) => {
     if (draggedRef.current) {
       e.stopPropagation();
       draggedRef.current = false;
+      startPointRef.current = null;
       return;
     }
+    startPointRef.current = null;
     if (onImageTap) {
       e.stopPropagation();
       onImageTap(idx);
@@ -93,6 +104,7 @@ export function ProductImageCarousel({
         className={`reva-product-frame relative z-10 rounded-lg sm:rounded-xl lg:rounded-2xl ${frameClassName}`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
+        onPointerCancel={handlePointerCancel}
       >
         {/* Horizontal Swipe Track */}
         <div
@@ -109,18 +121,21 @@ export function ProductImageCarousel({
           {safeImages.map((item, idx) => (
             <div
               key={`${item.url}-${idx}`}
+              role={onImageTap ? "button" : undefined}
+              tabIndex={onImageTap ? 0 : undefined}
+              aria-label={onImageTap ? `View ${alt} photo ${idx + 1}` : undefined}
               onClick={(e) => handleSlideClick(e, idx)}
+              onKeyDown={(e) => {
+                if (onImageTap && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onImageTap(idx);
+                }
+              }}
               className={`relative h-full w-full shrink-0 snap-center flex items-center justify-center ${
-                onImageTap ? "cursor-zoom-in" : ""
+                onImageTap ? "cursor-pointer" : ""
               }`}
             >
-              {item.url && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 scale-115 bg-cover bg-center blur-xl opacity-55 saturate-110"
-                  style={{ backgroundImage: `url("${item.url.replace(/"/g, '\\"')}")` }}
-                />
-              )}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.url}
@@ -133,7 +148,7 @@ export function ProductImageCarousel({
                   width: "100%",
                   height: "100%",
                 }}
-                className="relative z-[1] drop-shadow-[0_10px_22px_rgba(50,5,5,0.12)] transition-transform duration-700 ease-out"
+                className="relative z-[1] drop-shadow-[0_10px_22px_rgba(50,5,5,0.12)]"
               />
             </div>
           ))}

@@ -155,7 +155,7 @@ function ProductGalleryLightboxInner({
 
       {/* Main Swipeable Gallery Viewport */}
       <div
-        className="relative flex-1 flex items-center justify-center overflow-hidden"
+        className="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -163,27 +163,39 @@ function ProductGalleryLightboxInner({
           onScroll={handleTrackScroll}
           className={`flex h-full w-full items-center ${
             zoomed
-              ? "overflow-auto cursor-zoom-out"
-              : "overflow-x-auto overflow-y-hidden snap-x snap-mandatory cursor-zoom-in"
+              ? "overflow-auto cursor-pointer"
+              : "overflow-x-auto overflow-y-hidden snap-x snap-mandatory cursor-pointer"
           } [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
-          style={{ WebkitOverflowScrolling: "touch" }}
+          style={{
+            WebkitOverflowScrolling: "touch",
+            touchAction: zoomed ? "pan-x pan-y pinch-zoom" : "pan-x",
+          }}
         >
           {images.map((img, idx) => (
             <div
               key={`${img.url}-${idx}`}
+              role="button"
+              tabIndex={0}
+              aria-label={zoomed ? "Reset photo zoom" : "Zoom into dress photo"}
               onClick={() => setZoomed((z) => !z)}
-              className="w-full h-full shrink-0 snap-center flex items-center justify-center p-3 sm:p-8 overflow-auto"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setZoomed((z) => !z);
+                }
+              }}
+              className="w-full h-full shrink-0 snap-center flex items-center justify-center p-2 sm:p-8 overflow-auto cursor-pointer"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={img.url}
                 alt={`${title} view ${idx + 1}`}
-                className="transition-transform duration-300 ease-out"
+                className="transition-transform duration-200 ease-out"
                 style={{
                   objectFit: "contain",
                   objectPosition: "center",
                   maxWidth: zoomed ? "none" : "100%",
-                  maxHeight: zoomed ? "none" : "80dvh",
+                  maxHeight: zoomed ? "none" : "78dvh",
                   width: zoomed ? "auto" : "100%",
                   height: zoomed ? "auto" : "100%",
                   transform: zoomed && idx === activeIndex ? "scale(1.65)" : "scale(1)",

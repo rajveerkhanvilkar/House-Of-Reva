@@ -611,19 +611,16 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
     color: #320505 !important;
   }
 
-  /* Interactive Slime / Water-Droplet Jelly Physics for All Glassy Buttons & Pills */
+  /* Interactive 60fps GPU Elastic Physics for Buttons & Pills */
   .liquid-jelly {
     transform-origin: center;
+    transform: translateZ(0);
     touch-action: pan-y pinch-zoom;
     -webkit-user-select: none;
     user-select: none;
     -webkit-user-drag: none;
     -webkit-tap-highlight-color: transparent;
-    transition:
-      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      filter 0.22s ease,
-      background-color 0.25s ease;
-    will-change: transform;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   /* iPhone / iPad Safari WebKit Native Fixes:
@@ -654,28 +651,28 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
     }
   }
 
-  /* Real Curved Optical Lens Filter on Android Mobile/Tablet Chrome & Desktop */
+  /* Pure GPU-composited optical glass across Android & Desktop (no heavy per-card SVG filter scroll lag) */
   @supports not (-webkit-touch-callout: none) {
     .liquid-glass-nav {
-      -webkit-backdrop-filter: blur(0.75px) saturate(132%) contrast(104%) brightness(1.01) url(#reva-lens-pill);
-      backdrop-filter: blur(0.75px) saturate(132%) contrast(104%) brightness(1.01) url(#reva-lens-pill);
+      -webkit-backdrop-filter: blur(2px) saturate(165%) contrast(105%);
+      backdrop-filter: blur(2px) saturate(165%) contrast(105%);
     }
 
     .liquid-glass-nav-pill,
     .liquid-glass-subtle {
-      -webkit-backdrop-filter: blur(1px) saturate(132%) contrast(105%) brightness(1.02) url(#reva-lens-pill);
-      backdrop-filter: blur(1px) saturate(132%) contrast(105%) brightness(1.02) url(#reva-lens-pill);
+      -webkit-backdrop-filter: blur(1.5px) saturate(155%) contrast(104%);
+      backdrop-filter: blur(1.5px) saturate(155%) contrast(104%);
     }
 
     .liquid-glass-nav-menu,
     .liquid-glass-menu {
-      -webkit-backdrop-filter: blur(1.25px) saturate(136%) contrast(104%) brightness(1.01) url(#reva-lens-card);
-      backdrop-filter: blur(1.25px) saturate(136%) contrast(104%) brightness(1.01) url(#reva-lens-card);
+      -webkit-backdrop-filter: blur(3px) saturate(175%) contrast(105%);
+      backdrop-filter: blur(3px) saturate(175%) contrast(105%);
     }
 
     .liquid-glass-refract {
-      -webkit-backdrop-filter: blur(1px) saturate(122%) contrast(105%) brightness(1.02) url(#reva-lens-card);
-      backdrop-filter: blur(1px) saturate(122%) contrast(105%) brightness(1.02) url(#reva-lens-card);
+      -webkit-backdrop-filter: blur(1.5px) saturate(150%) contrast(104%);
+      backdrop-filter: blur(1.5px) saturate(150%) contrast(104%);
     }
   }
 

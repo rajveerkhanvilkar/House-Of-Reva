@@ -22,13 +22,6 @@ export function ProductImageFrame({
 }: ProductImageFrameProps) {
   return (
     <div className={`reva-product-frame relative z-10 rounded-lg sm:rounded-xl lg:rounded-2xl ${className}`}>
-      {src && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 scale-115 bg-cover bg-center blur-xl opacity-68 saturate-115"
-          style={{ backgroundImage: `url("${src.replace(/"/g, '\\"')}")` }}
-        />
-      )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
@@ -41,7 +34,7 @@ export function ProductImageFrame({
           width: "100%",
           height: "100%",
         }}
-        className="relative z-[1] drop-shadow-[0_10px_22px_rgba(50,5,5,0.12)] transition-transform duration-700 ease-out"
+        className="relative z-[1] drop-shadow-[0_10px_22px_rgba(50,5,5,0.12)]"
       />
       {children}
     </div>

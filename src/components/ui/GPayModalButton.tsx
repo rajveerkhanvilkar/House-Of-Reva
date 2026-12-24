@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Copy, ExternalLink, MessageCircle, Smartphone, Wallet, X } from "lucide-react";
+import { Check, Copy, MessageCircle, Wallet, X } from "lucide-react";
 import { buildGPayLinks } from "@/lib/payments";
 import { formatInr, getDiscountPercent } from "@/lib/format";
 import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
@@ -51,17 +51,9 @@ export function GPayModalButton({
     [paymentNumber, paymentUpiId, payeeName, amount, note],
   );
 
-  // Always open the Order Valuation sheet first on every device so customers can
-  // review the payable amount, copy the number/UPI ID, and choose their UPI app.
+  // Always open the Order Valuation sheet directly with zero external GPay deep links
   const handlePayClick = () => {
     setOpen(true);
-  };
-
-  const handleOpenGPayApp = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof navigator !== "undefined" && /android/i.test(navigator.userAgent || "")) {
-      e.preventDefault();
-      window.location.href = links.androidIntentUri;
-    }
   };
 
   const copyPaymentTarget = async () => {
@@ -200,22 +192,22 @@ export function GPayModalButton({
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <a
-                    href={links.gpayIosUri}
-                    onClick={handleOpenGPayApp}
-                    data-testid="gpay-direct-link"
-                    className="liquid-glass-dark liquid-jelly inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF5F0] whitespace-nowrap"
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={copyPaymentTarget}
+                    className="liquid-glass-dark liquid-jelly inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF5F0] cursor-pointer whitespace-nowrap"
                   >
-                    <Smartphone className="h-3.5 w-3.5 shrink-0" /> Open Google Pay
-                  </a>
-                  <a
-                    href={links.upiPayUri}
-                    data-testid="upi-fallback-link"
-                    className="liquid-glass-subtle liquid-jelly inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#491012] whitespace-nowrap"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0" /> Any UPI App
-                  </a>
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4 shrink-0" /> Number Copied ({links.primaryPayeeTarget})
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4 shrink-0" /> Copy GPay Number ({links.primaryPayeeTarget})
+                      </>
+                    )}
+                  </button>
                 </div>
 
                 {whatsappConfirmUrl && (

@@ -161,16 +161,22 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
 
     const gpayDialog = page.getByRole("dialog", { name: /Google Pay Direct Payment/i });
     await expect(gpayDialog).toBeVisible({ timeout: 3000 });
-    await expect(gpayDialog.getByTestId("gpay-direct-link")).toHaveAttribute(
-      "href",
-      /tez:\/\/upi\/pay\?pa=8805084949/,
-    );
-    await expect(gpayDialog.getByTestId("upi-fallback-link")).toHaveAttribute(
-      "href",
-      /upi:\/\/pay\?pa=8805084949/,
-    );
+    await expect(gpayDialog).toContainText("8805084949");
+    await expect(gpayDialog.locator('a[href^="tez:"], a[href^="upi:"], a[href^="intent:"]')).toHaveCount(0);
+    await expect(gpayDialog.getByRole("button", { name: /Copy GPay Number/i })).toBeVisible();
     await gpayDialog.getByRole("button", { name: /Close payment window/i }).click();
     await expect(gpayDialog).toBeHidden();
+
+    // Verify dress photo opens in Lightbox on tap (especially mobile touch viewports)
+    const firstCard = page.getByTestId("product-card").first();
+    if (await firstCard.count()) {
+      await firstCard.scrollIntoViewIfNeeded();
+      await firstCard.locator('[role="button"]').first().click();
+      const lightbox = page.getByTestId("photo-gallery-lightbox");
+      await expect(lightbox).toBeVisible();
+      await lightbox.getByRole("button", { name: /Close photo gallery/i }).click();
+      await expect(lightbox).toBeHidden();
+    }
 
     // Verify .liquid-jelly pill & LiquidGlassButton share unified pan-y + directional slime-stretch physics
     const jellyPill = page.getByRole("button", { name: /Filter dresses by category/i });
@@ -343,13 +349,16 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     expect(fitStyle.objectFit).toBe("contain");
     expect(fitStyle.objectPosition).toBe("50% 50%");
 
-    // Tapping the dress photo opens phone-gallery Lightbox with zoom and 2 gallery dots
-    await card.locator("img").first().click();
+    // Tapping the dress photo opens phone-gallery Lightbox on both mobile and desktop viewports
+    await page.setViewportSize({ width: 390, height: 844 });
+    await card.scrollIntoViewIfNeeded();
+    await card.locator('[role="button"]').first().click();
     const lightbox = page.getByTestId("photo-gallery-lightbox");
     await expect(lightbox).toBeVisible();
     await expect(lightbox.getByRole("button", { name: /View gallery photo/i })).toHaveCount(2);
     await lightbox.getByRole("button", { name: /Close photo gallery/i }).click();
     await expect(lightbox).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 720 });
 
     // Verify View Details -> smaller MRP than Price -> Pay with GPay opens Order Valuation -> Open Full Page scrolls
     await card.getByRole("button", { name: /View Details/i }).click();
@@ -376,6 +385,7 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     await expect(gpaySheet).toContainText("Order Valuation");
     await expect(gpaySheet).toContainText("8805084949");
     await expect(gpaySheet).toContainText("16% OFF");
+    await expect(gpaySheet.locator('a[href^="tez:"], a[href^="upi:"], a[href^="intent:"]')).toHaveCount(0);
     await gpaySheet.getByRole("button", { name: /Close payment window/i }).click();
 
     await detailDialog.getByRole("link", { name: /Open Full Page/i }).click();
@@ -384,6 +394,9 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
       .poll(() => page.evaluate(() => document.documentElement.getAttribute("data-intro-active")))
       .toBeNull();
     await page.setViewportSize({ width: 390, height: 640 });
+    await page.locator('[role="button"]').first().click();
+    await expect(page.getByTestId("photo-gallery-lightbox")).toBeVisible();
+    await page.getByTestId("photo-gallery-lightbox").getByRole("button", { name: /Close photo gallery/i }).click();
     await page.evaluate(() => window.scrollTo({ top: 240, behavior: "instant" }));
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
 
