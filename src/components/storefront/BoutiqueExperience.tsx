@@ -335,7 +335,13 @@ export function BoutiqueExperience({
   const [sortOrder, setSortOrder] = useState<PriceSortOrder>("newest");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const newArrivals = useMemo(() => liveProducts.slice(0, 4), [liveProducts]);
+  const newArrivals = useMemo(
+    () =>
+      [...liveProducts]
+        .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+        .slice(0, 4),
+    [liveProducts],
+  );
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -495,17 +501,17 @@ export function BoutiqueExperience({
                   <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 lg:bottom-6 lg:left-6 lg:right-6">
                     <div className="liquid-glass liquid-jelly rounded-2xl sm:rounded-3xl px-2.5 py-2 sm:px-4 sm:py-2.5 lg:px-5 lg:py-3.5 flex items-center justify-between gap-2 sm:gap-3">
                       <div className="relative z-10 min-w-0">
-                        <p className="text-[8px] sm:text-[9.5px] lg:text-[10px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.26em] text-[#FAF5F0] drop-shadow-sm">
+                        <p className="text-[8px] sm:text-[9.5px] lg:text-[10px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.26em] text-[#E8D5BC] drop-shadow-sm">
                           {copy.hero_muse_eyebrow}
                         </p>
-                        <p className="font-serif text-xs sm:text-sm lg:text-lg font-semibold text-[#FAF5F0] drop-shadow-sm truncate">
+                        <p className="font-serif text-xs sm:text-sm lg:text-lg font-semibold text-[#E8D5BC] drop-shadow-sm truncate">
                           {copy.hero_muse_title}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => scrollToCatalogue("Sarees")}
-                        className="liquid-glass-dark liquid-jelly relative z-10 shrink-0 inline-flex h-7 w-7 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#FAF5F0] cursor-pointer"
+                        className="liquid-glass-dark liquid-jelly relative z-10 shrink-0 inline-flex h-7 w-7 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#E8D5BC] cursor-pointer"
                         aria-label="Explore Sarees Collection"
                       >
                         <ArrowRight className="relative z-10 h-3 w-3 sm:h-3.5 sm:w-3.5 lg:h-4 lg:w-4" />
@@ -568,7 +574,7 @@ export function BoutiqueExperience({
                       showExpandButton
                       onImageTap={(index) => setLightboxState({ product, index })}
                     >
-                      <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7.5px] sm:text-[8.5px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#FAF5F0]">
+                      <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7.5px] sm:text-[8.5px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#E8D5BC]">
                         <span className="relative z-10">New</span>
                       </span>
                     </ProductImageCarousel>
@@ -581,18 +587,13 @@ export function BoutiqueExperience({
                         <h3 className="mt-0.5 font-serif text-xs sm:text-sm md:text-base lg:text-xl font-bold text-[#320505] [text-shadow:0_0_0.3px_currentColor] line-clamp-1 leading-tight">
                           {product.name}
                         </h3>
-                        <div className="mt-0.5 flex flex-wrap items-baseline gap-1 sm:gap-1.5 min-w-0">
+                        <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5 min-w-0">
                           <p className="font-serif text-sm sm:text-base md:text-lg lg:text-xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor] truncate">
                             {formatInr(product.price)}
                           </p>
                           {discountPct && (
-                            <span className="rounded-full bg-[#491012] px-1.5 sm:px-2 py-0.5 text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#FAF5F0]">
+                            <span className="rounded-full bg-[#491012] px-1.5 sm:px-2 py-0.5 text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#E8D5BC]">
                               {discountPct}% OFF
-                            </span>
-                          )}
-                          {typeof product.mrp === "number" && product.mrp > product.price && (
-                            <span className="font-serif text-[9.5px] sm:text-[11px] lg:text-xs font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor] line-through">
-                              {formatInr(product.mrp)}
                             </span>
                           )}
                         </div>
@@ -604,7 +605,7 @@ export function BoutiqueExperience({
                           e.stopPropagation();
                           setActiveProduct(product);
                         }}
-                        className="liquid-glass-subtle liquid-jelly mt-2 sm:mt-3 lg:mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full py-1.5 sm:py-2 lg:py-2.5 px-2 text-[9px] sm:text-[10.5px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer whitespace-nowrap"
+                        className="liquid-glass-subtle liquid-jelly mt-2 sm:mt-3 lg:mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full py-1.5 sm:py-2 lg:py-2.5 px-2 text-[9px] sm:text-[10.5px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#E8D5BC] cursor-pointer whitespace-nowrap"
                       >
                         <span className="relative z-10">View Details</span>
                       </button>
@@ -667,14 +668,14 @@ export function BoutiqueExperience({
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3A0706]/82 via-[#3A0706]/15 to-transparent"
                   />
-                  <div className="absolute inset-x-1.5 bottom-1.5 sm:inset-x-3.5 sm:bottom-3.5 lg:inset-x-5 lg:bottom-5 text-[#FAF5F0]">
-                    <p className="hidden sm:block text-[8px] lg:text-[10px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.26em] text-[#E4D4C7]">
+                  <div className="absolute inset-x-1.5 bottom-1.5 sm:inset-x-3.5 sm:bottom-3.5 lg:inset-x-5 lg:bottom-5 text-[#E8D5BC]">
+                    <p className="hidden sm:block text-[8px] lg:text-[10px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.26em] text-[#DFC8A8]">
                       {copy.collection_card_eyebrow}
                     </p>
                     <h3 className="font-serif text-[10.5px] sm:text-base md:text-lg lg:text-2xl font-semibold leading-tight">
                       {col.title}
                     </h3>
-                    <p className="hidden md:line-clamp-2 mt-1 text-[11px] lg:text-xs text-[#FAF5F0]/85">
+                    <p className="hidden md:line-clamp-2 mt-1 text-[11px] lg:text-xs text-[#DFC8A8]/90">
                       {col.subtitle}
                     </p>
                   </div>
@@ -778,7 +779,7 @@ export function BoutiqueExperience({
                       showExpandButton
                       onImageTap={(index) => setLightboxState({ product, index })}
                     >
-                      <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7px] sm:text-[8.5px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#FAF5F0] max-w-[85%] truncate">
+                      <span className="liquid-glass-dark absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 rounded-full px-2 sm:px-2.5 py-0.5 text-[7px] sm:text-[8.5px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#E8D5BC] max-w-[85%] truncate">
                         <span className="relative z-10">{product.category}</span>
                       </span>
                     </ProductImageCarousel>
@@ -789,18 +790,13 @@ export function BoutiqueExperience({
                           {product.name}
                         </h3>
 
-                        <div className="mt-0.5 lg:mt-2 flex flex-wrap items-baseline gap-1 sm:gap-1.5 lg:gap-2 min-w-0">
+                        <div className="mt-0.5 lg:mt-2 flex flex-wrap items-baseline gap-1.5 lg:gap-2 min-w-0">
                           <p className="font-serif text-sm sm:text-base md:text-lg lg:text-2xl font-bold tabular-nums text-[#320505] [text-shadow:0_0_0.3px_currentColor] truncate">
                             {formatInr(product.price)}
                           </p>
                           {discountPct && (
-                            <span className="rounded-full bg-[#491012] px-1.5 sm:px-2 py-0.5 text-[8.5px] sm:text-[9.5px] lg:text-[10px] font-bold uppercase tracking-[0.08em] text-[#FAF5F0]">
+                            <span className="rounded-full bg-[#491012] px-1.5 sm:px-2 py-0.5 text-[8.5px] sm:text-[9.5px] lg:text-[10px] font-bold uppercase tracking-[0.08em] text-[#E8D5BC]">
                               {discountPct}% OFF
-                            </span>
-                          )}
-                          {typeof product.mrp === "number" && product.mrp > product.price && (
-                            <span className="font-serif text-[9.5px] sm:text-[11px] lg:text-sm font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor] line-through">
-                              {formatInr(product.mrp)}
                             </span>
                           )}
                         </div>
@@ -937,46 +933,46 @@ export function BoutiqueExperience({
           id="contact"
           className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8 pb-10 sm:pb-14 lg:pb-20"
         >
-          <div className="liquid-glass-dark rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] p-4 sm:p-8 lg:p-16 text-[#FAF5F0] relative overflow-hidden">
+          <div className="liquid-glass-dark rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] p-4 sm:p-8 lg:p-16 text-[#E8D5BC] relative overflow-hidden">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-8 items-center">
               <div className="lg:col-span-7 space-y-2.5 sm:space-y-4">
-                <p className="text-[9.5px] sm:text-[10.5px] lg:text-[11px] font-medium uppercase tracking-[0.22em] lg:tracking-[0.3em] text-[#E4D4C7]">
+                <p className="text-[9.5px] sm:text-[10.5px] lg:text-[11px] font-medium uppercase tracking-[0.22em] lg:tracking-[0.3em] text-[#DFC8A8]">
                   {copy.contact_eyebrow}
                 </p>
-                <h2 className="font-serif text-xl sm:text-3xl lg:text-5xl font-semibold leading-tight">
+                <h2 className="font-serif text-xl sm:text-3xl lg:text-5xl font-semibold leading-tight text-[#E8D5BC]">
                   {copy.contact_headline}
                 </h2>
-                <p className="max-w-xl text-xs sm:text-sm lg:text-base text-[#E4D4C7]/90 leading-relaxed">
+                <p className="max-w-xl text-xs sm:text-sm lg:text-base text-[#DFC8A8]/90 leading-relaxed">
                   {copy.contact_description}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pt-1 text-[11px] sm:text-xs lg:text-sm text-[#FAF5F0]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pt-1 text-[11px] sm:text-xs lg:text-sm text-[#E8D5BC]">
                   <div className="liquid-glass-on-dark liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5">
-                    <UserCheck className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
-                    <span className="relative z-10 truncate">
+                    <UserCheck className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#E8D5BC]" />
+                    <span className="relative z-10 truncate text-[#E8D5BC]">
                       Contact:{" "}
-                      <strong className="text-[#FAF5F0] font-semibold">
+                      <strong className="text-[#E8D5BC] font-semibold">
                         {activeContactName}
                       </strong>
                     </span>
                   </div>
                   <div className="liquid-glass-on-dark liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5">
-                    <MapPin className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
-                    <span className="relative z-10 truncate">{activeCity}</span>
+                    <MapPin className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#E8D5BC]" />
+                    <span className="relative z-10 truncate text-[#E8D5BC]">{activeCity}</span>
                   </div>
                   <a
                     href={`tel:+${whatsappDigits}`}
                     className="liquid-glass-on-dark liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 hover:brightness-115 transition-[filter]"
                   >
-                    <Phone className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
-                    <span className="relative z-10 text-[#FAF5F0] font-medium">{activePhoneDisplay}</span>
+                    <Phone className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#E8D5BC]" />
+                    <span className="relative z-10 text-[#E8D5BC] font-medium">{activePhoneDisplay}</span>
                   </a>
                   <a
                     href={`mailto:${activeEmail}`}
                     className="liquid-glass-on-dark liquid-jelly flex items-center gap-2 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 hover:brightness-115 transition-[filter] truncate"
                   >
-                    <Mail className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#FAF5F0]" />
-                    <span className="relative z-10 truncate text-[#FAF5F0]">{activeEmail}</span>
+                    <Mail className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#E8D5BC]" />
+                    <span className="relative z-10 truncate text-[#E8D5BC]">{activeEmail}</span>
                   </a>
                 </div>
               </div>
@@ -1011,7 +1007,7 @@ export function BoutiqueExperience({
                 <a href={`tel:+${whatsappDigits}`} className="w-full">
                   <button
                     type="button"
-                    className="liquid-glass-on-dark liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs lg:text-sm font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#FAF5F0] hover:brightness-115 cursor-pointer whitespace-nowrap"
+                    className="liquid-glass-on-dark liquid-jelly w-full inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs lg:text-sm font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#E8D5BC] hover:brightness-115 cursor-pointer whitespace-nowrap"
                   >
                     <Phone className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                     <span className="relative z-10 truncate">Call {activePhoneDisplay}</span>
@@ -1055,7 +1051,7 @@ export function BoutiqueExperience({
               <button
                 type="button"
                 onClick={replayIntro}
-                className="liquid-glass-subtle liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-[11px] font-medium text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+                className="liquid-glass-subtle liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-[11px] font-medium text-[#491012] hover:bg-[#491012] hover:text-[#E8D5BC] cursor-pointer"
               >
                 <span className="relative z-10 inline-flex items-center gap-1.5">
                   <RotateCcw className="h-3 w-3" /> {copy.footer_replay_cta}

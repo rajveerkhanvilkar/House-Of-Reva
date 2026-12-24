@@ -105,13 +105,16 @@ export default async function ProductDetailPage({
                   {formattedPrice}
                 </p>
                 {discountPct && (
-                  <span className="rounded-full bg-[#491012] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#FAF5F0] shadow-[0_2px_8px_rgba(73,16,18,0.2)]">
+                  <span className="rounded-full bg-[#491012] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#E8D5BC] shadow-[0_2px_8px_rgba(73,16,18,0.2)]">
                     {discountPct}% OFF
                   </span>
                 )}
                 {typeof product.mrp === "number" && product.mrp > product.price && (
-                  <span className="font-serif text-xs sm:text-base font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor] line-through">
-                    MRP {formatInr(product.mrp)}
+                  <span className="font-serif text-lg sm:text-2xl font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor]">
+                    MRP{" "}
+                    <span className="line-through decoration-2">
+                      {formatInr(product.mrp)}
+                    </span>
                   </span>
                 )}
               </div>

@@ -100,30 +100,30 @@ export function OpticalGlassDefs() {
           <feDisplacementMap
             in="SourceGraphic"
             in2="dispMap"
-            scale="28"
+            scale="38"
             xChannelSelector="R"
             yChannelSelector="G"
             result="refracted"
           />
           <feSpecularLighting
             in="dispMap"
-            surfaceScale="3.2"
-            specularConstant="0.58"
-            specularExponent="38"
-            lightingColor="#FFFFFF"
+            surfaceScale="3.6"
+            specularConstant="0.52"
+            specularExponent="26"
+            lightingColor="#FFF6E6"
             result="specTop"
           >
-            <fePointLight x="180" y="-130" z="220" />
+            <fePointLight x="180" y="-90" z="200" />
           </feSpecularLighting>
           <feSpecularLighting
             in="dispMap"
-            surfaceScale="3.2"
-            specularConstant="0.56"
-            specularExponent="38"
-            lightingColor="#FFFFFF"
+            surfaceScale="3.6"
+            specularConstant="0.50"
+            specularExponent="26"
+            lightingColor="#FFF6E6"
             result="specBottom"
           >
-            <fePointLight x="180" y="370" z="220" />
+            <fePointLight x="180" y="330" z="200" />
           </feSpecularLighting>
           <feMerge result="specBoth">
             <feMergeNode in="specTop" />

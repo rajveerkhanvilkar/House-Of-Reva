@@ -338,13 +338,17 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     await page.getByRole("button", { name: /Save Product/i }).click();
     await expect(page.getByText(new RegExp(`"${testDressName}" saved`, "i"))).toBeVisible();
 
-    // Verify published dress appears on public storefront with 2 carousel dots, discount badge, smaller MRP & object-fit contain
+    // Verify published dress appears on public storefront with ONLY Price & Offer (no MRP on cards), 2 carousel dots, & object-fit contain
     await page.goto("/", { waitUntil: "networkidle" });
+    const arrivalCount = await page.locator("#new-arrivals article").count();
+    expect(arrivalCount).toBeLessThanOrEqual(4);
+
     const card = page.getByTestId("product-card").filter({ hasText: testDressName }).first();
     await expect(card).toBeVisible();
     await expect(card).toContainText("₹54,000");
     await expect(card).toContainText("16% OFF");
-    await expect(card).toContainText("₹64,000");
+    await expect(card).not.toContainText("₹64,000");
+    await expect(card).not.toContainText("MRP");
     await expect(card.getByTestId("carousel-dots").locator("button")).toHaveCount(2);
 
     const fitStyle = await card.locator("img").first().evaluate((img) => {
@@ -381,18 +385,20 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
       "href",
       /Dress%20Link.*products%2F/i,
     );
-    const fontCheck = await detailDialog.evaluate((dialog) => {
-      const els = Array.from(dialog.querySelectorAll("p, span"));
-      const priceEl = els.find((el) => el.textContent?.trim() === "₹54,000");
-      const mrpEl = els.find((el) => el.textContent?.trim() === "MRP ₹64,000");
-      if (!priceEl || !mrpEl) return null;
+    const strikeCheck = await detailDialog.evaluate((dialog) => {
+      const outer = Array.from(dialog.querySelectorAll("span")).find((el) =>
+        el.textContent?.trim().startsWith("MRP"),
+      );
+      const inner = outer?.querySelector("span");
+      if (!outer || !inner) return null;
       return {
-        priceSize: parseFloat(window.getComputedStyle(priceEl).fontSize),
-        mrpSize: parseFloat(window.getComputedStyle(mrpEl).fontSize),
+        outerDecor: window.getComputedStyle(outer).textDecorationLine,
+        innerDecor: window.getComputedStyle(inner).textDecorationLine,
       };
     });
-    expect(fontCheck).not.toBeNull();
-    expect(fontCheck!.mrpSize).toBeLessThan(fontCheck!.priceSize);
+    expect(strikeCheck).not.toBeNull();
+    expect(strikeCheck!.outerDecor).toBe("none");
+    expect(strikeCheck!.innerDecor).toContain("line-through");
 
     await detailDialog.getByRole("button", { name: /Pay with GPay.*₹54,000/i }).click();
     const gpaySheet = page.getByRole("dialog", { name: /Google Pay Direct Payment/i });
