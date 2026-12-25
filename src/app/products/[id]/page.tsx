@@ -105,7 +105,7 @@ export default async function ProductDetailPage({
                   {formattedPrice}
                 </p>
                 {discountPct && (
-                  <span className="rounded-full bg-[#491012] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#E8D5BC] shadow-[0_2px_8px_rgba(73,16,18,0.2)]">
+                  <span className="rounded-full bg-[#491012] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#FAF5F0] shadow-[0_2px_8px_rgba(73,16,18,0.2)]">
                     {discountPct}% OFF
                   </span>
                 )}

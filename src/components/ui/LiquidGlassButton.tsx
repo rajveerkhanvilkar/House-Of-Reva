@@ -56,10 +56,10 @@ export function LiquidGlassButton({
   }[size];
 
   const variantStyles = {
-    primary: "liquid-glass-dark text-[#E8D5BC] hover:brightness-110",
+    primary: "liquid-glass-dark text-[#FAF5F0] hover:brightness-110",
     glass: "liquid-glass text-[#3A0706]",
-    outline: "liquid-glass-subtle text-[#491012] hover:bg-[#491012] hover:text-[#E8D5BC]",
-    "dark-glass": "liquid-glass-on-dark text-[#E8D5BC] hover:brightness-115",
+    outline: "liquid-glass-subtle text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0]",
+    "dark-glass": "liquid-glass-on-dark text-[#FAF5F0] hover:brightness-115",
   }[variant];
 
   return (
@@ -75,7 +75,7 @@ export function LiquidGlassButton({
         <span
           key={ripple.id}
           aria-hidden="true"
-          className="animate-water-ripple pointer-events-none absolute h-24 w-24 rounded-full bg-[#E8D5BC]/35 z-10"
+          className="animate-water-ripple pointer-events-none absolute h-24 w-24 rounded-full bg-[#FAF5F0]/45 z-10"
           style={{ left: ripple.x, top: ripple.y }}
         />
       ))}

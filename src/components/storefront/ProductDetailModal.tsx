@@ -125,7 +125,7 @@ function ProductDetailModalInner({
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="liquid-glass-subtle liquid-jelly sticky top-0 float-right z-20 inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#E8D5BC] cursor-pointer"
+          className="liquid-glass-subtle liquid-jelly sticky top-0 float-right z-20 inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
         >
           <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
         </button>
@@ -144,11 +144,11 @@ function ProductDetailModalInner({
           <div className="md:col-span-6 flex flex-col justify-between space-y-3 sm:space-y-4 lg:space-y-5 pt-0.5 min-w-0">
             <div>
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="inline-flex items-center rounded-full border border-[#491012]/25 bg-[#CDB8A8]/35 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#491012]">
+                <span className="inline-flex items-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/75 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#491012]">
                   {product.category}
                 </span>
                 {product.created_at && (
-                  <span className="text-[10.5px] sm:text-xs text-[#682A29]">
+                  <span className="text-[10.5px] sm:text-xs text-[#7A3B3A]">
                     Added {formatEditorialDate(product.created_at)}
                   </span>
                 )}
@@ -163,7 +163,7 @@ function ProductDetailModalInner({
                   {formattedPrice}
                 </p>
                 {discountPct && (
-                  <span className="rounded-full bg-[#491012] px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#E8D5BC] shadow-[0_2px_8px_rgba(73,16,18,0.2)]">
+                  <span className="rounded-full bg-[#491012] px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#FAF5F0] shadow-[0_2px_8px_rgba(73,16,18,0.2)]">
                     {discountPct}% OFF
                   </span>
                 )}

@@ -79,7 +79,7 @@ export function Navbar({
               type="button"
               onClick={onSearchClick}
               aria-label="Search Catalogue"
-              className="liquid-glass-nav-pill liquid-jelly inline-flex h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#E8D5BC] cursor-pointer"
+              className="liquid-glass-nav-pill liquid-jelly inline-flex h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
             >
               <Search className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
@@ -95,7 +95,7 @@ export function Navbar({
 
           <Link
             href="/#catalogue"
-            className="liquid-glass-dark liquid-jelly hidden sm:inline-flex items-center rounded-full px-4 py-1.5 lg:px-5 lg:py-2 text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.18em] text-[#E8D5BC]"
+            className="liquid-glass-dark liquid-jelly hidden sm:inline-flex items-center rounded-full px-4 py-1.5 lg:px-5 lg:py-2 text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.18em] text-[#FAF5F0]"
           >
             <span className="relative z-10">{exploreLabel}</span>
           </Link>
@@ -143,7 +143,7 @@ export function Navbar({
                   <Link
                     href="/#catalogue"
                     onClick={() => setMobileOpen(false)}
-                    className="liquid-glass-dark liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D5BC]"
+                    className="liquid-glass-dark liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF5F0]"
                   >
                     <span className="relative z-10">{exploreLabel} Collection</span>
                   </Link>

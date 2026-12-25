@@ -115,8 +115,8 @@ export function LiquidGlassSelect({
                     }}
                     className={`liquid-jelly relative z-10 w-full flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                       isSelected
-                        ? "liquid-glass-dark text-[#E8D5BC] font-medium"
-                        : "font-medium text-[#3A0706] hover:bg-[#CDB8A8]/35"
+                        ? "liquid-glass-dark text-[#FAF5F0] font-medium"
+                        : "font-medium text-[#3A0706] [text-shadow:0_1px_8px_rgba(255,255,255,0.88)] hover:bg-white/35"
                     }`}
                   >
                     <span className="relative z-10 truncate">{option.label}</span>

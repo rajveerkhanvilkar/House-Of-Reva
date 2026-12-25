@@ -34,15 +34,7 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     });
     expect(logoLoaded).toBe(true);
 
-    // Capture desktop intro reveal screenshot once crest is visible
-    if (testInfo.project.name === "chrome-desktop") {
-      await page.waitForTimeout(1900);
-      const outDir = path.resolve(process.cwd(), "test-results/visual-audit");
-      fs.mkdirSync(outDir, { recursive: true });
-      await page.screenshot({ path: path.join(outDir, "desktop-intro.png") });
-    }
-
-    // 2. Attempt wheel, touchmove, and keyboard scroll while intro runs -> scrollY MUST stay 0
+    // 2. Immediately verify wheel, touchmove, and keyboard scroll stay locked while intro runs
     await page.mouse.wheel(0, 800);
     await page.keyboard.press("PageDown");
     await page.keyboard.press("Space");
@@ -58,6 +50,14 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
 
     const lockedScrollY = await page.evaluate(() => window.scrollY);
     expect(lockedScrollY).toBe(0);
+
+    // Capture desktop intro reveal screenshot while crest is revealing
+    if (testInfo.project.name === "chrome-desktop") {
+      await page.waitForTimeout(900);
+      const outDir = path.resolve(process.cwd(), "test-results/visual-audit");
+      fs.mkdirSync(outDir, { recursive: true });
+      await page.screenshot({ path: path.join(outDir, "desktop-intro.png") });
+    }
 
     // 3. Wait for cinematic intro completion -> scroll unlocks cleanly
     await expect(intro).toBeHidden({ timeout: 12_000 });
