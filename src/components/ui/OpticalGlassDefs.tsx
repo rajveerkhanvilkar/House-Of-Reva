@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { LENS_CARD_DATA_URI, LENS_PILL_DATA_URI } from "@/lib/lens-maps";
+import {
+  LENS_CARD_DATA_URI,
+  LENS_MENU_DATA_URI,
+  LENS_PILL_DATA_URI,
+} from "@/lib/lens-maps";
 
 const GLASS_SELECTOR =
   ".liquid-glass, .liquid-glass-nav, .liquid-glass-nav-menu, .liquid-glass-nav-pill, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark, .liquid-glass-on-dark";
@@ -79,7 +83,7 @@ export function OpticalGlassDefs() {
       focusable="false"
     >
       <defs>
-        {/* Sharp, crystal-clear convex optical lens filter for pills, navbar, buttons, and dropdowns */}
+        {/* Full-span convex magnifying optical lens filter for whole navbar & nav pills */}
         <filter
           id="reva-lens-pill"
           x="0%"
@@ -100,36 +104,112 @@ export function OpticalGlassDefs() {
           <feDisplacementMap
             in="SourceGraphic"
             in2="dispMap"
-            scale="38"
+            scale="46"
             xChannelSelector="R"
             yChannelSelector="G"
             result="refracted"
           />
           <feSpecularLighting
             in="dispMap"
-            surfaceScale="3.6"
-            specularConstant="0.52"
-            specularExponent="26"
-            lightingColor="#FFF6E6"
+            surfaceScale="3.4"
+            specularConstant="0.44"
+            specularExponent="28"
+            lightingColor="#FFF8E8"
             result="specTop"
           >
-            <fePointLight x="180" y="-90" z="200" />
+            <feDistantLight azimuth="270" elevation="52" />
           </feSpecularLighting>
           <feSpecularLighting
             in="dispMap"
-            surfaceScale="3.6"
-            specularConstant="0.50"
-            specularExponent="26"
-            lightingColor="#FFF6E6"
+            surfaceScale="3.4"
+            specularConstant="0.42"
+            specularExponent="28"
+            lightingColor="#FFF8E8"
             result="specBottom"
           >
-            <fePointLight x="180" y="330" z="200" />
+            <feDistantLight azimuth="90" elevation="52" />
           </feSpecularLighting>
-          <feMerge result="specBoth">
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.0"
+            specularConstant="0.28"
+            specularExponent="34"
+            lightingColor="#FFFFFF"
+            result="specSweep"
+          >
+            <feDistantLight azimuth="215" elevation="58" />
+          </feSpecularLighting>
+          <feMerge result="specAll">
             <feMergeNode in="specTop" />
             <feMergeNode in="specBottom" />
+            <feMergeNode in="specSweep" />
           </feMerge>
-          <feComposite in="specBoth" in2="SourceAlpha" operator="in" result="specMask" />
+          <feComposite in="specAll" in2="SourceAlpha" operator="in" result="specMask" />
+          <feBlend in="refracted" in2="specMask" mode="screen" />
+        </filter>
+
+        {/* Dedicated full-panel magnifying optical lens filter for mobile menubar & glass menus */}
+        <filter
+          id="reva-lens-menu"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feImage
+            href={LENS_MENU_DATA_URI}
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            result="dispMap"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="dispMap"
+            scale="50"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="refracted"
+          />
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.4"
+            specularConstant="0.42"
+            specularExponent="28"
+            lightingColor="#FFF8E8"
+            result="specTop"
+          >
+            <feDistantLight azimuth="270" elevation="52" />
+          </feSpecularLighting>
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.4"
+            specularConstant="0.40"
+            specularExponent="28"
+            lightingColor="#FFF8E8"
+            result="specBottom"
+          >
+            <feDistantLight azimuth="90" elevation="52" />
+          </feSpecularLighting>
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.0"
+            specularConstant="0.28"
+            specularExponent="34"
+            lightingColor="#FFFFFF"
+            result="specSweep"
+          >
+            <feDistantLight azimuth="225" elevation="58" />
+          </feSpecularLighting>
+          <feMerge result="specAll">
+            <feMergeNode in="specTop" />
+            <feMergeNode in="specBottom" />
+            <feMergeNode in="specSweep" />
+          </feMerge>
+          <feComposite in="specAll" in2="SourceAlpha" operator="in" result="specMask" />
           <feBlend in="refracted" in2="specMask" mode="screen" />
         </filter>
 
@@ -154,7 +234,7 @@ export function OpticalGlassDefs() {
           <feDisplacementMap
             in="SourceGraphic"
             in2="dispMap"
-            scale="22"
+            scale="28"
             xChannelSelector="R"
             yChannelSelector="G"
             result="refracted"
@@ -162,22 +242,22 @@ export function OpticalGlassDefs() {
           <feSpecularLighting
             in="dispMap"
             surfaceScale="2.6"
-            specularConstant="0.45"
+            specularConstant="0.34"
             specularExponent="36"
             lightingColor="#FFFFFF"
             result="specTop"
           >
-            <fePointLight x="120" y="-140" z="240" />
+            <feDistantLight azimuth="270" elevation="55" />
           </feSpecularLighting>
           <feSpecularLighting
             in="dispMap"
             surfaceScale="2.6"
-            specularConstant="0.42"
+            specularConstant="0.32"
             specularExponent="36"
             lightingColor="#FFFFFF"
             result="specBottom"
           >
-            <fePointLight x="240" y="420" z="240" />
+            <feDistantLight azimuth="90" elevation="55" />
           </feSpecularLighting>
           <feMerge result="specBoth">
             <feMergeNode in="specTop" />
