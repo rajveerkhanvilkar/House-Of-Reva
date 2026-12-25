@@ -145,7 +145,7 @@ export function AdminDashboardClient({
                     className={`liquid-jelly w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.16em] cursor-pointer ${
                       active
                         ? "liquid-glass-dark text-[#FAF5F0] shadow-sm"
-                        : "text-[#491012] hover:bg-[#FAF5F0]/45"
+                        : "liquid-glass-subtle text-[#491012]"
                     }`}
                   >
                     <Icon className="relative z-10 h-4 w-4 shrink-0" />
@@ -333,9 +333,9 @@ export function AdminDashboardClient({
                   <button
                     type="button"
                     onClick={() => setActiveTab("manage")}
-                    className="liquid-jelly text-xs font-medium uppercase tracking-[0.18em] text-[#491012] hover:underline cursor-pointer"
+                    className="liquid-glass-subtle liquid-jelly rounded-full px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-[#491012] cursor-pointer"
                   >
-                    Manage All
+                    <span className="relative z-10">Manage All</span>
                   </button>
                 </div>
 

@@ -51,7 +51,7 @@ export function AdminLoginForm({ firebaseConfigured, authReady }: AdminLoginForm
   };
 
   return (
-    <div className="liquid-glass w-full max-w-md rounded-[2.25rem] p-7 sm:p-10">
+    <div className="liquid-glass liquid-glass-focal-card w-full max-w-md rounded-[2.25rem] p-7 sm:p-10">
       <div className="relative z-10 flex flex-col items-center text-center">
         <div className="rounded-3xl border border-[#FAF5F0]/75 bg-[#FAF5F0]/60 p-3 shadow-sm">
           <BrandLogo variant="transparent" size="lg" className="h-20 w-20 sm:h-24 sm:w-24" />

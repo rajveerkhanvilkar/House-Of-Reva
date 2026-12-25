@@ -172,19 +172,21 @@ function ProductGalleryLightboxInner({
             type="button"
             onClick={() => setZoomScale((s) => (s > 1.04 ? 1 : 1.85))}
             aria-label={zoomed ? "Zoom out" : "Zoom in"}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF5F0] hover:bg-white/20 cursor-pointer"
+            className="liquid-glass-on-dark liquid-jelly inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF5F0] cursor-pointer"
           >
-            {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
-            <span className="hidden sm:inline">{zoomed ? "1x" : "Zoom"}</span>
+            <span className="relative z-10 inline-flex items-center gap-1.5">
+              {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
+              <span className="hidden sm:inline">{zoomed ? "1x" : "Zoom"}</span>
+            </span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close photo gallery"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/15 text-[#FAF5F0] hover:bg-white/25 cursor-pointer"
+            className="liquid-glass-on-dark liquid-jelly inline-flex h-10 w-10 items-center justify-center rounded-full text-[#FAF5F0] cursor-pointer"
           >
-            <X className="h-5 w-5" />
+            <X className="relative z-10 h-5 w-5" />
           </button>
         </div>
       </div>
@@ -244,9 +246,9 @@ function ProductGalleryLightboxInner({
             type="button"
             onClick={() => goToSlide(activeIndex - 1)}
             aria-label="Previous photo"
-            className="hidden sm:inline-flex absolute left-4 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white hover:bg-black/70 cursor-pointer"
+            className="liquid-glass-on-dark liquid-jelly hidden sm:inline-flex absolute left-4 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full text-[#FAF5F0] cursor-pointer"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="relative z-10 h-5 w-5" />
           </button>
         )}
 
@@ -255,9 +257,9 @@ function ProductGalleryLightboxInner({
             type="button"
             onClick={() => goToSlide(activeIndex + 1)}
             aria-label="Next photo"
-            className="hidden sm:inline-flex absolute right-4 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white hover:bg-black/70 cursor-pointer"
+            className="liquid-glass-on-dark liquid-jelly hidden sm:inline-flex absolute right-4 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full text-[#FAF5F0] cursor-pointer"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="relative z-10 h-5 w-5" />
           </button>
         )}
       </div>

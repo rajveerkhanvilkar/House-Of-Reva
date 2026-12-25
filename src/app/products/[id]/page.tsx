@@ -72,12 +72,14 @@ export default async function ProductDetailPage({
       <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 lg:pt-36 pb-20">
         <Link
           href="/#catalogue"
-          className="liquid-jelly inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-[#491012] hover:bg-[#FAF5F0]/45 mb-6"
+          className="liquid-glass-subtle liquid-glass-focal liquid-jelly inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] mb-6"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to Collection
+          <span className="relative z-10 inline-flex items-center gap-2">
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to Collection
+          </span>
         </Link>
 
-        <div className="liquid-glass rounded-3xl sm:rounded-[2.25rem] p-4 sm:p-8 lg:p-10">
+        <div className="liquid-glass liquid-glass-focal-card rounded-3xl sm:rounded-[2.25rem] p-4 sm:p-8 lg:p-10">
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
             <div className="md:col-span-6 w-full max-w-[235px] sm:max-w-[300px] md:max-w-none mx-auto">
               <ProductFullPageGallery

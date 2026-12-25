@@ -363,9 +363,9 @@ export function ProductForm({
           <button
             type="button"
             onClick={onCancelEdit}
-            className="rounded-full border border-[#491012]/25 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#491012] hover:bg-[#491012]/10 cursor-pointer"
+            className="liquid-glass-subtle liquid-jelly rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
           >
-            Cancel Edit
+            <span className="relative z-10">Cancel Edit</span>
           </button>
         )}
       </div>
@@ -444,9 +444,11 @@ export function ProductForm({
                 <button
                   type="button"
                   onClick={() => openPickerForSlot(safeActiveIdx)}
-                  className="liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#491012]/20 bg-[#FAF5F0]/85 px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] hover:bg-[#E4D4C7] cursor-pointer"
+                  className="liquid-glass-subtle liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] cursor-pointer"
                 >
-                  <RefreshCw className="h-3.5 w-3.5" /> Replace Image
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <RefreshCw className="h-3.5 w-3.5" /> Replace Image
+                  </span>
                 </button>
                 {images.length < MAX_DRESS_IMAGES && (
                   <button
@@ -462,9 +464,11 @@ export function ProductForm({
                   type="button"
                   onClick={() => removeImageAt(safeActiveIdx)}
                   aria-label="Remove selected photograph"
-                  className="liquid-jelly inline-flex items-center justify-center gap-1.5 rounded-full border border-[#491012]/25 px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+                  className="liquid-glass-subtle liquid-jelly inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
                 >
-                  <Trash2 className="h-3.5 w-3.5" /> Remove
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <Trash2 className="h-3.5 w-3.5" /> Remove
+                  </span>
                 </button>
               </div>
 
@@ -525,18 +529,18 @@ export function ProductForm({
                               disabled={idx === 0}
                               onClick={() => moveImageSequence(idx, -1)}
                               aria-label={`Move photo ${idx + 1} left`}
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/85 text-[#491012] disabled:opacity-30 hover:bg-[#E4D4C7] cursor-pointer"
+                              className="liquid-glass-subtle liquid-jelly inline-flex h-6 w-6 items-center justify-center rounded-full text-[#491012] disabled:opacity-30 cursor-pointer"
                             >
-                              <ArrowLeft className="h-3 w-3" />
+                              <ArrowLeft className="relative z-10 h-3 w-3" />
                             </button>
                             <button
                               type="button"
                               disabled={idx >= images.length - 1}
                               onClick={() => moveImageSequence(idx, 1)}
                               aria-label={`Move photo ${idx + 1} right`}
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/85 text-[#491012] disabled:opacity-30 hover:bg-[#E4D4C7] cursor-pointer"
+                              className="liquid-glass-subtle liquid-jelly inline-flex h-6 w-6 items-center justify-center rounded-full text-[#491012] disabled:opacity-30 cursor-pointer"
                             >
-                              <ArrowRight className="h-3 w-3" />
+                              <ArrowRight className="relative z-10 h-3 w-3" />
                             </button>
                           </div>
                         )}
@@ -780,15 +784,15 @@ export function ProductForm({
               <button
                 type="button"
                 onClick={() => setIsPublished(false)}
-                className={`liquid-jelly rounded-2xl border px-4 py-3 text-left cursor-pointer ${
+                className={`liquid-jelly rounded-2xl px-4 py-3 text-left cursor-pointer ${
                   !isPublished
-                    ? "border-[#491012] bg-[#491012] text-[#FAF5F0]"
-                    : "border-[#491012]/15 bg-[#FAF5F0]/75 text-[#491012]"
+                    ? "liquid-glass-dark text-[#FAF5F0]"
+                    : "liquid-glass-subtle text-[#491012]"
                 }`}
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.16em]">Draft</p>
+                <p className="relative z-10 text-xs font-semibold uppercase tracking-[0.16em]">Draft</p>
                 <p
-                  className={`text-[11px] mt-0.5 ${
+                  className={`relative z-10 text-[11px] mt-0.5 ${
                     !isPublished ? "text-[#E4D4C7]" : "text-[#7A3B3A]"
                   }`}
                 >
@@ -799,15 +803,15 @@ export function ProductForm({
               <button
                 type="button"
                 onClick={() => setIsPublished(true)}
-                className={`liquid-jelly rounded-2xl border px-4 py-3 text-left cursor-pointer ${
+                className={`liquid-jelly rounded-2xl px-4 py-3 text-left cursor-pointer ${
                   isPublished
-                    ? "border-[#491012] bg-[#491012] text-[#FAF5F0]"
-                    : "border-[#491012]/15 bg-[#FAF5F0]/75 text-[#491012]"
+                    ? "liquid-glass-dark text-[#FAF5F0]"
+                    : "liquid-glass-subtle text-[#491012]"
                 }`}
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.16em]">Published</p>
+                <p className="relative z-10 text-xs font-semibold uppercase tracking-[0.16em]">Published</p>
                 <p
-                  className={`text-[11px] mt-0.5 ${
+                  className={`relative z-10 text-[11px] mt-0.5 ${
                     isPublished ? "text-[#E4D4C7]" : "text-[#7A3B3A]"
                   }`}
                 >

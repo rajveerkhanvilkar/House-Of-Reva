@@ -180,14 +180,16 @@ export function SiteCopyManager({ initialSiteCopy }: SiteCopyManagerProps) {
               type="button"
               disabled={saving || resettingAll}
               onClick={handleResetAll}
-              className="liquid-jelly inline-flex h-11 items-center gap-2 rounded-full border border-[#491012]/25 bg-[#FAF5F0]/80 px-4 text-xs font-medium uppercase tracking-[0.15em] text-[#491012] hover:bg-[#E4D4C7] cursor-pointer disabled:opacity-50"
+              className="liquid-glass-subtle liquid-jelly inline-flex h-11 items-center gap-2 rounded-full px-4 text-xs font-medium uppercase tracking-[0.15em] text-[#491012] cursor-pointer disabled:opacity-50"
             >
-              {resettingAll ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <RotateCcw className="h-3.5 w-3.5" />
-              )}
-              Reset All ({customisedCount})
+              <span className="relative z-10 inline-flex items-center gap-2">
+                {resettingAll ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <RotateCcw className="h-3.5 w-3.5" />
+                )}
+                Reset All ({customisedCount})
+              </span>
             </button>
           )}
 
@@ -264,10 +266,10 @@ export function SiteCopyManager({ initialSiteCopy }: SiteCopyManagerProps) {
             className={`liquid-jelly rounded-full px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer ${
               activeSection === "all"
                 ? "liquid-glass-dark text-[#FAF5F0]"
-                : "border border-[#491012]/15 bg-[#FAF5F0]/75 text-[#491012] hover:bg-[#FAF5F0]"
+                : "liquid-glass-subtle text-[#491012]"
             }`}
           >
-            All Sections
+            <span className="relative z-10">All Sections</span>
           </button>
           {SITE_COPY_SECTIONS.map((sec) => (
             <button
@@ -277,10 +279,10 @@ export function SiteCopyManager({ initialSiteCopy }: SiteCopyManagerProps) {
               className={`liquid-jelly rounded-full px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer ${
                 activeSection === sec.id
                   ? "liquid-glass-dark text-[#FAF5F0]"
-                  : "border border-[#491012]/15 bg-[#FAF5F0]/75 text-[#491012] hover:bg-[#FAF5F0]"
+                  : "liquid-glass-subtle text-[#491012]"
               }`}
             >
-              {sec.title}
+              <span className="relative z-10">{sec.title}</span>
             </button>
           ))}
         </div>
@@ -334,10 +336,12 @@ export function SiteCopyManager({ initialSiteCopy }: SiteCopyManagerProps) {
                             disabled={saving}
                             onClick={() => void handleResetField(field.key, field.label)}
                             aria-label={`Reset ${field.label}`}
-                            className="liquid-jelly inline-flex items-center gap-1 rounded-full border border-[#491012]/20 bg-[#FAF5F0]/80 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#491012] hover:bg-[#E4D4C7] cursor-pointer"
+                            className="liquid-glass-subtle liquid-jelly inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#491012] cursor-pointer"
                           >
-                            <RotateCcw className="h-2.5 w-2.5" />
-                            Reset
+                            <span className="relative z-10 inline-flex items-center gap-1">
+                              <RotateCcw className="h-2.5 w-2.5" />
+                              Reset
+                            </span>
                           </button>
                         )}
                       </div>

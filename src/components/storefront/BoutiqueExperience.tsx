@@ -420,7 +420,7 @@ export function BoutiqueExperience({
         <section className="relative mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-36 pb-8 sm:pb-14 lg:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-center">
             <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left space-y-3 sm:space-y-4 lg:space-y-6">
-              <div className="liquid-glass liquid-jelly inline-flex max-w-full items-center gap-1.5 sm:gap-2.5 rounded-full px-2.5 sm:px-3.5 lg:px-4 py-1 sm:py-1.5">
+              <div className="liquid-glass liquid-glass-focal liquid-jelly inline-flex max-w-full items-center gap-1.5 sm:gap-2.5 rounded-full px-2.5 sm:px-3.5 lg:px-4 py-1 sm:py-1.5">
                 <span className="relative z-10 h-1.5 w-1.5 lg:h-2 lg:w-2 shrink-0 rounded-full bg-[#491012]" />
                 <span className="relative z-10 text-[8.5px] sm:text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.11em] sm:tracking-[0.2em] lg:tracking-[0.24em] text-[#491012] leading-snug">
                   {copy.hero_badge}
@@ -443,7 +443,7 @@ export function BoutiqueExperience({
                 <LiquidGlassButton
                   variant="primary"
                   size="md"
-                  className="w-full sm:w-auto !px-3 sm:!px-6 lg:!px-8 !py-2 sm:!py-2.5 lg:!py-3.5 text-[10px] sm:text-xs lg:text-sm tracking-[0.1em] sm:tracking-[0.16em]"
+                  className="liquid-glass-focal w-full sm:w-auto !px-3 sm:!px-6 lg:!px-8 !py-2 sm:!py-2.5 lg:!py-3.5 text-[10px] sm:text-xs lg:text-sm tracking-[0.1em] sm:tracking-[0.16em]"
                   onClick={() => scrollToCatalogue()}
                 >
                   {copy.hero_primary_cta}
@@ -453,7 +453,7 @@ export function BoutiqueExperience({
                 <LiquidGlassButton
                   variant="glass"
                   size="md"
-                  className="w-full sm:w-auto !px-3 sm:!px-6 lg:!px-8 !py-2 sm:!py-2.5 lg:!py-3.5 text-[10px] sm:text-xs lg:text-sm tracking-[0.1em] sm:tracking-[0.16em]"
+                  className="liquid-glass-focal w-full sm:w-auto !px-3 sm:!px-6 lg:!px-8 !py-2 sm:!py-2.5 lg:!py-3.5 text-[10px] sm:text-xs lg:text-sm tracking-[0.1em] sm:tracking-[0.16em]"
                   onClick={() => {
                     document.getElementById("maison")?.scrollIntoView({ behavior: "smooth" });
                   }}
@@ -463,7 +463,7 @@ export function BoutiqueExperience({
               </div>
 
               {/* Authentic Silk Crest Accent Card */}
-              <div className="liquid-glass liquid-jelly w-full max-w-sm lg:max-w-md inline-flex items-center gap-2.5 sm:gap-3.5 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 lg:p-4 text-left">
+              <div className="liquid-glass liquid-glass-focal liquid-jelly w-full max-w-sm lg:max-w-md inline-flex items-center gap-2.5 sm:gap-3.5 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 lg:p-4 text-left">
                 <BrandLogo
                   variant="silk"
                   size="md"
@@ -483,7 +483,7 @@ export function BoutiqueExperience({
 
             {/* Hero Fashion Photography inside Optical Convex Glass Frame */}
             <div className="lg:col-span-6 w-full max-w-[235px] sm:max-w-[310px] lg:max-w-none mx-auto">
-              <div className="liquid-glass liquid-glass-refract relative rounded-[1.45rem] sm:rounded-[2rem] lg:rounded-[2.5rem] p-2 sm:p-3 lg:p-4 overflow-hidden">
+              <div className="liquid-glass liquid-glass-focal-card relative rounded-[1.45rem] sm:rounded-[2rem] lg:rounded-[2.5rem] p-2 sm:p-3 lg:p-4 overflow-hidden">
                 <div className="relative z-10 aspect-[3/4] w-full overflow-hidden rounded-[1.1rem] sm:rounded-[1.5rem] lg:rounded-[1.85rem] bg-[#D0BEB0]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -499,7 +499,7 @@ export function BoutiqueExperience({
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3A0706]/55 via-transparent to-transparent"
                   />
                   <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 lg:bottom-6 lg:left-6 lg:right-6">
-                    <div className="liquid-glass liquid-jelly rounded-2xl sm:rounded-3xl px-2.5 py-2 sm:px-4 sm:py-2.5 lg:px-5 lg:py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+                    <div className="liquid-glass liquid-glass-focal liquid-jelly rounded-2xl sm:rounded-3xl px-2.5 py-2 sm:px-4 sm:py-2.5 lg:px-5 lg:py-3.5 flex items-center justify-between gap-2 sm:gap-3">
                       <div className="relative z-10 min-w-0">
                         <p className="text-[8px] sm:text-[9.5px] lg:text-[10px] font-medium uppercase tracking-[0.2em] lg:tracking-[0.26em] text-[#FAF5F0] drop-shadow-sm">
                           {copy.hero_muse_eyebrow}
@@ -543,7 +543,7 @@ export function BoutiqueExperience({
             <button
               type="button"
               onClick={() => scrollToCatalogue("All")}
-              className="liquid-glass-subtle liquid-jelly shrink-0 inline-flex items-center gap-1 sm:gap-2 rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-[8.5px] sm:text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#491012] cursor-pointer whitespace-nowrap"
+              className="liquid-glass-subtle liquid-glass-focal liquid-jelly shrink-0 inline-flex items-center gap-1 sm:gap-2 rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-[8.5px] sm:text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#491012] cursor-pointer whitespace-nowrap"
             >
               <span className="relative z-10 inline-flex items-center gap-1 sm:gap-2">
                 <span className="sm:hidden">Catalogue</span>
@@ -1051,7 +1051,7 @@ export function BoutiqueExperience({
               <button
                 type="button"
                 onClick={replayIntro}
-                className="liquid-glass-subtle liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-[11px] font-medium text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+                className="liquid-glass-subtle liquid-glass-focal liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-[11px] font-medium text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
               >
                 <span className="relative z-10 inline-flex items-center gap-1.5">
                   <RotateCcw className="h-3 w-3" /> {copy.footer_replay_cta}

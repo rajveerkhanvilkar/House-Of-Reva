@@ -147,7 +147,7 @@ export function ProductManager({
             className="w-full"
           />
 
-          <div className="inline-flex h-11 w-full lg:w-auto items-center justify-between rounded-full border border-[#491012]/15 bg-[#FAF5F0]/75 p-1">
+          <div className="liquid-glass-subtle inline-flex h-11 w-full lg:w-auto items-center justify-between rounded-full p-1 gap-1">
             {(["all", "published", "draft"] as const).map((status) => (
               <button
                 key={status}
@@ -155,11 +155,11 @@ export function ProductManager({
                 onClick={() => setStatusFilter(status)}
                 className={`liquid-jelly flex-1 lg:flex-initial h-full rounded-full px-3.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer ${
                   statusFilter === status
-                    ? "bg-[#491012] text-[#FAF5F0]"
-                    : "text-[#491012] hover:bg-[#E4D4C7]/60"
+                    ? "liquid-glass-dark text-[#FAF5F0]"
+                    : "text-[#491012] hover:bg-[#FAF5F0]/45"
                 }`}
               >
-                {status}
+                <span className="relative z-10">{status}</span>
               </button>
             ))}
           </div>
@@ -255,9 +255,11 @@ export function ProductManager({
                     type="button"
                     onClick={() => onEdit(product)}
                     disabled={busy}
-                    className="liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#491012]/20 bg-[#FAF5F0]/80 px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] hover:bg-[#E4D4C7] cursor-pointer"
+                    className="liquid-glass-subtle liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] cursor-pointer"
                   >
-                    <Edit3 className="h-3.5 w-3.5" /> Edit
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
+                      <Edit3 className="h-3.5 w-3.5" /> Edit
+                    </span>
                   </button>
 
                   <button
@@ -286,9 +288,9 @@ export function ProductManager({
                     onClick={() => setConfirmDelete(product)}
                     disabled={busy}
                     aria-label={`Delete ${product.name}`}
-                    className="liquid-jelly inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/80 text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+                    className="liquid-glass-subtle liquid-jelly inline-flex h-9 w-9 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="relative z-10 h-3.5 w-3.5" />
                   </button>
                 </div>
               </article>
@@ -307,10 +309,10 @@ export function ProductManager({
           onClick={() => !busyId && setConfirmDelete(null)}
         >
           <div
-            className="liquid-glass max-w-md w-full rounded-[2rem] p-6 sm:p-8 space-y-5"
+            className="liquid-glass liquid-glass-focal-card max-w-md w-full rounded-[2rem] p-6 sm:p-8 space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div>
+            <div className="relative z-10">
               <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#7A3B3A]">
                 Confirm Removal
               </p>
@@ -323,14 +325,14 @@ export function ProductManager({
               </p>
             </div>
 
-            <div className="flex gap-3">
+            <div className="relative z-10 flex gap-3">
               <button
                 type="button"
                 onClick={() => setConfirmDelete(null)}
                 disabled={busyId === confirmDelete.id}
-                className="flex-1 rounded-full border border-[#491012]/25 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#491012] hover:bg-[#E4D4C7]/60 cursor-pointer"
+                className="liquid-glass-subtle liquid-jelly flex-1 rounded-full px-4 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#491012] cursor-pointer"
               >
-                Cancel
+                <span className="relative z-10">Cancel</span>
               </button>
               <LiquidGlassButton
                 type="button"

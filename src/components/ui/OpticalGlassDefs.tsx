@@ -8,7 +8,7 @@ import {
 } from "@/lib/lens-maps";
 
 const GLASS_SELECTOR =
-  ".liquid-glass, .liquid-glass-nav, .liquid-glass-nav-menu, .liquid-glass-nav-pill, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark, .liquid-glass-on-dark";
+  ".liquid-glass, .liquid-glass-nav, .liquid-glass-nav-menu, .liquid-glass-nav-pill, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark, .liquid-glass-on-dark, .liquid-glass-focal, .liquid-glass-focal-card";
 
 /**
  * Global SVG optical refraction filters + laptop/desktop-only mouse specular glint tracker.

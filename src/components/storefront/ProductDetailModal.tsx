@@ -118,7 +118,7 @@ function ProductDetailModalInner({
       onClick={onClose}
     >
       <div
-        className="liquid-glass-menu liquid-glass-refract relative w-full max-w-[336px] sm:max-w-[520px] md:max-w-3xl lg:max-w-4xl max-h-[86dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
+        className="liquid-glass-menu liquid-glass-focal-card relative w-full max-w-[336px] sm:max-w-[520px] md:max-w-3xl lg:max-w-4xl max-h-[86dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -241,29 +241,33 @@ function ProductDetailModalInner({
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[9.5px] sm:text-xs text-[#7A3B3A]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[9.5px] sm:text-xs text-[#491012]">
                 <Link
                   href={`/products/${product.id}`}
                   onClick={onClose}
-                  className="liquid-jelly inline-flex items-center gap-1 rounded-full px-2 py-1 sm:px-3 sm:py-1.5 font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#FAF5F0]/45"
+                  className="liquid-glass-subtle liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0]"
                 >
-                  Open Full Page <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    Open Full Page <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                  </span>
                 </Link>
 
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="liquid-jelly inline-flex items-center gap-1 rounded-full px-2 py-1 sm:px-3 sm:py-1.5 font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#FAF5F0]/45 cursor-pointer"
+                  className="liquid-glass-subtle liquid-jelly inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> Link Copied
-                    </>
-                  ) : (
-                    <>
-                      <Share2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> Copy Link
-                    </>
-                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {copied ? (
+                      <>
+                        <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> Link Copied
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> Copy Link
+                      </>
+                    )}
+                  </span>
                 </button>
               </div>
             </div>

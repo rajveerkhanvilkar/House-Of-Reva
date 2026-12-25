@@ -384,10 +384,12 @@ export function SiteMediaManager({
                           `Restored "${slot.label}" to default image.`,
                         )
                       }
-                      className="liquid-jelly inline-flex items-center justify-center gap-1.5 rounded-full border border-[#491012]/25 bg-[#FAF5F0]/80 px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] hover:bg-[#E4D4C7] cursor-pointer"
+                      className="liquid-glass-subtle liquid-jelly inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] cursor-pointer"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      Reset
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        Reset
+                      </span>
                     </button>
                   )}
                 </div>
@@ -539,7 +541,7 @@ export function SiteMediaManager({
                         }
                         className="liquid-glass-dark liquid-jelly h-11 inline-flex items-center justify-center shrink-0 rounded-full px-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF5F0] cursor-pointer"
                       >
-                        Apply
+                        <span className="relative z-10">Apply</span>
                       </button>
                     </div>
 
@@ -547,17 +549,19 @@ export function SiteMediaManager({
                       <button
                         type="button"
                         onClick={() => void copyPhotoUrl(photo)}
-                        className="liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#491012]/20 bg-[#FAF5F0]/80 px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] cursor-pointer"
+                        className="liquid-glass-subtle liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] cursor-pointer"
                       >
-                        {copiedId === photo.id ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" /> Copied URL
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" /> Copy URL
-                          </>
-                        )}
+                        <span className="relative z-10 inline-flex items-center gap-1.5">
+                          {copiedId === photo.id ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" /> Copied URL
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" /> Copy URL
+                            </>
+                          )}
+                        </span>
                       </button>
 
                       <button
@@ -565,9 +569,9 @@ export function SiteMediaManager({
                         disabled={isBusy}
                         onClick={() => void handleDeleteStaticPhoto(photo)}
                         aria-label={`Delete static photo ${photo.title}`}
-                        className="liquid-jelly inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#491012]/20 bg-[#FAF5F0]/80 text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+                        className="liquid-glass-subtle liquid-jelly inline-flex h-9 w-9 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="relative z-10 h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
