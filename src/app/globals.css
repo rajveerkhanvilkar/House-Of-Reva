@@ -484,6 +484,18 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
       0 8px 18px -6px rgba(250, 245, 240, 0.56);
   }
 
+  /* Floating Dropdown Popover Variant — Soft Optical Separation Above Controls & Dress Grid */
+  .liquid-glass-dropdown {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 252, 248, 0.84) 0%,
+      rgba(246, 236, 226, 0.72) 50%,
+      rgba(255, 251, 246, 0.82) 100%
+    );
+    -webkit-backdrop-filter: blur(10px) saturate(190%) contrast(106%) brightness(1.02);
+    backdrop-filter: blur(10px) saturate(190%) contrast(106%) brightness(1.02);
+  }
+
   /* 5. Translucent Glossy Oxblood Crystal Glass (Primary CTAs & Banners — Luminous Both-Side Specular Reflection) */
   .liquid-glass-dark {
     position: relative;
@@ -694,6 +706,11 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
       backdrop-filter: blur(0.65px) saturate(205%) contrast(109%) brightness(1.02);
     }
 
+    .liquid-glass-dropdown {
+      -webkit-backdrop-filter: blur(10px) saturate(190%) contrast(106%) brightness(1.02);
+      backdrop-filter: blur(10px) saturate(190%) contrast(106%) brightness(1.02);
+    }
+
     .liquid-glass-nav .liquid-glass-nav-pill,
     .liquid-glass-nav-menu .liquid-glass-nav-pill,
     .liquid-glass-nav .liquid-glass-subtle,
@@ -728,6 +745,11 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
     .liquid-glass-focal-card {
       -webkit-backdrop-filter: blur(0.55px) saturate(205%) contrast(109%) brightness(1.03) url(#reva-lens-menu);
       backdrop-filter: blur(0.55px) saturate(205%) contrast(109%) brightness(1.03) url(#reva-lens-menu);
+    }
+
+    .liquid-glass-dropdown {
+      -webkit-backdrop-filter: blur(10px) saturate(190%) contrast(106%) brightness(1.02) url(#reva-lens-menu);
+      backdrop-filter: blur(10px) saturate(190%) contrast(106%) brightness(1.02) url(#reva-lens-menu);
     }
 
     /* Disable nested backdrop-filter inside parent Backdrop Roots so compositor stays 60fps & artifact-free */

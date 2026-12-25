@@ -93,39 +93,43 @@ export function LiquidGlassSelect({
 
       <AnimatePresence>
         {open && (
-          <motion.ul
-            id={listId}
-            role="listbox"
-            aria-label={ariaLabel}
+          <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="liquid-glass-menu absolute right-0 left-0 mt-2 z-50 max-h-64 overflow-y-auto overscroll-contain rounded-3xl p-1.5 space-y-1 origin-top"
+            className="liquid-glass-menu liquid-glass-dropdown absolute right-0 left-0 mt-2 z-50 rounded-3xl overflow-hidden origin-top"
           >
-            {options.map((option) => {
-              const isSelected = option.value === value;
-              return (
-                <li key={option.value} role="option" aria-selected={isSelected} className="relative z-10">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onChange(option.value);
-                      setOpen(false);
-                    }}
-                    className={`liquid-jelly relative z-10 w-full flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer ${
-                      isSelected
-                        ? "liquid-glass-dark text-[#FAF5F0] font-medium"
-                        : "font-medium text-[#3A0706] [text-shadow:0_1px_8px_rgba(255,255,255,0.88)] hover:bg-white/35"
-                    }`}
-                  >
-                    <span className="relative z-10 truncate">{option.label}</span>
-                    {isSelected && <Check className="relative z-10 h-3.5 w-3.5 shrink-0" />}
-                  </button>
-                </li>
-              );
-            })}
-          </motion.ul>
+            <ul
+              id={listId}
+              role="listbox"
+              aria-label={ariaLabel}
+              className="relative z-10 max-h-64 overflow-y-auto overscroll-contain p-1.5 space-y-1"
+            >
+              {options.map((option) => {
+                const isSelected = option.value === value;
+                return (
+                  <li key={option.value} role="option" aria-selected={isSelected} className="relative z-10">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onChange(option.value);
+                        setOpen(false);
+                      }}
+                      className={`liquid-jelly relative z-10 w-full flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer ${
+                        isSelected
+                          ? "liquid-glass-dark text-[#FAF5F0] font-medium"
+                          : "font-medium text-[#320505] [text-shadow:0_1px_8px_rgba(255,255,255,0.92)] hover:bg-white/40"
+                      }`}
+                    >
+                      <span className="relative z-10 truncate">{option.label}</span>
+                      {isSelected && <Check className="relative z-10 h-3.5 w-3.5 shrink-0" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

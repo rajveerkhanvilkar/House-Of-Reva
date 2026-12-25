@@ -118,17 +118,18 @@ function ProductDetailModalInner({
       onClick={onClose}
     >
       <div
-        className="liquid-glass-menu liquid-glass-focal-card relative w-full max-w-[336px] sm:max-w-[520px] md:max-w-3xl lg:max-w-4xl max-h-[86dvh] sm:max-h-[90dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] p-3.5 sm:p-6 lg:p-8"
+        className="liquid-glass-menu liquid-glass-focal-card relative w-full max-w-[336px] sm:max-w-[520px] md:max-w-3xl lg:max-w-4xl max-h-[86dvh] sm:max-h-[90dvh] rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close product details"
-          className="liquid-glass-subtle liquid-jelly sticky top-0 float-right z-20 inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
-        >
-          <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
-        </button>
+        <div className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 sm:p-6 lg:p-8">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close product details"
+            className="liquid-glass-subtle liquid-jelly sticky top-0 float-right z-20 inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+          >
+            <X className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          </button>
 
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-start clear-both md:clear-none pt-0.5">
           <div className="md:col-span-6 w-full max-w-[168px] sm:max-w-[215px] md:max-w-none mx-auto">
@@ -272,6 +273,7 @@ function ProductDetailModalInner({
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
       <ProductGalleryLightbox

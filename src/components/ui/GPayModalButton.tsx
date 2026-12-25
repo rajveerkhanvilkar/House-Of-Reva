@@ -116,17 +116,18 @@ export function GPayModalButton({
             onClick={() => setOpen(false)}
           >
             <div
-              className="liquid-glass-menu liquid-glass-focal-card relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[2.25rem] p-6 sm:p-8 text-[#3A0706]"
+              className="liquid-glass-menu liquid-glass-focal-card relative w-full max-w-md max-h-[90dvh] rounded-[2.25rem] text-[#3A0706] overflow-hidden flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close payment window"
-                className="liquid-glass-subtle liquid-jelly float-right relative z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
-              >
-                <X className="relative z-10 h-4 w-4" />
-              </button>
+              <div className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 sm:p-8">
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close payment window"
+                  className="liquid-glass-subtle liquid-jelly float-right relative z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
+                >
+                  <X className="relative z-10 h-4 w-4" />
+                </button>
 
               <div className="relative z-10 space-y-5">
                 <div>
@@ -242,6 +243,7 @@ export function GPayModalButton({
                     </span>
                   </a>
                 )}
+              </div>
               </div>
             </div>
           </div>,
