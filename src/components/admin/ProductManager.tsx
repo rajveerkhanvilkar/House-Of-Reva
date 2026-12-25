@@ -255,7 +255,7 @@ export function ProductManager({
                     type="button"
                     onClick={() => onEdit(product)}
                     disabled={busy}
-                    className="liquid-glass-subtle liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#5E0812] hover:bg-[#5E0812] hover:text-[#FAF5F0] cursor-pointer"
+                    className="liquid-glass-subtle liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#491012] cursor-pointer"
                   >
                     <span className="relative z-10 inline-flex items-center gap-1.5">
                       <Edit3 className="h-3.5 w-3.5" /> Edit
@@ -266,7 +266,7 @@ export function ProductManager({
                     type="button"
                     onClick={() => togglePublish(product)}
                     disabled={busy}
-                    className="liquid-glass-dark liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF5F0] cursor-pointer disabled:opacity-50"
+                    className="liquid-glass-dark liquid-jelly flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF5F0] cursor-pointer disabled:opacity-50"
                   >
                     {busy ? (
                       <Loader2 className="relative z-10 h-3.5 w-3.5 animate-spin" />
@@ -288,7 +288,7 @@ export function ProductManager({
                     onClick={() => setConfirmDelete(product)}
                     disabled={busy}
                     aria-label={`Delete ${product.name}`}
-                    className="liquid-glass-subtle liquid-jelly inline-flex h-9 w-9 items-center justify-center rounded-full text-[#5E0812] hover:bg-[#5E0812] hover:text-[#FAF5F0] cursor-pointer"
+                    className="liquid-glass-subtle liquid-jelly inline-flex h-9 w-9 items-center justify-center rounded-full text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer"
                   >
                     <Trash2 className="relative z-10 h-3.5 w-3.5" />
                   </button>

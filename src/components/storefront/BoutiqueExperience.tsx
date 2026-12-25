@@ -605,7 +605,7 @@ export function BoutiqueExperience({
                           e.stopPropagation();
                           setActiveProduct(product);
                         }}
-                        className="liquid-glass-dark liquid-jelly mt-2 sm:mt-3 lg:mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full py-1.5 sm:py-2 lg:py-2.5 px-2 text-[9px] sm:text-[10.5px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#FAF5F0] hover:brightness-110 cursor-pointer whitespace-nowrap"
+                        className="liquid-glass-subtle liquid-jelly mt-2 sm:mt-3 lg:mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full py-1.5 sm:py-2 lg:py-2.5 px-2 text-[9px] sm:text-[10.5px] lg:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#491012] hover:bg-[#491012] hover:text-[#FAF5F0] cursor-pointer whitespace-nowrap"
                       >
                         <span className="relative z-10">View Details</span>
                       </button>
