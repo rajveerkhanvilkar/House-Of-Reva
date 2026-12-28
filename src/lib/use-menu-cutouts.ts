@@ -4,9 +4,9 @@ import { useCallback, useLayoutEffect, type RefObject } from "react";
 
 /**
  * Synchronously punches rounded-pill cutout holes out of a `.liquid-glass-nav-menu`
- * backdrop layer directly behind every visible `.liquid-glass-nav-menu-btn` so the
- * outer menu box retains its 5px frosted blur while the areas directly behind buttons
- * show their own subtle 1.3px magnifying lens immediately on the very first painted frame.
+ * backdrop layer directly behind every visible `.liquid-glass-nav-menu-btn` using
+ * an alpha evenodd SVG mask-image so the outer menu box retains its 5px frosted blur
+ * while the areas directly behind buttons show their own subtle 1.3px magnifying lens.
  */
 export function useMenuBackdropCutouts(
   isOpen: boolean,
@@ -59,30 +59,16 @@ export function useMenuBackdropCutouts(
       );
     }
 
+    backdrop.style.removeProperty("clip-path");
+    backdrop.style.removeProperty("-webkit-clip-path");
+
     if (cutouts.length === 0) {
-      backdrop.style.removeProperty("clip-path");
-      backdrop.style.removeProperty("-webkit-clip-path");
       backdrop.style.removeProperty("-webkit-mask-image");
       backdrop.style.removeProperty("mask-image");
       return;
     }
 
-    const pathD = `M 0 0 H ${width} V ${height} H 0 Z ${cutouts.join(" ")}`;
-    const supportsClipPath =
-      typeof CSS !== "undefined" &&
-      typeof CSS.supports === "function" &&
-      CSS.supports("clip-path", 'path(evenodd, "M 0 0 H 10 V 10 H 0 Z")');
-
-    if (supportsClipPath) {
-      const clipValue = `path(evenodd, "${pathD}")`;
-      backdrop.style.setProperty("clip-path", clipValue);
-      backdrop.style.setProperty("-webkit-clip-path", clipValue);
-      backdrop.style.removeProperty("-webkit-mask-image");
-      backdrop.style.removeProperty("mask-image");
-      return;
-    }
-
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><path fill="white" fill-rule="evenodd" d="${pathD}"/></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><path fill="white" fill-rule="evenodd" d="M 0 0 H ${width} V ${height} H 0 Z ${cutouts.join(" ")}"/></svg>`;
     const maskUrl = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 
     backdrop.style.setProperty("-webkit-mask-image", maskUrl);
