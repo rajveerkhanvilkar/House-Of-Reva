@@ -288,7 +288,7 @@ export function OpticalGlassDefs() {
           colorInterpolationFilters="sRGB"
         >
           <feImage
-            href={LENS_PILL_DATA_URI}
+            href={LENS_MENU_DATA_URI}
             x="0%"
             y="0%"
             width="100%"
@@ -299,7 +299,7 @@ export function OpticalGlassDefs() {
           <feDisplacementMap
             in="SourceGraphic"
             in2="dispMap"
-            scale="68"
+            scale="20"
             xChannelSelector="R"
             yChannelSelector="G"
             result="refracted"
