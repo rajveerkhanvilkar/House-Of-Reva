@@ -154,7 +154,7 @@ export function GPayModalButton({
                           {typeof mrp === "number" && mrp > amount && (
                             <>
                               MRP{" "}
-                              <span className="line-through text-[#7A3B3A]">
+                              <span className="font-serif text-sm sm:text-base font-bold tabular-nums line-through text-[#7A3B3A]">
                                 {formatInr(mrp)}
                               </span>{" "}
                               &middot;{" "}

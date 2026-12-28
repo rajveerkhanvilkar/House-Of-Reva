@@ -114,7 +114,7 @@ export default async function ProductDetailPage({
                 {typeof product.mrp === "number" && product.mrp > product.price && (
                   <span className="font-serif text-lg sm:text-2xl font-bold tabular-nums text-[#682A29] [text-shadow:0_0_0.2px_currentColor]">
                     MRP{" "}
-                    <span className="line-through decoration-2">
+                    <span className="text-xl sm:text-[1.7rem] line-through decoration-2">
                       {formatInr(product.mrp)}
                     </span>
                   </span>

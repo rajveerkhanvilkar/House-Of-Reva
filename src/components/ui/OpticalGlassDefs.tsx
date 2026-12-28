@@ -244,7 +244,7 @@ export function OpticalGlassDefs() {
             surfaceScale="4.0"
             specularConstant="0.62"
             specularExponent="26"
-            lightingColor="#FFF6DC"
+            lightingColor="#FFFDF5"
             result="specTop"
           >
             <feDistantLight azimuth="270" elevation="52" />
@@ -254,7 +254,7 @@ export function OpticalGlassDefs() {
             surfaceScale="4.0"
             specularConstant="0.58"
             specularExponent="26"
-            lightingColor="#FFF6DC"
+            lightingColor="#FFFFFF"
             result="specBottom"
           >
             <feDistantLight azimuth="90" elevation="52" />
@@ -299,7 +299,7 @@ export function OpticalGlassDefs() {
           <feDisplacementMap
             in="SourceGraphic"
             in2="dispMap"
-            scale="60"
+            scale="68"
             xChannelSelector="R"
             yChannelSelector="G"
             result="refracted"
@@ -307,9 +307,9 @@ export function OpticalGlassDefs() {
           <feSpecularLighting
             in="dispMap"
             surfaceScale="3.8"
-            specularConstant="0.60"
-            specularExponent="30"
-            lightingColor="#FFF8E6"
+            specularConstant="0.62"
+            specularExponent="32"
+            lightingColor="#FFFFFF"
             result="specTop"
           >
             <feDistantLight azimuth="270" elevation="52" />
@@ -317,9 +317,9 @@ export function OpticalGlassDefs() {
           <feSpecularLighting
             in="dispMap"
             surfaceScale="3.8"
-            specularConstant="0.56"
-            specularExponent="30"
-            lightingColor="#FFF8E6"
+            specularConstant="0.58"
+            specularExponent="32"
+            lightingColor="#FFFFFF"
             result="specBottom"
           >
             <feDistantLight azimuth="90" elevation="52" />
