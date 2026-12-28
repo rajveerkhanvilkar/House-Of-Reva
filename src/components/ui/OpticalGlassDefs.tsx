@@ -8,7 +8,7 @@ import {
 } from "@/lib/lens-maps";
 
 const GLASS_SELECTOR =
-  ".liquid-glass, .liquid-glass-nav, .liquid-glass-nav-menu, .liquid-glass-nav-pill, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark, .liquid-glass-on-dark, .liquid-glass-focal, .liquid-glass-focal-card";
+  ".liquid-glass, .liquid-glass-nav, .liquid-glass-nav-menu, .liquid-glass-nav-pill, .liquid-glass-nav-menu-btn, .liquid-glass-subtle, .liquid-glass-menu, .liquid-glass-dark, .liquid-glass-on-dark, .liquid-glass-focal, .liquid-glass-focal-card";
 
 /**
  * Global SVG optical refraction filters + laptop/desktop-only mouse specular glint tracker.
@@ -203,6 +203,136 @@ export function OpticalGlassDefs() {
             result="specSweep"
           >
             <feDistantLight azimuth="225" elevation="58" />
+          </feSpecularLighting>
+          <feMerge result="specAll">
+            <feMergeNode in="specTop" />
+            <feMergeNode in="specBottom" />
+            <feMergeNode in="specSweep" />
+          </feMerge>
+          <feComposite in="specAll" in2="SourceAlpha" operator="in" result="specMask" />
+          <feBlend in="refracted" in2="specMask" mode="screen" />
+        </filter>
+
+        {/* Dedicated high-refraction magnifying optical lens filter for responsive menubar box */}
+        <filter
+          id="reva-lens-menubar-box"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feImage
+            href={LENS_MENU_DATA_URI}
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            result="dispMap"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="dispMap"
+            scale="76"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="refracted"
+          />
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="4.0"
+            specularConstant="0.62"
+            specularExponent="26"
+            lightingColor="#FFF6DC"
+            result="specTop"
+          >
+            <feDistantLight azimuth="270" elevation="52" />
+          </feSpecularLighting>
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="4.0"
+            specularConstant="0.58"
+            specularExponent="26"
+            lightingColor="#FFF6DC"
+            result="specBottom"
+          >
+            <feDistantLight azimuth="90" elevation="52" />
+          </feSpecularLighting>
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.6"
+            specularConstant="0.42"
+            specularExponent="32"
+            lightingColor="#FFFFFF"
+            result="specSweep"
+          >
+            <feDistantLight azimuth="225" elevation="58" />
+          </feSpecularLighting>
+          <feMerge result="specAll">
+            <feMergeNode in="specTop" />
+            <feMergeNode in="specBottom" />
+            <feMergeNode in="specSweep" />
+          </feMerge>
+          <feComposite in="specAll" in2="SourceAlpha" operator="in" result="specMask" />
+          <feBlend in="refracted" in2="specMask" mode="screen" />
+        </filter>
+
+        {/* Clear magnifying optical lens filter for transparent yellowish menubar option buttons */}
+        <filter
+          id="reva-lens-menubar-pill"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feImage
+            href={LENS_PILL_DATA_URI}
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            result="dispMap"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="dispMap"
+            scale="60"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="refracted"
+          />
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.8"
+            specularConstant="0.60"
+            specularExponent="30"
+            lightingColor="#FFF8E6"
+            result="specTop"
+          >
+            <feDistantLight azimuth="270" elevation="52" />
+          </feSpecularLighting>
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.8"
+            specularConstant="0.56"
+            specularExponent="30"
+            lightingColor="#FFF8E6"
+            result="specBottom"
+          >
+            <feDistantLight azimuth="90" elevation="52" />
+          </feSpecularLighting>
+          <feSpecularLighting
+            in="dispMap"
+            surfaceScale="3.4"
+            specularConstant="0.38"
+            specularExponent="36"
+            lightingColor="#FFFFFF"
+            result="specSweep"
+          >
+            <feDistantLight azimuth="215" elevation="58" />
           </feSpecularLighting>
           <feMerge result="specAll">
             <feMergeNode in="specTop" />

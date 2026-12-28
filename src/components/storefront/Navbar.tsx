@@ -126,14 +126,18 @@ export function Navbar({
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="lg:hidden"
           >
-            <div className="liquid-glass-nav-menu pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 overflow-clip">
+            <div className="liquid-glass-nav-menu-shell relative pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 overflow-clip">
+              <div
+                aria-hidden="true"
+                className="liquid-glass-nav-menu pointer-events-none rounded-[inherit]"
+              />
               <ul className="relative z-10 flex flex-col gap-2">
                 {NAV_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="liquid-glass-nav-pill liquid-jelly block rounded-2xl px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
+                      className="liquid-glass-nav-menu-btn liquid-glass-nav-pill liquid-jelly block rounded-2xl px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
                     >
                       <span className="relative z-10">{item.label}</span>
                     </Link>
@@ -143,7 +147,7 @@ export function Navbar({
                   <Link
                     href="/#catalogue"
                     onClick={() => setMobileOpen(false)}
-                    className="liquid-glass-dark liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF5F0]"
+                    className="liquid-glass-nav-menu-btn liquid-glass-nav-pill liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
                   >
                     <span className="relative z-10">{exploreLabel} Collection</span>
                   </Link>

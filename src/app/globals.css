@@ -256,32 +256,33 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
   }
 
   .liquid-glass-nav-menu {
-    position: relative;
+    position: absolute;
+    inset: 0;
     z-index: 0;
     --mx: 50%;
     --my: 16%;
     --glass-angle: 136deg;
     background: linear-gradient(
       180deg,
-      rgba(248, 224, 146, 0.16) 0%,
-      rgba(244, 214, 122, 0.04) 24%,
-      rgba(244, 214, 122, 0.03) 76%,
-      rgba(248, 224, 146, 0.16) 100%
+      rgba(248, 224, 146, 0.18) 0%,
+      rgba(244, 214, 122, 0.05) 24%,
+      rgba(244, 214, 122, 0.04) 76%,
+      rgba(248, 224, 146, 0.18) 100%
     );
-    border: 1px solid rgba(255, 246, 214, 0.90);
-    -webkit-backdrop-filter: blur(0.55px) saturate(210%) contrast(109%) brightness(1.03);
-    backdrop-filter: blur(0.55px) saturate(210%) contrast(109%) brightness(1.03);
+    border: 1.25px solid rgba(255, 248, 218, 0.94);
+    -webkit-backdrop-filter: blur(2.4px) saturate(218%) contrast(112%) brightness(1.04);
+    backdrop-filter: blur(2.4px) saturate(218%) contrast(112%) brightness(1.04);
     box-shadow:
-      inset 0 1.5px 0 rgba(255, 253, 244, 0.98),
-      inset 0 -1.5px 0 rgba(255, 253, 244, 0.96),
-      inset 2px 0 0 rgba(255, 250, 232, 0.88),
-      inset -2px 0 0 rgba(255, 250, 232, 0.88),
-      inset 0 5px 6px -2px rgba(48, 5, 5, 0.34),
-      inset 0 -5px 6px -2px rgba(48, 5, 5, 0.34),
-      inset 4px 0 6px -1px rgba(48, 5, 5, 0.24),
-      inset -4px 0 6px -1px rgba(48, 5, 5, 0.24),
-      inset 0 12px 18px -6px rgba(255, 226, 128, 0.36),
-      inset 0 -12px 18px -6px rgba(255, 226, 128, 0.34),
+      inset 0 2px 0 rgba(255, 254, 246, 1),
+      inset 0 -2px 0 rgba(255, 254, 246, 0.98),
+      inset 2.5px 0 0 rgba(255, 251, 234, 0.92),
+      inset -2.5px 0 0 rgba(255, 251, 234, 0.92),
+      inset 0 6px 8px -2px rgba(48, 5, 5, 0.36),
+      inset 0 -6px 8px -2px rgba(48, 5, 5, 0.36),
+      inset 5px 0 7px -1px rgba(48, 5, 5, 0.26),
+      inset -5px 0 7px -1px rgba(48, 5, 5, 0.26),
+      inset 0 14px 20px -6px rgba(255, 226, 128, 0.42),
+      inset 0 -14px 20px -6px rgba(255, 226, 128, 0.40),
       0 -4px 12px -3px rgba(73, 16, 18, 0.18),
       0 6px 14px -3px rgba(73, 16, 18, 0.24),
       0 -10px 24px -10px rgba(73, 16, 18, 0.14),
@@ -316,13 +317,33 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
       0 8px 18px -8px rgba(73, 16, 18, 0.24);
   }
 
-  .liquid-glass-nav-menu .liquid-glass-nav-pill {
+  /* Transparent Yellowish Crystal Magnifying Option Pills Inside Responsive Menubar */
+  .liquid-glass-nav-menu-btn {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
     background: linear-gradient(
       180deg,
-      rgba(255, 246, 208, 0.15) 0%,
-      rgba(246, 220, 140, 0.03) 50%,
-      rgba(255, 246, 208, 0.15) 100%
+      rgba(255, 246, 208, 0.14) 0%,
+      rgba(246, 220, 140, 0.025) 50%,
+      rgba(255, 246, 208, 0.14) 100%
     );
+    border: 1px solid rgba(255, 248, 220, 0.92);
+    -webkit-backdrop-filter: blur(0.15px) saturate(225%) contrast(114%) brightness(1.04);
+    backdrop-filter: blur(0.15px) saturate(225%) contrast(114%) brightness(1.04);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 254, 248, 0.98),
+      inset 0 -1.5px 0 rgba(255, 254, 246, 0.95),
+      inset 1.5px 0 0 rgba(255, 251, 234, 0.88),
+      inset -1.5px 0 0 rgba(255, 251, 234, 0.88),
+      inset 0 4.5px 6px -1px rgba(48, 5, 5, 0.34),
+      inset 0 -4.5px 6px -1px rgba(48, 5, 5, 0.34),
+      inset 3px 0 5px -1px rgba(48, 5, 5, 0.22),
+      inset -3px 0 5px -1px rgba(48, 5, 5, 0.22),
+      inset 0 9px 14px -4px rgba(255, 226, 128, 0.38),
+      inset 0 -9px 14px -4px rgba(255, 226, 128, 0.36),
+      0 -2px 8px -2px rgba(73, 16, 18, 0.16),
+      0 8px 18px -8px rgba(73, 16, 18, 0.24);
   }
 
   /* Full-Body Edge-to-Edge Cylindrical Convex Magnifier Reflection Across Whole Navbar & Menu */
@@ -400,37 +421,111 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
     z-index: 3;
   }
 
-  .liquid-glass-nav-menu .liquid-glass-nav-pill::before {
+  .liquid-glass-nav-menu::before {
     background:
       linear-gradient(
         180deg,
-        rgba(255, 254, 246, 0.64) 0%,
-        rgba(255, 248, 220, 0.18) 14%,
-        transparent 34%,
-        transparent 66%,
-        rgba(255, 248, 220, 0.18) 86%,
-        rgba(255, 254, 246, 0.62) 100%
+        rgba(255, 254, 246, 0.92) 0%,
+        rgba(255, 248, 218, 0.40) 10%,
+        rgba(255, 248, 218, 0.08) 26%,
+        transparent 44%,
+        transparent 56%,
+        rgba(255, 248, 218, 0.08) 74%,
+        rgba(255, 248, 218, 0.38) 90%,
+        rgba(255, 254, 246, 0.90) 100%
       ),
       linear-gradient(
         90deg,
-        rgba(255, 253, 244, 0.44) 0%,
-        transparent 10%,
-        transparent 90%,
-        rgba(255, 253, 244, 0.42) 100%
+        rgba(255, 254, 246, 0.72) 0%,
+        rgba(255, 248, 220, 0.22) 5%,
+        transparent 14%,
+        transparent 86%,
+        rgba(255, 248, 220, 0.22) 95%,
+        rgba(255, 254, 246, 0.70) 100%
       );
   }
 
-  .liquid-glass-nav-menu .liquid-glass-nav-pill::after {
+  .liquid-glass-nav-menu::after {
     background:
       radial-gradient(
-        100% 42% at 50% 0%,
-        rgba(255, 254, 248, 0.44) 0%,
-        transparent 62%
+        230px circle at var(--mx, 50%) var(--my, 16%),
+        rgba(255, 252, 236, 0.42) 0%,
+        rgba(255, 236, 168, 0.18) 46%,
+        transparent 76%
       ),
       radial-gradient(
-        100% 42% at 50% 100%,
-        rgba(255, 254, 248, 0.42) 0%,
-        transparent 62%
+        100% 36% at 50% 0%,
+        rgba(255, 254, 248, 0.76) 0%,
+        rgba(255, 244, 202, 0.28) 50%,
+        transparent 88%
+      ),
+      radial-gradient(
+        100% 36% at 50% 100%,
+        rgba(255, 254, 248, 0.72) 0%,
+        rgba(255, 244, 202, 0.26) 50%,
+        transparent 88%
+      ),
+      linear-gradient(
+        106deg,
+        rgba(255, 253, 242, 0.34) 0%,
+        rgba(255, 252, 240, 0.12) 18%,
+        transparent 38%,
+        rgba(255, 254, 248, 0.14) 50%,
+        transparent 62%,
+        rgba(255, 252, 240, 0.12) 82%,
+        rgba(255, 253, 242, 0.32) 100%
+      );
+  }
+
+  .liquid-glass-nav-menu-btn::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 254, 248, 0.90) 0%,
+        rgba(255, 248, 220, 0.28) 10%,
+        transparent 24%,
+        transparent 76%,
+        rgba(255, 248, 220, 0.26) 90%,
+        rgba(255, 254, 248, 0.86) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(255, 254, 246, 0.64) 0%,
+        rgba(255, 248, 220, 0.14) 5%,
+        transparent 12%,
+        transparent 88%,
+        rgba(255, 248, 220, 0.14) 95%,
+        rgba(255, 254, 246, 0.62) 100%
+      );
+  }
+
+  .liquid-glass-nav-menu-btn::after {
+    background:
+      radial-gradient(
+        195px circle at var(--mx, 50%) var(--my, 24%),
+        rgba(255, 253, 240, 0.36) 0%,
+        rgba(255, 236, 168, 0.12) 42%,
+        transparent 72%
+      ),
+      radial-gradient(
+        100% 34% at 50% 0%,
+        rgba(255, 254, 248, 0.68) 0%,
+        rgba(255, 244, 202, 0.18) 44%,
+        transparent 78%
+      ),
+      radial-gradient(
+        100% 34% at 50% 100%,
+        rgba(255, 254, 248, 0.64) 0%,
+        rgba(255, 244, 202, 0.16) 44%,
+        transparent 78%
+      ),
+      linear-gradient(
+        108deg,
+        rgba(255, 252, 242, 0.24) 0%,
+        transparent 30%,
+        rgba(255, 254, 248, 0.10) 50%,
+        transparent 70%,
+        rgba(255, 252, 242, 0.22) 100%
       );
   }
 
@@ -812,10 +907,19 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
      1. Disable nested backdrop-filter inside navbar & menu bars so WebKit never drops parent glass compositing
      2. Enhance hardware saturate/contrast + curved meniscus TIR bevels where SVG url(#lens) is unsupported */
   @supports (-webkit-touch-callout: none) {
-    .liquid-glass-nav,
-    .liquid-glass-nav-menu {
+    .liquid-glass-nav {
       -webkit-backdrop-filter: blur(0.55px) saturate(215%) contrast(112%) brightness(1.03);
       backdrop-filter: blur(0.55px) saturate(215%) contrast(112%) brightness(1.03);
+    }
+
+    .liquid-glass-nav-menu {
+      -webkit-backdrop-filter: blur(2.4px) saturate(218%) contrast(112%) brightness(1.04);
+      backdrop-filter: blur(2.4px) saturate(218%) contrast(112%) brightness(1.04);
+    }
+
+    .liquid-glass-nav-menu-btn {
+      -webkit-backdrop-filter: blur(0.2px) saturate(225%) contrast(114%) brightness(1.04);
+      backdrop-filter: blur(0.2px) saturate(225%) contrast(114%) brightness(1.04);
     }
 
     .liquid-glass-menu {
@@ -829,11 +933,8 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
     }
 
     .liquid-glass-nav .liquid-glass-nav-pill,
-    .liquid-glass-nav-menu .liquid-glass-nav-pill,
     .liquid-glass-nav .liquid-glass-subtle,
-    .liquid-glass-nav-menu .liquid-glass-subtle,
     .liquid-glass-nav .liquid-glass-dark,
-    .liquid-glass-nav-menu .liquid-glass-dark,
     .liquid-glass-menu .liquid-glass-subtle,
     .liquid-glass-menu .liquid-glass-dark,
     .liquid-glass .liquid-glass-subtle,
@@ -844,7 +945,7 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
     }
   }
 
-  /* Crystal-Clear Whole-Navbar, Whole-Menubar & Focal Optical Lens Magnification Across Android & Desktop (60fps Zero-Lag Scroll) */
+  /* Crystal-Clear Whole-Navbar, High-Reflection Blurred Menubar Box, Clear Magnifying Option Pills & Focal Optical Lens */
   @supports not (-webkit-touch-callout: none) {
     .liquid-glass-nav {
       -webkit-backdrop-filter: blur(0.45px) saturate(210%) contrast(110%) brightness(1.03) url(#reva-lens-pill);
@@ -857,7 +958,16 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
       backdrop-filter: blur(0.5px) saturate(200%) contrast(109%) brightness(1.03) url(#reva-lens-pill);
     }
 
-    .liquid-glass-nav-menu,
+    .liquid-glass-nav-menu {
+      -webkit-backdrop-filter: blur(2.4px) saturate(220%) contrast(112%) brightness(1.04) url(#reva-lens-menubar-box);
+      backdrop-filter: blur(2.4px) saturate(220%) contrast(112%) brightness(1.04) url(#reva-lens-menubar-box);
+    }
+
+    .liquid-glass-nav-menu-btn {
+      -webkit-backdrop-filter: blur(0px) saturate(225%) contrast(114%) brightness(1.04) url(#reva-lens-menubar-pill);
+      backdrop-filter: blur(0px) saturate(225%) contrast(114%) brightness(1.04) url(#reva-lens-menubar-pill);
+    }
+
     .liquid-glass-menu,
     .liquid-glass-focal-card {
       -webkit-backdrop-filter: blur(0.55px) saturate(205%) contrast(109%) brightness(1.03) url(#reva-lens-menu);
@@ -871,9 +981,7 @@ html[data-intro-active="true"] .reva-ssr-intro-guard {
 
     /* Disable nested backdrop-filter inside parent Backdrop Roots so compositor stays 60fps & artifact-free */
     .liquid-glass-nav .liquid-glass-nav-pill,
-    .liquid-glass-nav-menu .liquid-glass-nav-pill,
     .liquid-glass-nav .liquid-glass-dark,
-    .liquid-glass-nav-menu .liquid-glass-dark,
     .liquid-glass-menu .liquid-glass-subtle,
     .liquid-glass-menu .liquid-glass-dark,
     .liquid-glass .liquid-glass-subtle,

@@ -6,17 +6,8 @@ export function WaterCaustics({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 overflow-hidden z-0 ${className}`}
-    >
-      {/* Ultra-lightweight GPU radial light wash — zero blur-3xl / turbulence repaint lag */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 12% 10%, rgba(255, 253, 250, 0.72) 0%, transparent 55%), radial-gradient(circle at 86% 18%, rgba(255, 252, 248, 0.56) 0%, transparent 52%), radial-gradient(circle at 18% 58%, rgba(73, 16, 18, 0.08) 0%, transparent 56%), radial-gradient(circle at 86% 78%, rgba(73, 16, 18, 0.10) 0%, transparent 56%)",
-        }}
-      />
-    </div>
+      className={`silk-atmosphere pointer-events-none fixed inset-0 overflow-hidden z-0 ${className}`}
+    />
   );
 }
 
