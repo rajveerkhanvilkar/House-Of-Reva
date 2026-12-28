@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
@@ -28,6 +28,7 @@ import { ProductManager } from "@/components/admin/ProductManager";
 import { SiteMediaManager } from "@/components/admin/SiteMediaManager";
 import { SiteCopyManager } from "@/components/admin/SiteCopyManager";
 import { ChangePasswordForm } from "@/components/admin/ChangePasswordForm";
+import { useMenuBackdropCutouts } from "@/lib/use-menu-cutouts";
 
 type AdminTab = "overview" | "add" | "manage" | "media" | "copy" | "password";
 
@@ -56,6 +57,15 @@ export function AdminDashboardClient({
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const adminMenuShellRef = useRef<HTMLDivElement | null>(null);
+  const adminMenuBackdropRef = useRef<HTMLDivElement | null>(null);
+
+  useMenuBackdropCutouts(
+    mobileMenuOpen,
+    adminMenuShellRef,
+    adminMenuBackdropRef,
+    `${activeTab}:${Boolean(editingProduct)}`,
+  );
 
   const stats = useMemo(() => {
     const total = products.length;
@@ -208,33 +218,47 @@ export function AdminDashboardClient({
         </div>
 
         {mobileMenuOpen && (
-          <div className="liquid-glass-menu mt-2 rounded-3xl p-4 space-y-2">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => selectTab(item.id)}
-                  className={`liquid-jelly relative z-10 w-full flex items-center gap-3 rounded-2xl px-4 py-2.5 text-xs font-bold uppercase tracking-[0.15em] cursor-pointer ${
-                    active ? "liquid-glass-dark text-[#FAF5F0]" : "liquid-glass-subtle text-[#320505]"
-                  }`}
-                >
-                  <Icon className="relative z-10 h-4 w-4" />
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={loggingOut}
-              className="liquid-glass-subtle liquid-jelly relative z-10 w-full flex items-center gap-3 rounded-2xl px-4 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-[#491012] cursor-pointer"
-            >
-              <LogOut className="relative z-10 h-4 w-4" />
-              <span className="relative z-10">{loggingOut ? "Signing Out..." : "Logout"}</span>
-            </button>
+          <div
+            ref={adminMenuShellRef}
+            className="liquid-glass-nav-menu-shell relative pointer-events-auto mt-2.5 rounded-[2rem] p-4 overflow-clip"
+          >
+            <div
+              ref={adminMenuBackdropRef}
+              aria-hidden="true"
+              className="liquid-glass-nav-menu pointer-events-none rounded-[inherit]"
+            />
+            <div className="relative z-10 flex flex-col gap-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => selectTab(item.id)}
+                    className="liquid-glass-nav-menu-btn liquid-glass-nav-pill liquid-jelly w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)] cursor-pointer"
+                  >
+                    <Icon className="relative z-10 h-4 w-4 shrink-0" />
+                    <span className="relative z-10">{item.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 ml-auto h-2 w-2 rounded-full bg-[#491012]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="liquid-glass-nav-menu-btn liquid-glass-nav-pill liquid-jelly w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)] cursor-pointer"
+              >
+                <LogOut className="relative z-10 h-4 w-4 shrink-0" />
+                <span className="relative z-10">{loggingOut ? "Signing Out..." : "Logout"}</span>
+              </button>
+            </div>
           </div>
         )}
       </header>

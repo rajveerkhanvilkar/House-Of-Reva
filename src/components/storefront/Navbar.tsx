@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Search, X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { useMenuBackdropCutouts } from "@/lib/use-menu-cutouts";
 
 interface NavbarProps {
   onSearchClick?: () => void;
@@ -33,81 +33,7 @@ export function Navbar({
   const menuShellRef = useRef<HTMLDivElement | null>(null);
   const menuBackdropRef = useRef<HTMLDivElement | null>(null);
 
-  const updateMenuCutouts = useCallback(() => {
-    const shell = menuShellRef.current;
-    const backdrop = menuBackdropRef.current;
-    if (!shell || !backdrop) return;
-    const width = shell.clientWidth;
-    const height = shell.clientHeight;
-    if (width <= 0 || height <= 0) return;
-
-    const buttons = Array.from(
-      shell.querySelectorAll<HTMLElement>(".liquid-glass-nav-menu-btn"),
-    );
-    const cutouts: string[] = [];
-
-    for (const btn of buttons) {
-      const w = btn.offsetWidth;
-      const h = btn.offsetHeight;
-      if (w <= 0 || h <= 0) continue;
-
-      let x = 0;
-      let y = 0;
-      let cur: HTMLElement | null = btn;
-      while (cur && cur !== shell && shell.contains(cur)) {
-        x += cur.offsetLeft;
-        y += cur.offsetTop;
-        cur = cur.offsetParent as HTMLElement | null;
-      }
-
-      const radius = Number.parseFloat(getComputedStyle(btn).borderTopLeftRadius) || 16;
-      const rx = Math.min(radius, w / 2, h / 2);
-      const x1 = x.toFixed(1);
-      const y1 = y.toFixed(1);
-      const x2 = (x + w).toFixed(1);
-      const y2 = (y + h).toFixed(1);
-      const xr1 = (x + rx).toFixed(1);
-      const xr2 = (x + w - rx).toFixed(1);
-      const yr1 = (y + rx).toFixed(1);
-      const yr2 = (y + h - rx).toFixed(1);
-      const r = rx.toFixed(1);
-      cutouts.push(
-        `M ${xr1} ${y1} H ${xr2} A ${r} ${r} 0 0 1 ${x2} ${yr1} V ${yr2} A ${r} ${r} 0 0 1 ${xr2} ${y2} H ${xr1} A ${r} ${r} 0 0 1 ${x1} ${yr2} V ${yr1} A ${r} ${r} 0 0 1 ${xr1} ${y1} Z`,
-      );
-    }
-
-    if (cutouts.length === 0) {
-      backdrop.style.removeProperty("-webkit-mask-image");
-      backdrop.style.removeProperty("mask-image");
-      return;
-    }
-
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><path fill="white" fill-rule="evenodd" d="M 0 0 H ${width} V ${height} H 0 Z ${cutouts.join(" ")}"/></svg>`;
-    const maskUrl = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-
-    backdrop.style.setProperty("-webkit-mask-image", maskUrl);
-    backdrop.style.setProperty("mask-image", maskUrl);
-    backdrop.style.setProperty("-webkit-mask-size", "100% 100%");
-    backdrop.style.setProperty("mask-size", "100% 100%");
-    backdrop.style.setProperty("-webkit-mask-repeat", "no-repeat");
-    backdrop.style.setProperty("mask-repeat", "no-repeat");
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!mobileOpen) return;
-
-    updateMenuCutouts();
-    const shell = menuShellRef.current;
-    if (!shell) return;
-
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateMenuCutouts) : null;
-    ro?.observe(shell);
-    window.addEventListener("resize", updateMenuCutouts, { passive: true });
-    return () => {
-      ro?.disconnect();
-      window.removeEventListener("resize", updateMenuCutouts);
-    };
-  }, [mobileOpen, exploreLabel, updateMenuCutouts]);
+  useMenuBackdropCutouts(mobileOpen, menuShellRef, menuBackdropRef, exploreLabel);
 
   return (
     <header className="fixed top-2 sm:top-3.5 lg:top-5 inset-x-0 z-40 px-2.5 sm:px-5 lg:px-6 pointer-events-none">
@@ -194,51 +120,43 @@ export function Navbar({
         </div>
       </nav>
 
-      {/* Mobile Optical Watery Glass Drawer — outer motion wrapper keeps scale/overflow off iOS WebKit backdrop layer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden"
+      {/* Mobile Optical Watery Glass Drawer — mounts directly without opacity/transform wrapper so Frame 1 applies full backdrop blur & optical refraction immediately */}
+      {mobileOpen && (
+        <div className="lg:hidden">
+          <div
+            ref={menuShellRef}
+            className="liquid-glass-nav-menu-shell relative pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 overflow-clip"
           >
             <div
-              ref={menuShellRef}
-              className="liquid-glass-nav-menu-shell relative pointer-events-auto mx-auto mt-2.5 max-w-7xl rounded-[2rem] p-4 overflow-clip"
-            >
-              <div
-                ref={menuBackdropRef}
-                aria-hidden="true"
-                className="liquid-glass-nav-menu pointer-events-none rounded-[inherit]"
-              />
-              <ul className="relative z-10 flex flex-col gap-2">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="liquid-glass-nav-menu-btn liquid-glass-nav-pill liquid-jelly block rounded-2xl px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
-                    >
-                      <span className="relative z-10">{item.label}</span>
-                    </Link>
-                  </li>
-                ))}
-                <li className="pt-1 sm:hidden">
+              ref={menuBackdropRef}
+              aria-hidden="true"
+              className="liquid-glass-nav-menu pointer-events-none rounded-[inherit]"
+            />
+            <ul className="relative z-10 flex flex-col gap-2">
+              {NAV_LINKS.map((item) => (
+                <li key={item.href}>
                   <Link
-                    href="/#catalogue"
+                    href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="liquid-glass-nav-menu-btn liquid-glass-nav-pill liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
+                    className="liquid-glass-nav-menu-btn liquid-glass-nav-pill liquid-jelly block rounded-2xl px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
                   >
-                    <span className="relative z-10">{exploreLabel} Collection</span>
+                    <span className="relative z-10">{item.label}</span>
                   </Link>
                 </li>
-              </ul>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              ))}
+              <li className="pt-1 sm:hidden">
+                <Link
+                  href="/#catalogue"
+                  onClick={() => setMobileOpen(false)}
+                  className="liquid-glass-nav-menu-btn liquid-glass-nav-pill liquid-jelly flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#320505] [text-shadow:0_1px_10px_rgba(255,244,206,0.90)]"
+                >
+                  <span className="relative z-10">{exploreLabel} Collection</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

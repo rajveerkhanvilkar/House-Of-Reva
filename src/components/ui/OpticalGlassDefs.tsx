@@ -12,10 +12,16 @@ const GLASS_SELECTOR =
 
 /**
  * Global SVG optical refraction filters + laptop/desktop-only mouse specular glint tracker.
- * Completely skips touch/mobile pointer events so Android and iOS scroll smoothly at 60fps.
+ * Also pre-decodes optical lens displacement maps on mount so drawer glass effects paint on Frame 1.
  */
 export function OpticalGlassDefs() {
   useEffect(() => {
+    [LENS_PILL_DATA_URI, LENS_MENU_DATA_URI, LENS_CARD_DATA_URI].forEach((uri) => {
+      const img = new window.Image();
+      img.src = uri;
+      img.decode?.().catch(() => {});
+    });
+
     const canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!canHoverFine.matches || reducedMotion.matches) {
