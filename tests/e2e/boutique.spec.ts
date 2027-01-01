@@ -161,13 +161,30 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
 
     const gpayDialog = page.getByRole("dialog", { name: /Google Pay Direct Payment/i });
     await expect(gpayDialog).toBeVisible({ timeout: 3000 });
+    const isAndroidMobile = testInfo.project.name === "chrome-mobile-touch";
     await expect(gpayDialog.getByTestId("gpay-direct-link")).toHaveAttribute(
       "href",
-      /tez:\/\/upi\/pay\?pa=8805084949/,
+      isAndroidMobile
+        ? /intent:\/\/pay\?pa=8805084949%40ybl.*package=com\.google\.android\.apps\.nbu\.paisa\.user;end/
+        : /gpay:\/\/upi\/pay\?pa=8805084949%40ybl/,
+    );
+    await expect(gpayDialog.getByTestId("phonepe-direct-link")).toHaveAttribute(
+      "href",
+      isAndroidMobile
+        ? /intent:\/\/pay\?pa=8805084949%40ybl.*package=com\.phonepe\.app;end/
+        : /phonepe:\/\/pay\?pa=8805084949%40ybl/,
+    );
+    await expect(gpayDialog.getByTestId("paytm-direct-link")).toHaveAttribute(
+      "href",
+      isAndroidMobile
+        ? /intent:\/\/pay\?pa=8805084949%40ybl.*package=net\.one97\.paytm;end/
+        : /paytmmp:\/\/pay\?pa=8805084949%40ybl/,
     );
     await expect(gpayDialog.getByTestId("upi-fallback-link")).toHaveAttribute(
       "href",
-      /upi:\/\/pay\?pa=8805084949/,
+      isAndroidMobile
+        ? /intent:\/\/pay\?pa=8805084949%40ybl.*#Intent;scheme=upi;end/
+        : /upi:\/\/pay\?pa=8805084949%40ybl/,
     );
     await gpayDialog.getByRole("button", { name: /Close payment window/i }).click();
     await expect(gpayDialog).toBeHidden();
@@ -404,15 +421,24 @@ test.describe("HOUSE OF REVA — Cinematic Intro, Scroll Lock & Security", () =>
     const gpaySheet = page.getByRole("dialog", { name: /Google Pay Direct Payment/i });
     await expect(gpaySheet).toBeVisible();
     await expect(gpaySheet).toContainText("Order Valuation");
-    await expect(gpaySheet).toContainText("8805084949");
+    await expect(gpaySheet).toContainText("8805084949@ybl");
     await expect(gpaySheet).toContainText("16% OFF");
+    await expect(gpaySheet).toContainText(`Payment Note: ${testDressName}`);
     await expect(gpaySheet.getByTestId("gpay-direct-link")).toHaveAttribute(
       "href",
-      /tez:\/\/upi\/pay\?pa=8805084949/,
+      new RegExp(`gpay:\\/\\/upi\\/pay\\?pa=8805084949%40ybl&pn=Tanushree%20Jadhav&am=54000&cu=INR&tn=${encodeURIComponent(testDressName)}`),
+    );
+    await expect(gpaySheet.getByTestId("phonepe-direct-link")).toHaveAttribute(
+      "href",
+      /phonepe:\/\/pay\?pa=8805084949%40ybl/,
+    );
+    await expect(gpaySheet.getByTestId("paytm-direct-link")).toHaveAttribute(
+      "href",
+      /paytmmp:\/\/pay\?pa=8805084949%40ybl/,
     );
     await expect(gpaySheet.getByTestId("upi-fallback-link")).toHaveAttribute(
       "href",
-      /upi:\/\/pay\?pa=8805084949/,
+      /upi:\/\/pay\?pa=8805084949%40ybl/,
     );
     await expect(gpaySheet.getByRole("link", { name: /Send Screenshot on WhatsApp/i })).toHaveAttribute(
       "href",

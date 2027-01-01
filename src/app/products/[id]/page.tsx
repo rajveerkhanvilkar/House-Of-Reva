@@ -140,7 +140,7 @@ export default async function ProductDetailPage({
                   amount={product.price}
                   mrp={product.mrp}
                   discountPercent={discountPct}
-                  note={`${copy.brand_name} - ${product.name}`}
+                  note={product.name}
                   productUrl={productUrl}
                   label={`${copy.payment_button_label} · ${formattedPrice}`}
                   whatsappDigits={whatsappDigits}

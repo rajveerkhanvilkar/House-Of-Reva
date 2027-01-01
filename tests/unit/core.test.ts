@@ -213,35 +213,51 @@ describe("site-copy configuration", () => {
     expect(defaults.contact_city).toBe("Pune, Maharashtra");
     expect(defaults.contact_email).toBe("tanushreerjadhav15@gmail.com");
     expect(defaults.payment_number).toBe("8805084949");
+    expect(defaults.payment_upi_id).toBe("8805084949@ybl");
   });
 });
 
 describe("buildGPayLinks payment URI builder", () => {
-  it("constructs Google Pay intent, tez, and UPI URIs using 8805084949 and optional UPI ID", () => {
+  it("constructs RFC-3986 encoded GPay, PhonePe, Paytm, and UPI URIs defaulting to 8805084949@ybl", () => {
     const links = buildGPayLinks({
       paymentNumber: "+91 8805084949",
       payeeName: "Tanushree Jadhav",
-      amount: 54000,
-      note: "HOUSE OF REVA - Royal Saree",
+      amount: 1400,
+      note: "Chanderi material dress!",
     });
     expect(links.formattedNumber).toBe("8805084949");
-    expect(links.hasExplicitUpiId).toBe(false);
+    expect(links.hasExplicitUpiId).toBe(true);
+    expect(links.primaryPayeeTarget).toBe("8805084949@ybl");
+    expect(links.formattedNote).toBe("Chanderi material dress");
     expect(links.upiPayUri).toContain("upi://pay?");
-    expect(links.upiPayUri).toContain("pa=8805084949");
-    expect(links.upiPayUri).toContain("am=54000.00");
+    expect(links.upiPayUri).toContain("pa=8805084949%40ybl");
+    expect(links.upiPayUri).toContain("pn=Tanushree%20Jadhav");
+    expect(links.upiPayUri).toContain("am=1400");
     expect(links.upiPayUri).toContain("cu=INR");
-    expect(links.gpayIosUri).toContain("tez://upi/pay?");
+    expect(links.upiPayUri).toContain("tn=Chanderi%20material%20dress");
+    expect(links.upiPayUri).not.toContain("+");
+    expect(links.gpayIosUri).toContain("gpay://upi/pay?");
+    expect(links.phonePeIosUri).toContain("phonepe://pay?");
+    expect(links.paytmIosUri).toContain("paytmmp://pay?");
+    expect(links.androidIntentUri).toContain(
+      "intent://pay?",
+    );
     expect(links.androidIntentUri).toContain(
       "package=com.google.android.apps.nbu.paisa.user",
     );
+    expect(links.phonePeAndroidIntentUri).toContain("package=com.phonepe.app");
+    expect(links.paytmAndroidIntentUri).toContain("package=net.one97.paytm");
 
-    const withVpa = buildGPayLinks({
+    const openAmount = buildGPayLinks({
       paymentNumber: "8805084949",
       upiId: "8805084949@okaxis",
       payeeName: "Tanushree Jadhav",
+      amount: 1400,
+      includeAmount: false,
     });
-    expect(withVpa.hasExplicitUpiId).toBe(true);
-    expect(withVpa.upiPayUri).toContain("pa=8805084949%40okaxis");
+    expect(openAmount.hasExplicitUpiId).toBe(true);
+    expect(openAmount.upiPayUri).toContain("pa=8805084949%40okaxis");
+    expect(openAmount.upiPayUri).not.toContain("am=");
   });
 });
 

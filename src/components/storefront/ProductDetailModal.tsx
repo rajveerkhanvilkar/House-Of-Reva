@@ -193,7 +193,7 @@ function ProductDetailModalInner({
                 amount={product.price}
                 mrp={product.mrp}
                 discountPercent={discountPct}
-                note={`HOUSE OF REVA - ${product.name}`}
+                note={product.name}
                 productUrl={shareUrl}
                 label={`${paymentLabel} · ${formattedPrice}`}
                 whatsappDigits={whatsappDigits}
